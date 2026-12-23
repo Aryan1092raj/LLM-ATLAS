@@ -164,7 +164,7 @@ button { font-family: inherit; cursor: pointer; }
   user-select: none;
 }
 .btn:hover { transform: translateY(-1px); box-shadow: var(--clay-shadow-out); }
-.btn:active { box-shadow: var(--clay-shadow-press); transform: translateY(0); }
+.btn:active { box-shadow: var(--clay-shadow-press); transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: var(--clay-shadow-in-sm); }
 
 .btn--accent  { color: var(--clay-accent); }
@@ -223,7 +223,7 @@ button { font-family: inherit; cursor: pointer; }
   padding: 0 clamp(12px, 3vw, 24px);
 }
 
-.section { padding: clamp(24px, 5vw, 64px) 0; }
+.section { padding: clamp(16px, 2.5vw, 32px) 0; }
 
 /* Responsive table & scroll wrapper */
 .table-scroll-wrapper {

@@ -65,7 +65,7 @@ export default function ModelCard({ model, onClick }) {
         )}
       </div>
 
-      {model.why && <p className="model-card__why">{model.why}</p>}
+      {model.why && !model.why.startsWith("Auto-added") && <p className="model-card__why">{model.why}</p>}
 
       {price && (
         <div className="model-card__price">

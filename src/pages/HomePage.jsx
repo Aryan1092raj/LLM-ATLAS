@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
 import ModelCard from "../components/ModelCard";
+import CountUp from "../components/CountUp";
 import "./HomePage.css";
 
 const FAMILY_FILTERS = [
@@ -99,30 +100,29 @@ export default function HomePage() {
             <Link to="/methodology" className="btn btn--ghost">How we score →</Link>
           </div>
         </div>
-      </section>
 
-      {/* Stats */}
-      <section className="stats-strip fx-stagger" aria-label="Atlas overview">
-        <div className="stats-strip__item">
-          <div className="stats-strip__num">{stats.total}</div>
-          <div className="stats-strip__label">Models tracked</div>
-        </div>
-        <div className="stats-strip__item">
-          <div className="stats-strip__num">{stats.open}</div>
-          <div className="stats-strip__label">Open weights</div>
-        </div>
-        <div className="stats-strip__item">
-          <div className="stats-strip__num">{stats.moe}</div>
-          <div className="stats-strip__label">Mixture of experts</div>
-        </div>
-        <div className="stats-strip__item">
-          <div className="stats-strip__num">{stats.pending}</div>
-          <div className="stats-strip__label">Benchmarks pending</div>
+        <div role="group" className="stats-strip fx-stagger" aria-label="Atlas overview">
+          <div className="stats-strip__item">
+            <div className="stats-strip__num"><CountUp value={stats.total} /></div>
+            <div className="stats-strip__label">Models tracked</div>
+          </div>
+          <div className="stats-strip__item">
+            <div className="stats-strip__num"><CountUp value={stats.open} /></div>
+            <div className="stats-strip__label">Open weights</div>
+          </div>
+          <div className="stats-strip__item">
+            <div className="stats-strip__num"><CountUp value={stats.moe} /></div>
+            <div className="stats-strip__label">Mixture of experts</div>
+          </div>
+          <div className="stats-strip__item">
+            <div className="stats-strip__num"><CountUp value={stats.pending} /></div>
+            <div className="stats-strip__label">Benchmarks pending</div>
+          </div>
         </div>
       </section>
 
       {/* Filter ribbon */}
-      <div id="models" className="filter-ribbon fx-rise" style={{ marginTop: 32 }}>
+      <div id="models" className="filter-ribbon fx-rise">
         <div className="field filter-ribbon__search">
           <span aria-hidden="true" style={{ color: "var(--clay-ink-faint)" }}>⌕</span>
           <input
@@ -193,7 +193,7 @@ export default function HomePage() {
           </p>
         </div>
       ) : (
-        <div className="model-grid fx-stagger" role="list">
+        <div className="model-grid fx-scroll" role="list">
           {filtered.map((m) => (
             <div key={m.id} role="listitem">
               <ModelCard model={m} />

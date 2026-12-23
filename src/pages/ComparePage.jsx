@@ -212,7 +212,7 @@ export default function ComparePage() {
         </>
       )}
 
-      <section style={{ marginTop: 40 }}>
+      <section style={{ marginTop: 24 }}>
         <h2 style={{ marginBottom: 16 }}>Pick models</h2>
         <ModelPickerGrid
           allModels={allModels}
@@ -451,7 +451,7 @@ function ModelPickerGrid({ allModels, selectedIds, onToggle, disabled }) {
         ))}
       </div>
 
-      <div className="model-grid fx-stagger" role="list">
+      <div className="model-grid fx-scroll" role="list">
         {filtered.map((m) => {
           const isSel = selectedIds.includes(m.id);
           const isFull = selectedIds.length >= 4 && !isSel;
@@ -484,8 +484,7 @@ function ModelPickerGrid({ allModels, selectedIds, onToggle, disabled }) {
 
 function EmptyState() {
   return (
-    <div className="clay clay--lg fx-rise" style={{ padding: 48, textAlign: "center" }}>
-      <div style={{ fontSize: "2.4rem", marginBottom: 12 }} aria-hidden="true">⚖️</div>
+    <div className="clay clay--lg fx-rise" style={{ padding: 24, textAlign: "center" }}>
       <h3>Pick up to 4 models to compare</h3>
       <p style={{ color: "var(--clay-ink-soft)", marginTop: 8, maxWidth: 480, margin: "8px auto 0" }}>
         Tap a model card below. We'll line up architecture, raw benchmarks, efficiency, value frontier, and pricing — side by side.

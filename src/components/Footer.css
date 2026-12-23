@@ -1,13 +1,13 @@
 .footer-section {
-  margin-top: 60px;
-  padding-bottom: 40px;
+  margin-top: var(--s-4);
+  padding-bottom: var(--s-4);
 }
 
 .footer-clay {
-  padding: 36px 40px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 16px;
 }
 
 .footer-grid {

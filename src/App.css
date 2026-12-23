@@ -3,15 +3,11 @@
  * ===================================================================== */
 
 main {
-  padding-bottom: var(--s-8);
+  padding-bottom: var(--s-5);
 }
 
 footer {
-  padding: var(--s-7) 0;
-  text-align: center;
+  padding: var(--s-4) 0;
   color: var(--clay-ink-faint);
   font-size: 0.85rem;
 }
-
-/* Old CRA styles kept neutral so they don't bleed into new pages */
-.App-logo, .App-header, .App-link { display: none; }

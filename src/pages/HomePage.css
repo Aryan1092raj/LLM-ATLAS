@@ -4,8 +4,12 @@
 
 .hero {
   position: relative;
-  padding: clamp(48px, 8vw, 88px) clamp(20px, 4vw, 56px);
-  margin-top: var(--s-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-5);
+  padding: clamp(24px, 3.5vw, 48px);
+  margin-top: var(--s-4);
   border-radius: var(--r-lg);
   background: var(--clay-surface-raised);
   box-shadow: var(--clay-shadow-out-lg);
@@ -18,14 +22,20 @@
   filter: blur(40px);
   pointer-events: none;
   opacity: 0.55;
+  animation: hero-drift 14s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  to { transform: translate(var(--drift-x), 28px) scale(1.15); }
 }
 .hero::before {
   width: 240px; height: 240px;
+  --drift-x: -48px;
   top: -60px; right: -40px;
   background: radial-gradient(circle, #ffb3a8 0%, transparent 70%);
 }
 .hero::after {
   width: 300px; height: 300px;
+  --drift-x: 56px;
   bottom: -100px; left: -60px;
   background: radial-gradient(circle, #84e3d2 0%, transparent 70%);
 }
@@ -53,7 +63,7 @@
 /* --- Filter ribbon ------------------------------------------------- */
 
 .filter-ribbon {
-  margin-top: var(--s-6);
+  margin-top: var(--s-4);
   padding: var(--s-3) var(--s-4);
   background: var(--clay-surface-raised);
   border-radius: var(--r-pill);
@@ -97,6 +107,7 @@
   gap: 8px;
   overflow-x: auto;
   scrollbar-width: thin;
+  scrollbar-color: rgba(160, 152, 195, 0.45) transparent;
 }
 .company-ribbon::-webkit-scrollbar { height: 6px; }
 
@@ -139,15 +150,16 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--s-4);
-  margin-top: var(--s-6);
+  margin-top: var(--s-4);
 }
 
 /* --- Stats strip --------------------------------------------------- */
 
 .stats-strip {
-  margin-top: var(--s-6);
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-3);
 }
 .stats-strip__item {
@@ -241,10 +253,10 @@
     gap: var(--s-3);
     margin-top: var(--s-4);
   }
+}
 
-  .stats-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@media (max-width: 880px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (min-width: 641px) and (max-width: 1024px) {
