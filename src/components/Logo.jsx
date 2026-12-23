@@ -2,10 +2,7 @@ import React from "react";
 
 /**
  * Brand mark — renders the favicon asset as an <img>.
- * Same file as /public/favicon.svg, so navbar + cards + browser tab
- * all share one visual identity.
- *
- * Sized via the `size` prop; the underlying SVG is fully scalable.
+ * Same file as the browser-tab icon. Sized via the `size` prop.
  */
 export default function Logo({ size = 36, withShadow = true, title = "LLM Atlas" }) {
   const style = withShadow
@@ -16,7 +13,7 @@ export default function Logo({ size = 36, withShadow = true, title = "LLM Atlas"
     : {};
   return (
     <img
-      src={`${process.env.PUBLIC_URL}/favicon.svg`}
+      src={`${process.env.PUBLIC_URL}/favicon-96x96.png`}
       alt={title}
       width={size}
       height={size}
