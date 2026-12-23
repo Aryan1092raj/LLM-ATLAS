@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 from dataclasses import dataclass
 from datetime import date
@@ -50,32 +51,36 @@ from resolve.normalize import normalize_name
 # Family classification
 # ---------------------------------------------------------------------------
 
+# config.json model types whose published architecture is a plain dense text transformer.
+DENSE_MODEL_TYPES = {
+    "bloom", "falcon", "gemma", "gemma2", "gemma3_text", "gpt2", "gpt_neox", "gptj", "granite",
+    "hunyuan_v1_dense", "internlm3", "llama", "mistral", "olmo", "olmo2", "opt", "phi", "phi3",
+    "qwen2", "qwen3", "smollm3", "stablelm", "starcoder2",
+}
+
+
 def classify_family(name: str, config: dict | None, raw: dict | None) -> str:
-    """Pick a family from name heuristics + config signals."""
+    """Pick a family from config signals, then from the name. "unknown" when neither says."""
     n = (name or "").lower()
+    mt = ((config or {}).get("model_type") or "").lower()
     if config:
-        mt = (config.get("model_type") or "").lower()
-        if "mamba" in mt or "ssm" in mt:
+        if "mamba" in mt or "ssm" in mt or "hybrid" in mt or mt.startswith("nemotron_h"):
             return "hybrid_attention_ssm"
-        # MoE signals in config.
-        if config.get("num_local_experts") or config.get("num_experts") or config.get("moe"):
+        if "moe" in mt or any(config.get(k) for k in ("num_local_experts", "num_experts", "n_routed_experts", "moe")):
             return "moe"
         if config.get("num_loops") and int(config.get("num_loops", 1)) > 1:
             return "looped"
 
-    # Name-pattern fallbacks.
-    if any(k in n for k in ("mixtral", "moe", "dbrx", "deepseek-v3", "deepseek v3", "deepseek-r1", "deepseek r1", "deepseek-v4", "deepseek v4")) or __import__("re").search(r'\d+b[_-]?a\d+b', n):
+    if any(k in n for k in ("mixtral", "moe", "dbrx", "deepseek-v3", "deepseek v3", "deepseek-r1", "deepseek r1", "deepseek-v4", "deepseek v4")) or re.search(r"\d+b[_-]?a\d+", n):
         if not any(k in n for k in ("lite", "tiny", "distill", "math-7b", "math-1.5b")):
             return "moe"
-    if "mamba" in n or "falcon3-mamba" in n or "jamba" in n:
+    if "mamba" in n or "jamba" in n or "rwkv" in n:
         return "hybrid_attention_ssm"
-    if any(k in n for k in ("nanbeige", "rwkv")):
-        return "looped" if "nanbeige" in n else "hybrid_attention_ssm"
-    if any(k in n for k in ("gpt-4o", "claude", "gemini", "4o", "vision")):
+    if "nanbeige" in n:
+        return "looped"
+    if any(k in n for k in ("claude", "gemini", "4o", "vision")) or re.search(r"(^|_)(vl|ocr)(_|$)|vision|llava", mt):
         return "multimodal"
-    if any(k in n for k in ("r1", "reasoning", "o1", "o3")):
-        return "dense"
-    return "dense"
+    return "dense" if mt in DENSE_MODEL_TYPES else "unknown"
 
 
 # ---------------------------------------------------------------------------
@@ -281,6 +286,13 @@ def refresh_model(model: dict, sources: dict[str, dict]) -> None:
     """Update a model in place from live sources. Unchanged values keep their fetched_at."""
     ids = [i for i in [model.get("id"), *(model.get("aliases") or [])] if i and "/" in i]
     live = next((sources["prices"][i.lower()] for i in ids if i.lower() in sources["prices"]), None)
+    if sources["prices"]:
+        for row in model.get("pricing") or []:
+            if row.get("provider") == "openrouter":
+                if live:
+                    row.pop("delisted", None)
+                else:
+                    row["delisted"] = True
     if live:
         _refresh_price(model, live)
         specs = model.setdefault("architecture_specs", {})
@@ -404,7 +416,7 @@ def main() -> int:
         "schema_version": 1,
         "last_updated": now(),
         "sources": {},
-        "families": ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal"],
+        "families": ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal", "unknown"],
         "companies": {},
     }
     new_candidates = load_normalized().get("new", [])

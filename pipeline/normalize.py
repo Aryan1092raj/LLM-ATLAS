@@ -80,7 +80,7 @@ class CanonicalIndex:
                         {"name": "Epoch AI — Notable Models", "url": "https://epochai.org/data/notable-models"},
                     ]
                 },
-                "families": ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal"],
+                "families": ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal", "unknown"],
                 "companies": {},
             }
             return idx
@@ -121,7 +121,12 @@ VENDOR_HINTS = {
     "z-ai/": "zai",
     "cohere/": "cohere",
     "stabilityai/": "stability",
-    "bytedance/": "bytedance",
+    "bytedance/": "bytedance", "bytedance-seed/": "bytedance",
+    "xiaomimimo/": "xiaomi",
+    "openai-community/": "openai",
+    "alibaba-nlp/": "qwen",
+    "stepfun-ai/": "stepfun",
+    "liquidai/": "liquid",
     "01-ai/": "01-ai",
     "nousresearch/": "nousresearch",
     "allenai/": "allenai",
