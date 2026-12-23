@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { lazy, Suspense, useEffect, useMemo, useRef } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
 import "./index.css";
 import "./styles/animations.css";
 import "./App.css";
 
 import { useLiveData } from "./hooks/useLiveData";
+import { buildCatalog } from "./lib/catalog";
+import { describePage } from "./lib/seo";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
@@ -21,6 +23,9 @@ import CalculatorPage from "./pages/CalculatorPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { DataContext } from "./context/DataContext";
 
+const ExplorePage = lazy(() => import("./pages/ExplorePage"));
+const AdminPage = lazy(() => import("./pages/AdminPage"));
+
 function Shell() {
   const { data, error, loading } = useLiveData();
   const navigationType = useNavigationType();
@@ -28,26 +33,14 @@ function Shell() {
 
   const ctxValue = useMemo(() => {
     if (!data) return { data: null, companies: [], allModels: [], findModel: () => null };
-    const companies = Object.entries(data.companies || {}).map(([key, v]) => ({
-      key,
-      ...v,
-      // Sources write "OpenAI: GPT-4o" or "Qwen/Qwen3-8B"; the company is shown next to the name.
-      models: (v.models || []).map((m) => ({ ...m, name: m.name.replace(/^([^:]+: |[^/ ]+\/)/, "") }))
-    }));
-    const allModels = companies.flatMap((c) =>
-      c.models.map((m) => ({ ...m, companyKey: c.key, companyName: c.name, companyImage: c.image }))
-    );
-    const findModel = (idOrName) =>
-      allModels.find(
-        (m) => m.id === idOrName || m.name === idOrName || (m.aliases || []).includes(idOrName)
-      );
-    return { data, companies, allModels, findModel };
+    return buildCatalog(data);
   }, [data]);
 
   const navItems = [
     { id: "home", label: "Home", to: "/" },
     { id: "compare", label: "Compare", to: "/compare" },
     { id: "calculator", label: "Calculator", to: "/calculator" },
+    { id: "explore", label: "3D Map", to: "/explore" },
     { id: "families", label: "Families", to: "/families" },
     { id: "timeline", label: "Timeline", to: "/timeline" },
     { id: "methodology", label: "Methodology", to: "/methodology" }
@@ -57,6 +50,7 @@ function Shell() {
     const p = location.pathname;
     if (p.startsWith("/compare")) return "compare";
     if (p.startsWith("/calculator")) return "calculator";
+    if (p.startsWith("/explore")) return "explore";
     if (p.startsWith("/families") || p.startsWith("/family/")) return "families";
     if (p.startsWith("/timeline")) return "timeline";
     if (p.startsWith("/methodology")) return "methodology";
@@ -74,17 +68,8 @@ function Shell() {
   }, [location.pathname, navigationType]);
 
   useEffect(() => {
-    const p = location.pathname;
-    if (p.startsWith("/calculator")) document.title = "LLM Pricing & Cost Calculator — LLM Atlas";
-    else if (p.startsWith("/timeline")) document.title = "LLM Timeline & Milestones — LLM Atlas";
-    else if (p.startsWith("/family/")) document.title = `${p.split("/family/")[1].replace(/_/g, " ").toUpperCase()} Architecture — LLM Atlas`;
-    else if (p.startsWith("/families")) document.title = "Architecture Families — LLM Atlas";
-    else if (p.startsWith("/compare")) document.title = "Compare LLMs Side-by-Side — LLM Atlas";
-    else if (p.startsWith("/methodology")) document.title = "Methodology & Scoring — LLM Atlas";
-    else if (p.startsWith("/changelog")) document.title = "Ingestion Pipeline Log & Changelog — LLM Atlas";
-    else if (p.startsWith("/model/")) document.title = `${decodeURIComponent(p.replace("/model/", ""))} — LLM Atlas`;
-    else document.title = "LLM Atlas — Architecture & Benchmarks, Honestly";
-  }, [location.pathname]);
+    if (data) document.title = describePage(location.pathname, ctxValue).title;
+  }, [location.pathname, data, ctxValue]);
 
   if (loading) return <LoadingScreen />;
   if (error) {
@@ -115,6 +100,8 @@ function Shell() {
           <Route path="/model/*" element={<ModelDetailPage />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/calculator" element={<CalculatorPage />} />
+          <Route path="/explore" element={<Suspense fallback={null}><ExplorePage /></Suspense>} />
+          <Route path="/admin" element={<Suspense fallback={null}><AdminPage /></Suspense>} />
           <Route path="/families" element={<FamiliesPage />} />
           <Route path="/family/:familyId" element={<FamilyExplainerPage />} />
           <Route path="/timeline" element={<TimelinePage />} />
