@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-23T05:54:56Z",
+  "last_updated": "2026-12-23T06:13:24Z",
   "sources": {
     "primary": [
       {
@@ -6474,9 +6474,9 @@
           "pricing": [
             {
               "provider": "openrouter",
-              "input_price_per_m": 0.06375,
-              "output_price_per_m": 0.19125,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
+              "input_price_per_m": 0.075,
+              "output_price_per_m": 0.225,
+              "fetched_at": "2026-12-23T06:13:15+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -10613,9 +10613,9 @@
           "pricing": [
             {
               "provider": "openrouter",
-              "input_price_per_m": 0.019,
-              "output_price_per_m": 0.13,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
+              "input_price_per_m": 0.3,
+              "output_price_per_m": 1.2,
+              "fetched_at": "2026-12-23T06:13:15+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -10801,9 +10801,9 @@
           "pricing": [
             {
               "provider": "openrouter",
-              "input_price_per_m": 0.66,
-              "output_price_per_m": 1.98,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
+              "input_price_per_m": 1.32,
+              "output_price_per_m": 3.96,
+              "fetched_at": "2026-12-23T06:13:15+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
