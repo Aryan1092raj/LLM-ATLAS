@@ -48,7 +48,6 @@ export default function ModelCard({ model, onClick }) {
         <div className="model-card__logo" aria-hidden="true">
           <ModelIcon model={model} size={44} />
         </div>
-        <StatusChip status={model.status} />
       </div>
 
       <div>

@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo } from "react";
-import { BrowserRouter, Routes, Route, useNavigate, useLocation, useNavigationType } from "react-router-dom";
+import React, { useEffect, useMemo, useRef } from "react";
+import { BrowserRouter, Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
 import "./index.css";
 import "./styles/animations.css";
 import "./App.css";
@@ -23,15 +23,19 @@ import { DataContext } from "./context/DataContext";
 
 function Shell() {
   const { data, error, loading } = useLiveData();
-  const navigate = useNavigate();
   const navigationType = useNavigationType();
   const location = useLocation();
 
   const ctxValue = useMemo(() => {
     if (!data) return { data: null, companies: [], allModels: [], findModel: () => null };
-    const companies = Object.entries(data.companies || {}).map(([key, v]) => ({ key, ...v }));
+    const companies = Object.entries(data.companies || {}).map(([key, v]) => ({
+      key,
+      ...v,
+      // Sources write "OpenAI: GPT-4o" or "Qwen/Qwen3-8B"; the company is shown next to the name.
+      models: (v.models || []).map((m) => ({ ...m, name: m.name.replace(/^([^:]+: |[^/ ]+\/)/, "") }))
+    }));
     const allModels = companies.flatMap((c) =>
-      (c.models || []).map((m) => ({ ...m, companyKey: c.key, companyName: c.name, companyImage: c.image }))
+      c.models.map((m) => ({ ...m, companyKey: c.key, companyName: c.name, companyImage: c.image }))
     );
     const findModel = (idOrName) =>
       allModels.find(
@@ -41,12 +45,12 @@ function Shell() {
   }, [data]);
 
   const navItems = [
-    { id: "home", label: "Home", onClick: () => navigate("/") },
-    { id: "compare", label: "Compare", onClick: () => navigate("/compare") },
-    { id: "calculator", label: "Calculator", onClick: () => navigate("/calculator") },
-    { id: "families", label: "Families", onClick: () => navigate("/families") },
-    { id: "timeline", label: "Timeline", onClick: () => navigate("/timeline") },
-    { id: "methodology", label: "Methodology", onClick: () => navigate("/methodology") }
+    { id: "home", label: "Home", to: "/" },
+    { id: "compare", label: "Compare", to: "/compare" },
+    { id: "calculator", label: "Calculator", to: "/calculator" },
+    { id: "families", label: "Families", to: "/families" },
+    { id: "timeline", label: "Timeline", to: "/timeline" },
+    { id: "methodology", label: "Methodology", to: "/methodology" }
   ];
 
   const activeId = (() => {
@@ -62,7 +66,10 @@ function Shell() {
   })();
 
   // Back and forward keep the browser's own scroll position.
+  const lastPath = useRef(location.pathname);
   useEffect(() => {
+    if (lastPath.current === location.pathname) return;
+    lastPath.current = location.pathname;
     if (navigationType !== "POP") window.scrollTo(0, 0);
   }, [location.pathname, navigationType]);
 
@@ -97,15 +104,8 @@ function Shell() {
       <Navbar
         items={navItems}
         activeId={activeId}
-        brand={{ name: "LLM Atlas", onClick: () => navigate("/") }}
         cta={
-          <button
-            className="btn btn--accent"
-            onClick={() => navigate("/compare")}
-            aria-label="Compare models"
-          >
-            Compare →
-          </button>
+          <Link to="/compare" className="btn btn--accent">Compare →</Link>
         }
       />
       <main id="main" className="container" tabIndex={-1}>

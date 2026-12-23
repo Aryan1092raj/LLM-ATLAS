@@ -32,6 +32,12 @@ test('returns null for an empty benchmark list', () => {
   expect(pickHeadlineBenchmark([])).toBeNull();
 });
 
+test('ignores Arena boards other than text', () => {
+  const vision = { benchmark_name: 'Arena-ELO-Vision', score: 1300 };
+  expect(pickHeadlineBenchmark([vision])).toBeNull();
+  expect(pickHeadlineBenchmark([vision, { benchmark_name: 'Arena-ELO', score: 1200 }])).toBe(1200);
+});
+
 test('returns null when benchmarks are missing', () => {
   expect(pickHeadlineBenchmark(null)).toBeNull();
 });

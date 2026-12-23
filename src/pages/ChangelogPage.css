@@ -98,7 +98,7 @@
 }
 
 .changelog-day summary {
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   display: flex; justify-content: space-between; align-items: baseline;
   list-style: none;
   font-weight: 700;

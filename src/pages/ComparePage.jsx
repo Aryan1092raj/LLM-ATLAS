@@ -13,6 +13,7 @@ import {
   disclosureLabel,
   fmtScore
 } from "../lib/format";
+import ModelBrowser from "../components/ModelBrowser";
 import ModelIcon from "../components/ModelIcon";
 import ComparisonDiagram from "../components/ComparisonDiagram";
 import BenchmarkRadar from "../components/BenchmarkRadar";
@@ -52,8 +53,15 @@ export default function ComparePage() {
 
   const updateIds = (next) => {
     setIds(next);
-    if (next.length) setParams({ ids: next.join(",") }, { replace: true });
-    else setParams({}, { replace: true });
+    setParams(
+      (prev) => {
+        const query = new URLSearchParams(prev);
+        if (next.length) query.set("ids", next.join(","));
+        else query.delete("ids");
+        return query;
+      },
+      { replace: true }
+    );
   };
 
   const toggle = (id) => {
@@ -214,11 +222,16 @@ export default function ComparePage() {
 
       <section style={{ marginTop: 24 }}>
         <h2 style={{ marginBottom: 16 }}>Pick models</h2>
-        <ModelPickerGrid
-          allModels={allModels}
-          selectedIds={ids}
-          onToggle={toggle}
-          disabled={ids.length >= MAX_SLOTS && !ids.length}
+        <ModelBrowser
+          models={allModels}
+          renderItem={(m) => (
+            <PickerCard
+              model={m}
+              selected={ids.includes(m.id)}
+              full={ids.length >= MAX_SLOTS && !ids.includes(m.id)}
+              onToggle={toggle}
+            />
+          )}
         />
       </section>
     </div>
@@ -363,122 +376,26 @@ function unionBenchmarks(models) {
   return Array.from(set).sort();
 }
 
-function ModelPickerGrid({ allModels, selectedIds, onToggle, disabled }) {
-  const [q, setQ] = useState("");
-  const [companyTab, setCompanyTab] = useState("all");
-
-  const { minorCompanyKeys, companyTabs } = useMemo(() => {
-    const counts = new Map();
-    const names = new Map();
-    for (const m of allModels) {
-      const key = m.companyKey || "other";
-      const name = m.companyName || "Other";
-      counts.set(key, (counts.get(key) || 0) + 1);
-      names.set(key, name);
-    }
-
-    const major = [];
-    const minorKeys = new Set();
-    let minorTotal = 0;
-
-    for (const [key, cnt] of counts.entries()) {
-      if (cnt > 3) {
-        major.push({ key, name: names.get(key), count: cnt });
-      } else {
-        minorKeys.add(key);
-        minorTotal += cnt;
-      }
-    }
-    major.sort((a, b) => b.count - a.count);
-
-    const tabs = [
-      { id: "all", label: "All Companies", count: allModels.length },
-      ...major.map((c) => ({ id: c.key, label: c.name, count: c.count })),
-      ...(minorTotal > 0 ? [{ id: "others", label: "Others", count: minorTotal }] : [])
-    ];
-
-    return { minorCompanyKeys: minorKeys, companyTabs: tabs };
-  }, [allModels]);
-
-  const filtered = useMemo(() => {
-    const ql = q.trim().toLowerCase();
-    return allModels.filter((m) => {
-      if (companyTab !== "all") {
-        if (companyTab === "others") {
-          if (!minorCompanyKeys.has(m.companyKey)) return false;
-        } else if (m.companyKey !== companyTab) {
-          return false;
-        }
-      }
-      if (!ql) return true;
-      return (
-        m.name.toLowerCase().includes(ql) ||
-        m.companyName.toLowerCase().includes(ql) ||
-        (m.aliases || []).some((a) => a.toLowerCase().includes(ql))
-      );
-    });
-  }, [allModels, q, companyTab, minorCompanyKeys]);
-
+function PickerCard({ model, selected, full, onToggle }) {
   return (
-    <>
-      <div className="filter-ribbon fx-rise" style={{ marginBottom: 12 }}>
-        <div className="field filter-ribbon__search">
-          <span aria-hidden="true" style={{ color: "var(--clay-ink-faint)" }}>⌕</span>
-          <input
-            type="search"
-            placeholder="Search models to add…"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            aria-label="Search models"
-          />
+    <button
+      type="button"
+      className={`model-card picker ${selected ? "is-selected" : ""}`}
+      onClick={() => onToggle(model.id)}
+      disabled={full}
+      aria-pressed={selected}
+    >
+      <div className="model-card__head">
+        <div className="model-card__logo" aria-hidden="true">
+          <ModelIcon model={model} size={44} />
         </div>
+        {selected && <span className="chip chip--ok">Selected</span>}
       </div>
-
-      {/* Company tabs for fast company filtering */}
-      <div className="company-ribbon fx-rise" style={{ marginBottom: 20 }} role="tablist" aria-label="Company categories">
-        {companyTabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={companyTab === t.id}
-            className={`company-tab ${companyTab === t.id ? "is-active" : ""}`}
-            onClick={() => setCompanyTab(t.id)}
-          >
-            <span>{t.label}</span>
-            <span className="company-tab__count">{t.count}</span>
-          </button>
-        ))}
+      <div>
+        <h3 className="model-card__title">{model.name}</h3>
+        <div className="model-card__org">{model.companyName}</div>
       </div>
-
-      <div className="model-grid fx-scroll" role="list">
-        {filtered.map((m) => {
-          const isSel = selectedIds.includes(m.id);
-          const isFull = selectedIds.length >= 4 && !isSel;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              className={`model-card picker ${isSel ? "is-selected" : ""}`}
-              onClick={() => !isFull && onToggle(m.id)}
-              disabled={isFull}
-              aria-pressed={isSel}
-            >
-              <div className="model-card__head">
-                <div className="model-card__logo" aria-hidden="true">
-                  <ModelIcon model={m} size={44} />
-                </div>
-                {isSel && <span className="chip chip--ok">Selected</span>}
-              </div>
-              <div>
-                <h3 className="model-card__title">{m.name}</h3>
-                <div className="model-card__org">{m.companyName}</div>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-    </>
+    </button>
   );
 }
 

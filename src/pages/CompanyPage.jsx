@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { useParams, Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
+import ModelBrowser from "../components/ModelBrowser";
 import ModelCard from "../components/ModelCard";
 import ModelIcon from "../components/ModelIcon";
 
@@ -42,13 +43,10 @@ export default function CompanyPage() {
         </div>
       </header>
 
-      <div className="model-grid fx-stagger" role="list">
-        {company.models.map((m) => (
-          <div key={m.id} role="listitem">
-            <ModelCard model={{ ...m, companyName: company.name, companyKey: company.key }} />
-          </div>
-        ))}
-      </div>
+      <ModelBrowser
+        models={company.models.map((m) => ({ ...m, companyName: company.name, companyKey: company.key }))}
+        renderItem={(m) => <ModelCard model={m} />}
+      />
     </div>
   );
 }

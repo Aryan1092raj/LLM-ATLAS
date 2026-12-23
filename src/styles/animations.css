@@ -50,9 +50,34 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .fx-scroll > * {
-      animation: fx-rise linear backwards;
+      /* Longhands only: the CSS minifier moves an `animation` shorthand
+         below animation-timeline, which resets the timeline. */
+      animation-name: fx-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: backwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+      animation-range-start: entry;
+      animation-range-end: entry 60%;
+    }
+  }
+}
+
+/* --- Reading progress, driven by page scroll -------------------------*/
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 70;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clay-accent), var(--clay-accent-2));
+      transform-origin: left;
+      animation-name: fx-grow;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
     }
   }
 }

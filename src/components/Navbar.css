@@ -6,7 +6,7 @@
   position: sticky;
   top: var(--s-4);
   z-index: 60;
-  width: min(1240px, 92vw);
+  width: min(1600px - 2 * var(--gutter), 100% - 2 * var(--gutter));
   margin: var(--s-4) auto 0;
   padding: 10px 14px 10px 22px;
   display: flex;
@@ -33,7 +33,7 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   font-size: 1.05rem;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .nav__logo {

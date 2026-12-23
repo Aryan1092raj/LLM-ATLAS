@@ -1,11 +1,10 @@
 import React, { useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { DataContext } from "../context/DataContext";
 import "./Footer.css";
 
 export default function Footer() {
-  const navigate = useNavigate();
   const { allModels = [], companies = [] } = useContext(DataContext) || {};
 
   const modelCount = allModels.length;
@@ -18,14 +17,12 @@ export default function Footer() {
           <div className="footer-grid">
             {/* About Section */}
             <div className="footer-about">
-              <button
-                type="button"
+              <Link to="/"
                 className="footer-brand__btn"
-                onClick={() => navigate("/")}
               >
                 <Logo size={28} />
                 <span>LLM Atlas</span>
-              </button>
+              </Link>
               <p className="footer-about__text">
                 LLM Atlas is an open-source platform tracking large language models across architecture families 
                 (Dense, MoE, Hybrid SSM, Looped, Multimodal), raw benchmarks (Arena ELO, MMLU-Pro, GPQA, MATH-500), 

@@ -75,6 +75,12 @@
   --s-7: 48px;
   --s-8: 64px;
 
+  --gutter: clamp(12px, 1.8vw, 28px);
+
+  /* --- Cursors ------------------------------------------------------*/
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M4 3 L21 14.5 L13 16.2 L9.2 24 Z' fill='%232b2640' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M4 3 L21 14.5 L13 16.2 L9.2 24 Z' fill='%237b6bf0' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
+
   /* --- Motion -------------------------------------------------------*/
   --ease-clay: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -106,6 +112,7 @@ body {
     radial-gradient(900px 600px at 50% 110%, #d6efe7 0%, transparent 60%),
     var(--clay-bg);
   background-attachment: fixed;
+  cursor: var(--cursor-default);
   min-height: 100vh;
 }
 
@@ -116,7 +123,9 @@ h3 { font-size: 1.1rem; font-weight: 600; }
 p  { line-height: 1.6; }
 
 a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; }
+button { font-family: inherit; }
+a, button, select, summary, [role="button"] { cursor: var(--cursor-pointer); }
+:disabled { cursor: not-allowed; }
 
 /* =====================================================================
  * Clay primitives
@@ -192,7 +201,37 @@ button { font-family: inherit; cursor: pointer; }
   font: inherit; color: var(--clay-ink);
 }
 .field input::placeholder { color: var(--clay-ink-faint); }
-.field:focus-within { box-shadow: var(--clay-shadow-in); }
+.field:focus-within { box-shadow: var(--clay-shadow-in); outline: 2px solid var(--clay-accent); }
+
+.select {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: var(--clay-surface);
+  color: var(--clay-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--clay-shadow-in-sm);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a5675' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.link-btn {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #5b4bd0;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 
 /* --- Chips ----------------------------------------------------------*/
 
@@ -218,9 +257,9 @@ button { font-family: inherit; cursor: pointer; }
 /* --- Layout helpers -------------------------------------------------*/
 
 .container {
-  width: min(1280px, 94vw);
+  width: min(1600px, 100%);
   margin: 0 auto;
-  padding: 0 clamp(12px, 3vw, 24px);
+  padding: 0 var(--gutter);
 }
 
 .section { padding: clamp(16px, 2.5vw, 32px) 0; }

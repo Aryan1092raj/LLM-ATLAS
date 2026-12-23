@@ -16,7 +16,7 @@
   text-align: left;
   color: inherit;
   font: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition:
     transform var(--t-base) var(--ease-clay),
     box-shadow var(--t-base) var(--ease-clay);
@@ -95,7 +95,7 @@
   background: transparent;
   border: 0;
   padding: 0;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   margin-bottom: var(--s-4);
 }
 .family-explainer__back:hover { text-decoration: underline; }
@@ -163,7 +163,7 @@
   border-radius: var(--r-md);
   box-shadow: var(--clay-shadow-out);
   display: flex; flex-direction: column; gap: var(--s-2);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   border: 0;
   text-align: left;
   color: inherit;
@@ -206,7 +206,7 @@
 .timeline-legend__item {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 0.8rem; color: var(--clay-ink-soft);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   background: transparent; border: 0; padding: 4px 6px;
   border-radius: var(--r-sm);
   font: inherit;
@@ -289,7 +289,7 @@
   border-radius: 50%;
   border: 2px solid var(--clay-surface);
   box-shadow: var(--clay-shadow-out-sm);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: transform var(--t-fast) var(--ease-clay);
 }
 .timeline-dot:hover { transform: translate(-50%, -50%) scale(1.3); z-index: 3; }

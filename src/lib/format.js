@@ -51,8 +51,9 @@ export function pickHeadlineBenchmark(benchmarks) {
   if (!benchmarks?.length) return null;
 
   // Arena-ELO is the preferred headline benchmark.
+  // Vision, Webdev and other boards use their own scales.
   const arena = benchmarks.find((b) =>
-    /arena[-_ ]?elo/i.test(b.benchmark_name)
+    /^arena[-_ ]?elo$/i.test(b.benchmark_name)
   );
 
   if (arena) return arena.score;

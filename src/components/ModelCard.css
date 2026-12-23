@@ -10,7 +10,7 @@
   background: var(--clay-surface-raised);
   border-radius: var(--r-md);
   box-shadow: var(--clay-shadow-out);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   text-align: left;
   border: 0;
   width: 100%;

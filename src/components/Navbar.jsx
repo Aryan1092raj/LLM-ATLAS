@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import "./Navbar.css";
 
@@ -6,12 +7,11 @@ import "./Navbar.css";
  * Navbar — clay pill, hamburger menu with a11y-correct drawer.
  *
  * Props:
- *   items:     [{ id, label, onClick }]   — primary nav items
- *   brand:     { name, onClick } — brand block (logo is rendered from <Logo/>)
+ *   items:     [{ id, label, to }]         — primary nav items
  *   cta:       ReactNode                   — right-side call-to-action
  *   activeId:  string                      — id of current section/page
  */
-export default function Navbar({ items = [], brand, cta, activeId }) {
+export default function Navbar({ items = [], cta, activeId }) {
   const [open, setOpen] = useState(false);
   const sheetRef = useRef(null);
   const burgerRef = useRef(null);
@@ -44,38 +44,26 @@ export default function Navbar({ items = [], brand, cta, activeId }) {
     if (e.target === e.currentTarget) close();
   };
 
-  const handleLinkClick = (fn) => (e) => {
-    close();
-    fn?.(e);
-  };
-
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
 
       <nav className="nav" aria-label="Primary">
-        <button
-          type="button"
-          className="nav__brand"
-          onClick={brand?.onClick}
-          aria-label={`${brand?.name || "Home"} — go to top`}
-        >
+        <Link to="/" className="nav__brand">
           <span className="nav__logo" aria-hidden="true"><Logo size={36} /></span>
-          <span>{brand?.name || "LLM Atlas"}</span>
-        </button>
+          <span>LLM Atlas</span>
+        </Link>
 
-        <div className="nav__links" role="menubar">
+        <div className="nav__links">
           {items.map((it) => (
-            <button
+            <Link
               key={it.id}
-              type="button"
-              role="menuitem"
+              to={it.to}
               className={`nav__link ${activeId === it.id ? "is-active" : ""}`}
-              onClick={it.onClick}
               aria-current={activeId === it.id ? "page" : undefined}
             >
               {it.label}
-            </button>
+            </Link>
           ))}
         </div>
 
@@ -106,19 +94,19 @@ export default function Navbar({ items = [], brand, cta, activeId }) {
         <aside className="nav__sheet-panel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="nav__sheet-title">Navigate</div>
           {items.map((it) => (
-            <button
+            <Link
               key={it.id}
-              type="button"
+              to={it.to}
               className={`nav__sheet-link ${activeId === it.id ? "is-active" : ""}`}
-              onClick={handleLinkClick(it.onClick)}
+              onClick={close}
               aria-current={activeId === it.id ? "page" : undefined}
             >
               <span>{it.label}</span>
               <span className="arrow" aria-hidden="true">→</span>
-            </button>
+            </Link>
           ))}
           {cta && (
-            <div style={{ marginTop: "auto", paddingTop: 16 }}>{cta}</div>
+            <div style={{ marginTop: "auto", paddingTop: 16 }} onClick={close}>{cta}</div>
           )}
         </aside>
       </div>
