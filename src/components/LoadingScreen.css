@@ -20,3 +20,11 @@
   animation: fx-spin 1.4s linear infinite;
   box-shadow: var(--clay-shadow-out-sm);
 }
+
+/* Page content sent by the server, shown until the data arrives. */
+.served { overflow-x: auto; }
+.served p { max-width: 70ch; margin: 12px 0; }
+.served h2 { margin: 28px 0 10px; }
+.served table { width: 100%; border-collapse: collapse; }
+.served th, .served td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(90, 86, 117, 0.15); }
+.served ul { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; list-style: none; }

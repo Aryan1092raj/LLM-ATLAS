@@ -22,6 +22,7 @@ export async function onRequest({ request, env }) {
   if (!shell.ok) return shell;
 
   const page = describePage(url.pathname, await loadCatalog(env, url));
+  const body = page.body();
   const content = (value) => ({ element: (el) => { el.setAttribute('content', value); } });
 
   const html = new HTMLRewriter()
@@ -38,7 +39,7 @@ export async function onRequest({ request, env }) {
         }
       }
     })
-    .on('#root', { element: (el) => { el.setInnerContent(`<div class="container section">${page.body()}</div>`, { html: true }); } })
+    .on('#root', { element: (el) => { if (body) el.setInnerContent(`<div class="container section served">${body}</div>`, { html: true }); } })
     .transform(shell);
 
   // The shell's validators do not cover the injected data.
