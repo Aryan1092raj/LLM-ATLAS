@@ -673,72 +673,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "~openai/gpt-mini-latest",
-          "name": "OpenAI GPT Mini Latest",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~openai/gpt-mini-latest",
-            "OpenAI GPT Mini Latest"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 400000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:56Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.75,
-              "output_price_per_m": 4.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "~openai/gpt-latest",
-          "name": "OpenAI GPT Latest",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~openai/gpt-latest",
-            "OpenAI GPT Latest"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:57Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 5.0,
-              "output_price_per_m": 30.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "openai/gpt-5.5",
           "name": "OpenAI: GPT-5.5",
           "family": "dense",
@@ -779,39 +713,6 @@
               "provider": "openrouter",
               "input_price_per_m": 5.0,
               "output_price_per_m": 30.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "openai/gpt-5.5:batch",
-          "name": "OpenAI: GPT-5.5 (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5.5:batch",
-            "OpenAI: GPT-5.5 (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1050000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:57Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 2.5,
-              "output_price_per_m": 15.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -901,39 +802,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "openai/gpt-5.4-nano:batch",
-          "name": "OpenAI: GPT-5.4 Nano (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5.4-nano:batch",
-            "OpenAI: GPT-5.4 Nano (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 400000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:00Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.1,
-              "output_price_per_m": 0.625,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "openai/gpt-5.4-mini",
           "name": "OpenAI: GPT-5.4 Mini",
           "family": "dense",
@@ -981,39 +849,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.75,
               "output_price_per_m": 4.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "openai/gpt-5.4-mini:batch",
-          "name": "OpenAI: GPT-5.4 Mini (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5.4-mini:batch",
-            "OpenAI: GPT-5.4 Mini (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 400000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:00Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.375,
-              "output_price_per_m": 2.25,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -1103,39 +938,6 @@
               "input_price_per_m": 2.5,
               "output_price_per_m": 15.0,
               "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "openai/gpt-5.4:batch",
-          "name": "OpenAI: GPT-5.4 (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5.4:batch",
-            "OpenAI: GPT-5.4 (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1050000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:02Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 1.25,
-              "output_price_per_m": 7.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -1468,39 +1270,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "openai/gpt-5.2:batch",
-          "name": "OpenAI: GPT-5.2 (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5.2:batch",
-            "OpenAI: GPT-5.2 (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 400000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:06Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.875,
-              "output_price_per_m": 7.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "openai/gpt-5.1-codex-max",
           "name": "OpenAI: GPT-5.1-Codex-Max",
           "family": "dense",
@@ -1582,39 +1351,6 @@
               "input_price_per_m": 1.25,
               "output_price_per_m": 10.0,
               "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "openai/gpt-5.1:batch",
-          "name": "OpenAI: GPT-5.1 (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5.1:batch",
-            "OpenAI: GPT-5.1 (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 400000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:08Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.625,
-              "output_price_per_m": 5.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -1740,7 +1476,7 @@
           "id": "openai/gpt-oss-safeguard-20b",
           "name": "OpenAI: gpt-oss-safeguard-20b",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -1751,9 +1487,9 @@
             "Developer": "Openai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 131072,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:09Z"
           },
           "benchmarks": [],
@@ -2023,39 +1759,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "openai/gpt-5:batch",
-          "name": "OpenAI: GPT-5 (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5:batch",
-            "OpenAI: GPT-5 (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:13Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.625,
-              "output_price_per_m": 5.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "openai/gpt-5-mini",
           "name": "OpenAI: GPT-5 Mini",
           "family": "dense",
@@ -2096,39 +1799,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.25,
               "output_price_per_m": 2.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "openai/gpt-5-mini:batch",
-          "name": "OpenAI: GPT-5 Mini (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5-mini:batch",
-            "OpenAI: GPT-5 Mini (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:13Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.125,
-              "output_price_per_m": 1.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -2185,43 +1855,10 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "openai/gpt-5-nano:batch",
-          "name": "OpenAI: GPT-5 Nano (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-5-nano:batch",
-            "OpenAI: GPT-5 Nano (batch)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:14Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.024999999999999998,
-              "output_price_per_m": 0.19999999999999998,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "openai/gpt-oss-120b",
           "name": "OpenAI: gpt-oss-120b",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -2232,9 +1869,9 @@
             "Developer": "Openai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 131072,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:14Z"
           },
           "benchmarks": [
@@ -2262,7 +1899,7 @@
           "id": "openai/gpt-oss-20b",
           "name": "OpenAI: gpt-oss-20b",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -2273,9 +1910,9 @@
             "Developer": "Openai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 131072,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:14Z"
           },
           "benchmarks": [
@@ -2292,39 +1929,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.03,
               "output_price_per_m": 0.13,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "openai/gpt-oss-20b:free",
-          "name": "OpenAI: gpt-oss-20b (free)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "openai/gpt-oss-20b:free",
-            "OpenAI: gpt-oss-20b (free)"
-          ],
-          "features": {
-            "Developer": "Openai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:14Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -4403,72 +4007,6 @@
           "why": "Cheapest Claude 3, efficient closed pick."
         },
         {
-          "id": "anthropic/claude-sonnet-5:batch",
-          "name": "Anthropic: Claude Sonnet 5 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-sonnet-5:batch",
-            "Anthropic: Claude Sonnet 5 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:52Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 1.0,
-              "output_price_per_m": 5.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "~anthropic/claude-fable-latest",
-          "name": "Anthropic: Claude Fable Latest",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~anthropic/claude-fable-latest",
-            "Anthropic: Claude Fable Latest"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:53Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 8.0,
-              "output_price_per_m": 40.0,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "anthropic/claude-fable-5",
           "name": "Anthropic: Claude Fable 5",
           "family": "multimodal",
@@ -4523,39 +4061,6 @@
               "provider": "openrouter",
               "input_price_per_m": 10.0,
               "output_price_per_m": 50.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "anthropic/claude-fable-5:batch",
-          "name": "Anthropic: Claude Fable 5 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-fable-5:batch",
-            "Anthropic: Claude Fable 5 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:53Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 5.0,
-              "output_price_per_m": 25.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -4652,39 +4157,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "anthropic/claude-opus-4.8:batch",
-          "name": "Anthropic: Claude Opus 4.8 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-opus-4.8:batch",
-            "Anthropic: Claude Opus 4.8 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:55Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 2.5,
-              "output_price_per_m": 12.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "anthropic/claude-opus-4.7-fast",
           "name": "Anthropic: Claude Opus 4.7 (Fast)",
           "family": "multimodal",
@@ -4711,105 +4183,6 @@
               "input_price_per_m": 30.0,
               "output_price_per_m": 150.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "~anthropic/claude-haiku-latest",
-          "name": "Anthropic Claude Haiku Latest",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~anthropic/claude-haiku-latest",
-            "Anthropic Claude Haiku Latest"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:56Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.1,
-              "output_price_per_m": 0.5,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "~anthropic/claude-sonnet-latest",
-          "name": "Anthropic Claude Sonnet Latest",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~anthropic/claude-sonnet-latest",
-            "Anthropic Claude Sonnet Latest"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:57Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 2.0,
-              "output_price_per_m": 10.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "~anthropic/claude-opus-latest",
-          "name": "Anthropic: Claude Opus Latest",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~anthropic/claude-opus-latest",
-            "Anthropic: Claude Opus Latest"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:58Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 4.0,
-              "output_price_per_m": 20.0,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -4864,39 +4237,6 @@
               "provider": "openrouter",
               "input_price_per_m": 5.0,
               "output_price_per_m": 25.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "anthropic/claude-opus-4.7:batch",
-          "name": "Anthropic: Claude Opus 4.7 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-opus-4.7:batch",
-            "Anthropic: Claude Opus 4.7 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:59Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 2.5,
-              "output_price_per_m": 12.5,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -5015,72 +4355,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "anthropic/claude-opus-4.6:batch",
-          "name": "Anthropic: Claude Opus 4.6 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-opus-4.6:batch",
-            "Anthropic: Claude Opus 4.6 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:04Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 2.5,
-              "output_price_per_m": 12.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "anthropic/claude-opus-4.5:batch",
-          "name": "Anthropic: Claude Opus 4.5 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-opus-4.5:batch",
-            "Anthropic: Claude Opus 4.5 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 200000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:08Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 2.5,
-              "output_price_per_m": 12.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "anthropic/claude-haiku-4.5",
           "name": "Anthropic: Claude Haiku 4.5",
           "family": "multimodal",
@@ -5121,72 +4395,6 @@
               "provider": "openrouter",
               "input_price_per_m": 1.0,
               "output_price_per_m": 5.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "anthropic/claude-haiku-4.5:batch",
-          "name": "Anthropic: Claude Haiku 4.5 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-haiku-4.5:batch",
-            "Anthropic: Claude Haiku 4.5 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 200000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:10Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.5,
-              "output_price_per_m": 2.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "anthropic/claude-sonnet-4.5:batch",
-          "name": "Anthropic: Claude Sonnet 4.5 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-sonnet-4.5:batch",
-            "Anthropic: Claude Sonnet 4.5 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:10Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 1.5,
-              "output_price_per_m": 7.5,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -5236,39 +4444,6 @@
               "input_price_per_m": 15.0,
               "output_price_per_m": 75.0,
               "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "anthropic/claude-opus-4.1:batch",
-          "name": "Anthropic: Claude Opus 4.1 (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "anthropic/claude-opus-4.1:batch",
-            "Anthropic: Claude Opus 4.1 (batch)"
-          ],
-          "features": {
-            "Developer": "Anthropic"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 200000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:14Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 7.5,
-              "output_price_per_m": 37.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -6011,39 +5186,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "google/gemini-3.6-flash:batch",
-          "name": "Google: Gemini 3.6 Flash (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-3.6-flash:batch",
-            "Google: Gemini 3.6 Flash (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:50Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.375,
-              "output_price_per_m": 1.875,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "google/gemini-3.5-flash-lite",
           "name": "Google: Gemini 3.5 Flash Lite",
           "family": "multimodal",
@@ -6091,39 +5233,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.3,
               "output_price_per_m": 2.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "google/gemini-3.5-flash-lite:batch",
-          "name": "Google: Gemini 3.5 Flash Lite (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-3.5-flash-lite:batch",
-            "Google: Gemini 3.5 Flash Lite (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:50Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.15,
-              "output_price_per_m": 1.25,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -6286,39 +5395,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "google/gemini-3.5-flash:batch",
-          "name": "Google: Gemini 3.5 Flash (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-3.5-flash:batch",
-            "Google: Gemini 3.5 Flash (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:55Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.75,
-              "output_price_per_m": 4.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "google/gemini-3.1-flash-lite",
           "name": "Google: Gemini 3.1 Flash Lite",
           "family": "multimodal",
@@ -6344,105 +5420,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.25,
               "output_price_per_m": 1.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "google/gemini-3.1-flash-lite:batch",
-          "name": "Google: Gemini 3.1 Flash Lite (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-3.1-flash-lite:batch",
-            "Google: Gemini 3.1 Flash Lite (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:55Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.125,
-              "output_price_per_m": 0.75,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "~google/gemini-pro-latest",
-          "name": "Google Gemini Pro Latest",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~google/gemini-pro-latest",
-            "Google Gemini Pro Latest"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:56Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 4.0,
-              "output_price_per_m": 20.0,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "~google/gemini-flash-latest",
-          "name": "Google Gemini Flash Latest",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~google/gemini-flash-latest",
-            "Google Gemini Flash Latest"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:56Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 1.5,
-              "output_price_per_m": 7.5,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -6484,39 +5461,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "google/gemma-4-26b-a4b-it:free",
-          "name": "Google: Gemma 4 26B A4B  (free)",
-          "family": "dense",
-          "disclosure": "open_weight",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemma-4-26b-a4b-it:free",
-            "Google: Gemma 4 26B A4B  (free)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "open_weight",
-            "context_window": 262144,
-            "license": "Open Source / Check Repo",
-            "fetched_at": "2026-07-30T12:31:59Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "google/gemma-4-31b-it",
           "name": "Google: Gemma 4 31B",
           "family": "dense",
@@ -6543,39 +5487,6 @@
               "input_price_per_m": 0.2,
               "output_price_per_m": 0.4,
               "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "google/gemma-4-31b-it:free",
-          "name": "Google: Gemma 4 31B (free)",
-          "family": "dense",
-          "disclosure": "open_weight",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemma-4-31b-it:free",
-            "Google: Gemma 4 31B (free)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "open_weight",
-            "context_window": 262144,
-            "license": "Open Source / Check Repo",
-            "fetched_at": "2026-07-30T12:31:59Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -6832,39 +5743,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "google/gemini-3.1-pro-preview:batch",
-          "name": "Google: Gemini 3.1 Pro Preview (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-3.1-pro-preview:batch",
-            "Google: Gemini 3.1 Pro Preview (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:03Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 1.0,
-              "output_price_per_m": 6.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "google/gemini-3-flash-preview",
           "name": "Google: Gemini 3 Flash Preview",
           "family": "multimodal",
@@ -6890,39 +5768,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.5,
               "output_price_per_m": 3.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "google/gemini-3-flash-preview:batch",
-          "name": "Google: Gemini 3 Flash Preview (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-3-flash-preview:batch",
-            "Google: Gemini 3 Flash Preview (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:05Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.25,
-              "output_price_per_m": 1.5,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -7030,39 +5875,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "google/gemini-2.5-flash-lite:batch",
-          "name": "Google: Gemini 2.5 Flash Lite (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-2.5-flash-lite:batch",
-            "Google: Gemini 2.5 Flash Lite (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:15Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.049999999999999996,
-              "output_price_per_m": 0.19999999999999998,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "google/gemini-2.5-flash",
           "name": "Google: Gemini 2.5 Flash",
           "family": "multimodal",
@@ -7103,72 +5915,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.3,
               "output_price_per_m": 2.5,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "google/gemini-2.5-flash:batch",
-          "name": "Google: Gemini 2.5 Flash (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-2.5-flash:batch",
-            "Google: Gemini 2.5 Flash (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:16Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.15,
-              "output_price_per_m": 1.25,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "google/gemini-2.5-pro:batch",
-          "name": "Google: Gemini 2.5 Pro (batch)",
-          "family": "multimodal",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "google/gemini-2.5-pro:batch",
-            "Google: Gemini 2.5 Pro (batch)"
-          ],
-          "features": {
-            "Developer": "Google"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:16Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.625,
-              "output_price_per_m": 5.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -8694,7 +7440,7 @@
           "id": "meta/muse-spark-1.1",
           "name": "Meta: Muse Spark 1.1",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -8705,9 +7451,9 @@
             "Developer": "Meta"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1048576,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:50Z"
           },
           "benchmarks": [
@@ -9315,7 +8061,7 @@
           "id": "meta/muse-ember-1.1",
           "name": "Meta: Muse Ember 1.1",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -9326,9 +8072,9 @@
             "Developer": "Meta"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1048576,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:55Z"
           },
           "benchmarks": [
@@ -9363,7 +8109,7 @@
           "id": "meta/muse-ember",
           "name": "Meta: Muse Ember",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -9374,9 +8120,9 @@
             "Developer": "Meta"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1048576,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:56Z"
           },
           "benchmarks": [],
@@ -9438,7 +8184,7 @@
           "id": "meta/muse-wonder",
           "name": "Meta: Muse Wonder",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -9449,9 +8195,9 @@
             "Developer": "Meta"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1048576,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:58Z"
           },
           "benchmarks": [
@@ -9493,7 +8239,7 @@
           "id": "meta/muse-spark-1.3",
           "name": "Meta: Muse Spark 1.3",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -9504,9 +8250,9 @@
             "Developer": "Meta"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1048576,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:59Z"
           },
           "benchmarks": [
@@ -9602,7 +8348,7 @@
           "id": "meta/muse-spark-1.2",
           "name": "Meta: Muse Spark 1.2",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -9613,9 +8359,9 @@
             "Developer": "Meta"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1048576,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:54:01Z"
           },
           "benchmarks": [
@@ -11413,7 +10159,7 @@
     },
     "mistral": {
       "name": "Mistral AI",
-      "image": "./images/meta.png",
+      "image": "./images/all_models.png",
       "models": [
         {
           "id": "mistralai/mixtral-8x7b-instruct",
@@ -11902,7 +10648,7 @@
           "id": "mistralai/codestral-2508",
           "name": "Mistral: Codestral 2508",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -11913,9 +10659,9 @@
             "Developer": "Mistral"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 256000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:14Z"
           },
           "benchmarks": [],
@@ -12322,7 +11068,7 @@
           "id": "mistralai/pixtral-large-2502",
           "name": "Mistral: Pixtral Large 2502",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -12333,9 +11079,9 @@
             "Developer": "Mistral AI"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 128000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:55Z"
           },
           "benchmarks": [],
@@ -12682,7 +11428,7 @@
           "id": "qwen/qwen3.7-flash",
           "name": "Qwen: Qwen3.7 Flash",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -12693,9 +11439,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:50Z"
           },
           "benchmarks": [],
@@ -12715,7 +11461,7 @@
           "id": "qwen/qwen3.7-plus",
           "name": "Qwen: Qwen3.7 Plus",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -12726,9 +11472,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:54Z"
           },
           "benchmarks": [
@@ -12770,7 +11516,7 @@
           "id": "qwen/qwen3.7-max",
           "name": "Qwen: Qwen3.7 Max",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -12781,9 +11527,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:55Z"
           },
           "benchmarks": [
@@ -12811,7 +11557,7 @@
           "id": "qwen/qwen3.5-plus-20260420",
           "name": "Qwen: Qwen3.5 Plus 2026-04-20",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -12822,9 +11568,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:57Z"
           },
           "benchmarks": [],
@@ -12844,7 +11590,7 @@
           "id": "qwen/qwen3.6-flash",
           "name": "Qwen: Qwen3.6 Flash",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -12855,9 +11601,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:57Z"
           },
           "benchmarks": [],
@@ -12991,7 +11737,7 @@
           "id": "qwen/qwen3.6-plus",
           "name": "Qwen: Qwen3.6 Plus",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -13002,9 +11748,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:59Z"
           },
           "benchmarks": [
@@ -13230,7 +11976,7 @@
           "id": "qwen/qwen3.5-flash-02-23",
           "name": "Qwen: Qwen3.5-Flash",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -13241,9 +11987,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:03Z"
           },
           "benchmarks": [],
@@ -13263,7 +12009,7 @@
           "id": "qwen/qwen3.5-plus-02-15",
           "name": "Qwen: Qwen3.5 Plus 2026-02-15",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -13274,9 +12020,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:03Z"
           },
           "benchmarks": [],
@@ -13752,7 +12498,7 @@
           "id": "qwen/qwen3-coder-flash",
           "name": "Qwen: Qwen3 Coder Flash",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -13763,9 +12509,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:12Z"
           },
           "benchmarks": [],
@@ -13889,39 +12635,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.26,
               "output_price_per_m": 0.78,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "qwen/qwen-plus-2025-07-28:thinking",
-          "name": "Qwen: Qwen Plus 0728 (thinking)",
-          "family": "dense",
-          "disclosure": "open_weight",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "qwen/qwen-plus-2025-07-28:thinking",
-            "Qwen: Qwen Plus 0728 (thinking)"
-          ],
-          "features": {
-            "Developer": "Qwen"
-          },
-          "architecture_specs": {
-            "disclosure": "open_weight",
-            "context_window": null,
-            "license": "Open Source / Check Repo",
-            "fetched_at": "2026-07-30T12:32:12Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.39999999999999997,
-              "output_price_per_m": 1.2,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -14320,7 +13033,7 @@
           "id": "qwen/qwen-plus",
           "name": "Qwen: Qwen-Plus",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -14331,9 +13044,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:20Z"
           },
           "benchmarks": [
@@ -15408,7 +14121,7 @@
           "id": "qwen/qwen4-max",
           "name": "Qwen: Qwen4 Max",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -15419,9 +14132,9 @@
             "Developer": "Alibaba (Qwen)"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:56Z"
           },
           "benchmarks": [
@@ -15456,7 +14169,7 @@
           "id": "qwen/qwen3.8-max-prime",
           "name": "Qwen: Qwen3.8 Max Prime",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -15467,9 +14180,9 @@
             "Developer": "Alibaba (Qwen)"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:58Z"
           },
           "benchmarks": [],
@@ -15489,7 +14202,7 @@
           "id": "qwen/qwen3.8-omni-flash",
           "name": "Qwen: Qwen3.8 Omni Flash",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -15500,9 +14213,9 @@
             "Developer": "Alibaba (Qwen)"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:59Z"
           },
           "benchmarks": [],
@@ -15522,7 +14235,7 @@
           "id": "qwen/qwen3.8-max-0902",
           "name": "Qwen: Qwen3.8 Max (0902)",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -15533,9 +14246,9 @@
             "Developer": "Alibaba (Qwen)"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:53:59Z"
           },
           "benchmarks": [],
@@ -15555,7 +14268,7 @@
           "id": "qwen/qwen3.8-flash",
           "name": "Qwen: Qwen3.8 Flash",
           "family": "dense",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -15566,9 +14279,9 @@
             "Developer": "Alibaba (Qwen)"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": 1000000,
-            "license": "Open Source / Check Repo",
+            "license": "Proprietary (API)",
             "fetched_at": "2026-12-23T05:54:00Z"
           },
           "benchmarks": [],
@@ -16427,7 +15140,7 @@
     },
     "ai21": {
       "name": "AI21 Labs",
-      "image": "./images/google.webp",
+      "image": "./images/all_models.png",
       "models": [
         {
           "id": "ai21/jamba-1.5-large",
@@ -16563,7 +15276,7 @@
     },
     "xai": {
       "name": "xAI",
-      "image": "./images/gpt.png",
+      "image": "./images/all_models.png",
       "models": [
         {
           "id": "x-ai/grok-4.5",
@@ -17533,7 +16246,7 @@
     },
     "nanbeige": {
       "name": "Nanbeige (looped)",
-      "image": "./images/qwen1.png",
+      "image": "./images/all_models.png",
       "models": [
         {
           "id": "nanbeige/nanbeige4.2-3b",
@@ -17570,7 +16283,7 @@
     },
     "zai": {
       "name": "Z-AI (GLM)",
-      "image": "./images/qwen1.png",
+      "image": "./images/all_models.png",
       "models": [
         {
           "id": "z-ai/glm-5",
@@ -17694,7 +16407,7 @@
           "id": "z-ai/glm-5.4",
           "name": "Z.ai: GLM 5.4",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -17706,9 +16419,9 @@
             "Developer": "Z-AI (GLM)"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 1048576,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-12-23T05:53:55Z"
           },
           "benchmarks": [
@@ -18053,7 +16766,7 @@
           "id": "z-ai/glm-4.7-flash",
           "name": "Z.ai: GLM 4.7 Flash",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -18064,9 +16777,9 @@
             "Developer": "Z-Ai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 131072,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:05Z"
           },
           "benchmarks": [
@@ -18094,7 +16807,7 @@
           "id": "z-ai/glm-4.7",
           "name": "Z.ai: GLM 4.7",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -18105,9 +16818,9 @@
             "Developer": "Z-Ai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 202752,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:05Z"
           },
           "benchmarks": [
@@ -18142,7 +16855,7 @@
           "id": "z-ai/glm-4.6v",
           "name": "Z.ai: GLM 4.6V",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -18153,9 +16866,9 @@
             "Developer": "Z-Ai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 131072,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:06Z"
           },
           "benchmarks": [
@@ -18190,7 +16903,7 @@
           "id": "z-ai/glm-4.6",
           "name": "Z.ai: GLM 4.6",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -18201,9 +16914,9 @@
             "Developer": "Z-Ai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 202752,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:10Z"
           },
           "benchmarks": [
@@ -18327,7 +17040,7 @@
           "id": "z-ai/glm-4.5-air",
           "name": "Z.ai: GLM 4.5 Air",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -18338,9 +17051,9 @@
             "Developer": "Z-Ai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 131072,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:14Z"
           },
           "benchmarks": [
@@ -18905,39 +17618,6 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "poolside/laguna-s-2.1:free",
-          "name": "Poolside: Laguna S 2.1 (free)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "poolside/laguna-s-2.1:free",
-            "Poolside: Laguna S 2.1 (free)"
-          ],
-          "features": {
-            "Developer": "Poolside"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:50Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "poolside/laguna-xs-2.1",
           "name": "Poolside: Laguna XS 2.1",
           "family": "dense",
@@ -18963,39 +17643,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.06,
               "output_price_per_m": 0.12,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "poolside/laguna-xs-2.1:free",
-          "name": "Poolside: Laguna XS 2.1 (free)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "poolside/laguna-xs-2.1:free",
-            "Poolside: Laguna XS 2.1 (free)"
-          ],
-          "features": {
-            "Developer": "Poolside"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:52Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -19118,7 +17765,7 @@
           "id": "thinkingmachines/inkling",
           "name": "Thinking Machines: Inkling",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19129,9 +17776,9 @@
             "Developer": "Thinkingmachines"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 1048576,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:50Z"
           },
           "benchmarks": [
@@ -19631,7 +18278,7 @@
           "id": "moonshotai/kimi-k3",
           "name": "MoonshotAI: Kimi K3",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19642,9 +18289,9 @@
             "Developer": "Moonshotai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 1048576,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:50Z"
           },
           "benchmarks": [
@@ -19686,7 +18333,7 @@
           "id": "moonshotai/kimi-k2.7-code",
           "name": "MoonshotAI: Kimi K2.7 Code",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19697,9 +18344,9 @@
             "Developer": "Moonshotai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 262144,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:53Z"
           },
           "benchmarks": [
@@ -19727,7 +18374,7 @@
           "id": "moonshotai/kimi-k2.6",
           "name": "MoonshotAI: Kimi K2.6",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19738,9 +18385,9 @@
             "Developer": "Moonshotai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 262144,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:58Z"
           },
           "benchmarks": [
@@ -19782,7 +18429,7 @@
           "id": "moonshotai/kimi-k2.5",
           "name": "MoonshotAI: Kimi K2.5",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19793,9 +18440,9 @@
             "Developer": "Moonshotai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 262144,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:04Z"
           },
           "benchmarks": [
@@ -20305,45 +18952,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.74,
               "output_price_per_m": 2.96,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        }
-      ]
-    },
-    "~x-ai": {
-      "name": "~X-Ai",
-      "image": "./images/all_models.png",
-      "models": [
-        {
-          "id": "~x-ai/grok-latest",
-          "name": "xAI: Grok Latest",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~x-ai/grok-latest",
-            "xAI: Grok Latest"
-          ],
-          "features": {
-            "Developer": "~X-Ai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 500000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:51Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 2.0,
-              "output_price_per_m": 6.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -21383,7 +19991,7 @@
           "id": "cohere/command-a",
           "name": "Cohere: Command A",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -21394,9 +20002,9 @@
             "Developer": "Cohere"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 256000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:19Z"
           },
           "benchmarks": [
@@ -21424,7 +20032,7 @@
           "id": "cohere/command-r7b-12-2024",
           "name": "Cohere: Command R7B (12-2024)",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -21435,9 +20043,9 @@
             "Developer": "Cohere"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 128000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:21Z"
           },
           "benchmarks": [],
@@ -21457,7 +20065,7 @@
           "id": "cohere/command-r-08-2024",
           "name": "Cohere: Command R (08-2024)",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -21468,9 +20076,9 @@
             "Developer": "Cohere"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 128000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:22Z"
           },
           "benchmarks": [],
@@ -21490,7 +20098,7 @@
           "id": "cohere/command-r-plus-08-2024",
           "name": "Cohere: Command R+ (08-2024)",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -21501,9 +20109,9 @@
             "Developer": "Cohere"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 128000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:22Z"
           },
           "benchmarks": [],
@@ -21609,7 +20217,7 @@
           "id": "nvidia/nemotron-3-ultra-550b-a55b",
           "name": "NVIDIA: Nemotron 3 Ultra",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -21620,9 +20228,9 @@
             "Developer": "Nvidia"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 262144,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:53Z"
           },
           "benchmarks": [],
@@ -21639,43 +20247,10 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "name": "NVIDIA: Nemotron 3 Ultra (free)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "nvidia/nemotron-3-ultra-550b-a55b:free",
-            "NVIDIA: Nemotron 3 Ultra (free)"
-          ],
-          "features": {
-            "Developer": "Nvidia"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1000000,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:53Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -21686,9 +20261,9 @@
             "Developer": "Nvidia"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 256000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:55Z"
           },
           "benchmarks": [],
@@ -21708,7 +20283,7 @@
           "id": "nvidia/nemotron-3-super-120b-a12b",
           "name": "NVIDIA: Nemotron 3 Super",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -21719,9 +20294,9 @@
             "Developer": "Nvidia"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 262144,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:01Z"
           },
           "benchmarks": [],
@@ -21731,39 +20306,6 @@
               "input_price_per_m": 0.075,
               "output_price_per_m": 0.4,
               "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "nvidia/nemotron-3-super-120b-a12b:free",
-          "name": "NVIDIA: Nemotron 3 Super (free)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "nvidia/nemotron-3-super-120b-a12b:free",
-            "NVIDIA: Nemotron 3 Super (free)"
-          ],
-          "features": {
-            "Developer": "Nvidia"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:01Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
@@ -21796,39 +20338,6 @@
               "provider": "openrouter",
               "input_price_per_m": 0.049999999999999996,
               "output_price_per_m": 0.19999999999999998,
-              "fetched_at": "2026-07-30T12:31:01+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
-          "id": "nvidia/nemotron-3-nano-30b-a3b:free",
-          "name": "NVIDIA: Nemotron 3 Nano 30B A3B (free)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "nvidia/nemotron-3-nano-30b-a3b:free",
-            "NVIDIA: Nemotron 3 Nano 30B A3B (free)"
-          ],
-          "features": {
-            "Developer": "Nvidia"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": null,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:32:05Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.0,
-              "output_price_per_m": 0.0,
               "fetched_at": "2026-07-30T12:31:01+00:00"
             }
           ],
@@ -22348,7 +20857,7 @@
           "id": "minimax/minimax-m3",
           "name": "MiniMax: MiniMax M3",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -22359,9 +20868,9 @@
             "Developer": "Minimax"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 1048576,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:54Z"
           },
           "benchmarks": [
@@ -22407,43 +20916,10 @@
           "_added_from": "openrouter"
         },
         {
-          "id": "minimax/minimax-m3:batch",
-          "name": "MiniMax: MiniMax M3 (batch)",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "minimax/minimax-m3:batch",
-            "MiniMax: MiniMax M3 (batch)"
-          ],
-          "features": {
-            "Developer": "Minimax"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 524288,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:54Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.224,
-              "output_price_per_m": 0.88,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
-        },
-        {
           "id": "minimax/minimax-m2.7",
           "name": "MiniMax: MiniMax M2.7",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -22454,9 +20930,9 @@
             "Developer": "Minimax"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 196608,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:00Z"
           },
           "benchmarks": [
@@ -22491,7 +20967,7 @@
           "id": "minimax/minimax-m2.5",
           "name": "MiniMax: MiniMax M2.5",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -22502,9 +20978,9 @@
             "Developer": "Minimax"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 65536,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:03Z"
           },
           "benchmarks": [
@@ -22857,7 +21333,7 @@
           "id": "stepfun/step-3.7-flash",
           "name": "StepFun: Step 3.7 Flash",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -22868,9 +21344,9 @@
             "Developer": "Stepfun"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 256000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:31:54Z"
           },
           "benchmarks": [],
@@ -22931,7 +21407,7 @@
           "id": "stepfun/step-5",
           "name": "StepFun: Step 5",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -22943,9 +21419,9 @@
             "Developer": "Stepfun"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 1048576,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-12-23T05:53:55Z"
           },
           "benchmarks": [],
@@ -23330,45 +21806,6 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface"
-        }
-      ]
-    },
-    "~moonshotai": {
-      "name": "~Moonshotai",
-      "image": "./images/all_models.png",
-      "models": [
-        {
-          "id": "~moonshotai/kimi-latest",
-          "name": "MoonshotAI Kimi Latest",
-          "family": "dense",
-          "disclosure": "closed_undisclosed",
-          "confidence": "undisclosed",
-          "status": "auto_added",
-          "aliases": [
-            "~moonshotai/kimi-latest",
-            "MoonshotAI Kimi Latest"
-          ],
-          "features": {
-            "Developer": "~Moonshotai"
-          },
-          "architecture_specs": {
-            "disclosure": "closed_undisclosed",
-            "context_window": 1048576,
-            "license": "Proprietary (API)",
-            "fetched_at": "2026-07-30T12:31:56Z"
-          },
-          "benchmarks": [],
-          "pricing": [
-            {
-              "provider": "openrouter",
-              "input_price_per_m": 0.192,
-              "output_price_per_m": 15.9,
-              "fetched_at": "2026-12-23T05:53:21+00:00"
-            }
-          ],
-          "why": "Auto-added by ingestion pipeline from openrouter.",
-          "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
         }
       ]
     },
@@ -23808,7 +22245,7 @@
           "id": "rekaai/reka-edge",
           "name": "Reka Edge",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -23819,9 +22256,9 @@
             "Developer": "Rekaai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 16384,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:00Z"
           },
           "benchmarks": [],
@@ -23841,7 +22278,7 @@
           "id": "rekaai/reka-flash-3",
           "name": "Reka Flash 3",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -23852,9 +22289,9 @@
             "Developer": "Rekaai"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 65536,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:19Z"
           },
           "benchmarks": [],
@@ -25250,7 +23687,7 @@
           "id": "thedrummer/cydonia-24b-v4.1",
           "name": "TheDrummer: Cydonia 24B V4.1",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -25261,9 +23698,9 @@
             "Developer": "Thedrummer"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 131072,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:11Z"
           },
           "benchmarks": [],
@@ -25283,7 +23720,7 @@
           "id": "thedrummer/skyfall-36b-v2",
           "name": "TheDrummer: Skyfall 36B V2",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -25294,9 +23731,9 @@
             "Developer": "Thedrummer"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 32768,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:19Z"
           },
           "benchmarks": [],
@@ -25316,7 +23753,7 @@
           "id": "thedrummer/unslopnemo-12b",
           "name": "TheDrummer: UnslopNemo 12B",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -25327,9 +23764,9 @@
             "Developer": "Thedrummer"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 1024000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:21Z"
           },
           "benchmarks": [],
@@ -26396,7 +24833,7 @@
           "id": "gryphe/mythomax-l2-13b",
           "name": "MythoMax 13B",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -26407,9 +24844,9 @@
             "Developer": "Gryphe"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 4096,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-07-30T12:32:24Z"
           },
           "benchmarks": [],
@@ -28699,7 +27136,7 @@
           "id": "prism-ml/ternary-bonsai-2-9b",
           "name": "PrismML: Ternary Bonsai 2 9B",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -28711,9 +27148,9 @@
             "Developer": "Prism-Ml"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 262144,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-12-23T05:53:57Z"
           },
           "benchmarks": [],
@@ -28733,7 +27170,7 @@
           "id": "prism-ml/ternary-bonsai-2-27b",
           "name": "PrismML: Ternary Bonsai 2 27B",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -28745,9 +27182,9 @@
             "Developer": "Prism-Ml"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 262144,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-12-23T05:53:59Z"
           },
           "benchmarks": [],
@@ -28884,7 +27321,7 @@
           "id": "inference-net/schematron-v2-turbo",
           "name": "Inference.net: Schematron V2 Turbo",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -28896,9 +27333,9 @@
             "Developer": "Inference-Net"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 128000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-12-23T05:53:59Z"
           },
           "benchmarks": [],
@@ -28918,7 +27355,7 @@
           "id": "inference-net/schematron-v2-small",
           "name": "Inference.net: Schematron V2 Small",
           "family": "dense",
-          "disclosure": "closed_undisclosed",
+          "disclosure": "open_weight",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -28930,9 +27367,9 @@
             "Developer": "Inference-Net"
           },
           "architecture_specs": {
-            "disclosure": "closed_undisclosed",
+            "disclosure": "open_weight",
             "context_window": 128000,
-            "license": "Proprietary (API)",
+            "license": "Open Source / Check Repo",
             "fetched_at": "2026-12-23T05:53:59Z"
           },
           "benchmarks": [],

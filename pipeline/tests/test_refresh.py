@@ -59,6 +59,16 @@ class TestRefresh(unittest.TestCase):
         self.assertEqual(self.model["pricing"][0]["input_price_per_m"], 5)
         self.assertEqual(self.model["architecture_specs"]["context_window"], 9)
 
+    def test_open_weights_follow_the_hugging_face_link(self):
+        self.model["_added_from"] = "openrouter"
+        self.model["architecture_specs"]["disclosure"] = "open_weight"
+        sources = self.sources(1)
+        refresh_model(self.model, sources)
+        self.assertEqual(self.model["disclosure"], "closed_undisclosed")
+        sources["prices"]["acme/one"]["raw"] = {"hugging_face_id": "acme/One"}
+        refresh_model(self.model, sources)
+        self.assertEqual(self.model["architecture_specs"]["disclosure"], "open_weight")
+
     def test_negative_router_price_is_removed(self):
         self.model["pricing"][0]["input_price_per_m"] = -1_000_000
         sources = self.sources(None)

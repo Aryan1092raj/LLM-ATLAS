@@ -216,7 +216,9 @@ def build_draft(candidate: dict, idx_data: dict) -> NewModelDraft:
         config["_model_id"] = hf_id
         specs = extract_specs(config, fetched_at)
         disclosure = "open_weight"
-    elif is_open_weight_model(raw_id, name, vendor):
+    elif candidate.get("hugging_face_id") or (
+        candidate["source"] != "openrouter" and is_open_weight_model(raw_id, name, vendor)
+    ):
         specs = {
             "disclosure": "open_weight",
             "context_window": None,
@@ -284,6 +286,8 @@ def refresh_model(model: dict, sources: dict[str, dict]) -> None:
         specs = model.setdefault("architecture_specs", {})
         if not specs.get("context_window") and live.get("context_window"):
             specs["context_window"] = live["context_window"]
+        if model.get("_added_from") == "openrouter":
+            _refresh_disclosure(model, live)
 
     # Curated benchmarks are hand-checked; only pipeline-added models are refreshed.
     if not model.get("_added_from"):
@@ -307,6 +311,18 @@ def refresh_model(model: dict, sources: dict[str, dict]) -> None:
 
     if scores(rows) != scores(model.get("benchmarks") or []):
         model["benchmarks"] = rows
+
+
+def _refresh_disclosure(model: dict, live: dict) -> None:
+    """OpenRouter links the Hugging Face repo of every model with public weights."""
+    specs = model["architecture_specs"]
+    is_open = bool((live.get("raw") or {}).get("hugging_face_id") or specs.get("num_hidden_layers"))
+    disclosure = "open_weight" if is_open else "closed_undisclosed"
+    if specs.get("disclosure") == disclosure:
+        return
+    specs["disclosure"] = model["disclosure"] = disclosure
+    specs["license"] = "Open Source / Check Repo" if is_open else "Proprietary (API)"
+    model["confidence"] = compute_confidence(disclosure, specs)
 
 
 def _refresh_price(model: dict, live: dict) -> None:
