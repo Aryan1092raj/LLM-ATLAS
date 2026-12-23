@@ -73,19 +73,19 @@ export default function MethodologyPage() {
               <td><strong>HF Open LLM Leaderboard</strong></td>
               <td>IFEval, BBH, MATH, GPQA, MUSR, MMLU-Pro</td>
               <td>HF Datasets API</td>
-              <td>Daily</td>
+              <td>Weekly</td>
             </tr>
             <tr>
               <td><strong>LMArena mirror</strong></td>
               <td>Arena ELO scores</td>
-              <td>Sanctioned JSON mirror (api.wulong.dev)</td>
-              <td>Daily, best-effort</td>
+              <td>Hugging Face dataset (lmarena-ai/leaderboard-dataset)</td>
+              <td>Weekly</td>
             </tr>
             <tr>
               <td><strong>OpenRouter</strong></td>
               <td>Pricing ($/M tokens), context window, provider list</td>
               <td>REST API</td>
-              <td>Daily</td>
+              <td>Prices hourly, new models weekly</td>
             </tr>
             <tr>
               <td><strong>Epoch AI Notable Models</strong></td>
@@ -160,13 +160,11 @@ export default function MethodologyPage() {
 
       <Section title="Update cadence & failure handling">
         <p>
-          The pipeline runs daily via GitHub Actions. Any fetcher that fails 3 consecutive runs auto-opens
-          an issue. An abnormal new-model spike (3× the trailing 7-day average) opens the same kind of alert
-          — usually means the source changed shape, not that 40 models genuinely shipped overnight.
+          Prices load live from OpenRouter and are cached for an hour. New models and benchmark scores
+          come from a pipeline that runs weekly via GitHub Actions and publishes only when model data changed.
         </p>
         <p>
-          When a fetcher fails on a given day, last-good <code>data.json</code> stays live. The site never
-          goes down because of upstream problems. Daily ingestion pipeline runs automatically log any errors.
+          When a source fails, its last good values stay in <code>data.json</code> and the run is marked as failed.
         </p>
       </Section>
     </div>

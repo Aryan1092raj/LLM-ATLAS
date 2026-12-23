@@ -79,7 +79,7 @@ export default function ChangelogPage() {
       <header className="fx-rise" style={{ marginBottom: 32 }}>
         <h1>Changelog</h1>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
-          Recent ingestion runs and the models they added. The pipeline runs daily
+          Recent ingestion runs and the models they added. The pipeline runs weekly
           via GitHub Actions; this page is regenerated from the latest <code>pipeline_runs.jsonl</code>.
         </p>
       </header>

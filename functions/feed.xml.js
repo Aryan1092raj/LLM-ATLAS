@@ -31,7 +31,7 @@ export async function onRequest(context) {
 <channel>
   <title>LLM Atlas — Ingestion & Model Updates</title>
   <link>${siteUrl}</link>
-  <description>Automated daily ingestion feed for newly catalogued LLM architectures, benchmark scores, and pricing.</description>
+  <description>Automated weekly ingestion feed for newly catalogued LLM architectures, benchmark scores, and pricing.</description>
   <lastBuildDate>${now}</lastBuildDate>
   ${items.map(item => `
   <item>

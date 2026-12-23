@@ -7,8 +7,10 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const path = url.pathname;
 
-  // Let static assets (JS, CSS, images, JSON, manifests) pass through directly
-  if (path.includes('.') && !path.endsWith('.html')) {
+  // Let static assets (JS, CSS, images, JSON, manifests) pass through directly.
+  // App routes can contain dots too: /model/openai/gpt-5.1
+  const isAppRoute = /^\/(model|family|company)\//.test(path);
+  if (!isAppRoute && path.includes('.') && !path.endsWith('.html')) {
     return env.ASSETS.fetch(request);
   }
 
@@ -49,7 +51,7 @@ export async function onRequest(context) {
     description = "Transparent methodology explaining Arena ELO, active parameter efficiency score, and value frontier calculation.";
   } else if (path.startsWith('/changelog')) {
     title = "Ingestion Pipeline Log & Changelog — LLM Atlas";
-    description = "Live log of daily ingestion pipeline runs, model additions, and benchmark updates.";
+    description = "Live log of weekly ingestion pipeline runs, model additions, and benchmark updates.";
   } else if (path.startsWith('/model/')) {
     const modelId = decodeURIComponent(path.replace('/model/', ''));
     title = `${modelId} — LLM Atlas Specs & Benchmarks`;

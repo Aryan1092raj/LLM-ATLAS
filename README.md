@@ -13,7 +13,7 @@
 - **Side-by-Side Model Comparison**: Compare parameter counts (active vs total), context windows, attention mechanisms (GQA/MLA/SSM), hosted pricing, and raw benchmark scores.
 - **Parametric & Interactive Visualizers**: Dynamic React Flow architecture flow diagrams for over 50+ major model families, auto-generated from Hugging Face configs.
 - **LLM Pricing & Cost Calculator**: Interactive token volume calculator to estimate monthly API costs and filter by quality thresholds.
-- **Automated Data Ingestion Pipeline**: Python engine fetching daily model releases, specs, pricing, and benchmark scores from OpenRouter, Hugging Face Hub, Open LLM Leaderboards, and Artificial Analysis.
+- **Automated Data Ingestion Pipeline**: Python engine fetching weekly model releases, specs, pricing, and benchmark scores from OpenRouter, Hugging Face Hub, Open LLM Leaderboards, and Artificial Analysis.
 - **Entity Resolution & Provenance**: Automatic model deduplication, alias normalization, and visual confidence badges (🟢 Verified ground truth, 🟡 Reported, ⚪ Undisclosed).
 - **Public Versioned API & RSS Feed**: Serverless `/api/v1/models.json` endpoint and `/feed.xml` RSS feed.
 
@@ -68,11 +68,11 @@ npm run validate-ids
 ## 📁 Repository Structure
 
 ```
-├── .github/workflows/      # Automated daily ingestion & deployment workflows
+├── .github/workflows/      # CI and weekly data update
 ├── functions/              # Cloudflare Pages Functions (HTMLRewriter SEO engine)
 ├── pipeline/               # Ingestion & normalization engine
 │   ├── fetchers/           # OpenRouter, HuggingFace, Leaderboard, Arena fetchers
-│   ├── resolve/            # Levenshtein & alias entity resolution module
+│   ├── resolve/            # Name normalization & alias matching module
 │   ├── enrich/             # Spec extraction, benchmark matching & auto-promotion
 │   └── tests/              # Pipeline unit tests
 ├── public/                 # Static assets & canonical dataset (public/data.json)
