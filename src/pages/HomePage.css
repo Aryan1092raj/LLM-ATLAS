@@ -98,7 +98,7 @@
   position: absolute;
   background: var(--slab-side);
 }
-/* Front and right walls, folded down from the slab's edges. */
+/* Front and left walls, folded down from the slab's edges. */
 .layer-stack__body span::before {
   left: 0; top: 100%;
   width: 100%; height: var(--depth);
@@ -106,7 +106,7 @@
   transform: rotateX(-90deg);
 }
 .layer-stack__body span::after {
-  left: 100%; top: 0;
+  left: 0; top: 0;
   width: var(--depth); height: 100%;
   transform-origin: left;
   transform: rotateY(90deg);

@@ -1,0 +1,28 @@
+.tower { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 32px; padding: 20px; overflow: hidden; }
+.tower__stage { height: 440px; display: grid; place-items: center; perspective: 1100px; touch-action: pan-y; cursor: grab; }
+.tower__body { position: relative; width: 170px; height: 170px; transform-style: preserve-3d; }
+.tower__body span {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--tower) 45%, white);
+  transform-style: preserve-3d;
+  transition: transform 260ms ease;
+}
+.tower__body span::before,
+.tower__body span::after { content: ""; position: absolute; background: var(--tower); }
+.tower__body span::before { left: 0; top: var(--front); width: 100%; height: var(--depth); transform-origin: top; transform: rotateX(-90deg); }
+.tower__body span::after { left: var(--side); top: 0; width: var(--depth); height: 100%; transform-origin: left; transform: rotateY(90deg); filter: brightness(0.8); }
+.tower__body .is-open {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 15px, rgba(255, 255, 255, 0.75) 15px 17px),
+    var(--tower);
+}
+.tower__count strong { font-size: 2.4rem; }
+.tower__info label { display: block; margin-top: 16px; font-weight: 600; }
+.tower__info input { display: block; width: 100%; margin-top: 8px; accent-color: var(--clay-accent); }
+.tower__hint { margin-top: 12px; font-size: 0.85rem; color: var(--clay-ink-soft); }
+
+@media (max-width: 720px) {
+  .tower { grid-template-columns: minmax(0, 1fr); }
+  .tower__stage { height: 380px; }
+}

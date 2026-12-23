@@ -60,6 +60,7 @@ export default function HomePage() {
           <div className="hero__cta">
             <a href="#models" className="btn btn--accent">Browse models ↓</a>
             <Link to="/calculator" className="btn btn--ghost">Estimate my cost →</Link>
+            <Link to="/explore" className="btn btn--ghost">Explore in 3D →</Link>
           </div>
         </div>
 

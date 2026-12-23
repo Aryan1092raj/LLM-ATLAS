@@ -2,6 +2,7 @@ import React, { useContext, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
+import LayerTower from "../components/LayerTower";
 import ArchitecturePanel from "../components/ArchitecturePanel";
 import BenchmarksTable from "../components/BenchmarksTable";
 import PricingCard from "../components/PricingCard";
@@ -119,6 +120,13 @@ export default function ModelDetailPage() {
           )}
         </aside>
       </div>
+
+      {model.architecture_specs?.num_hidden_layers && (
+        <section className="fx-reveal">
+          <h2 style={{ marginBottom: 12 }}>Layers in 3D</h2>
+          <LayerTower key={model.id} model={model} />
+        </section>
+      )}
 
       <section className="fx-reveal">
         <h2 style={{ marginBottom: 12 }}>Architecture diagram</h2>
