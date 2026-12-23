@@ -30,6 +30,7 @@ export async function onRequest(context) {
 
 
   let title = "LLM Atlas — Architecture & Benchmarks, Honestly";
+  let canonicalPath = path;
   let description = "Every LLM, explained honestly. Architecture, raw benchmarks, and cost — side by side, never blended.";
 
   if (path.startsWith('/timeline')) {
@@ -46,6 +47,14 @@ export async function onRequest(context) {
   } else if (path.startsWith('/compare')) {
     title = "Compare LLMs Side-by-Side — LLM Atlas";
     description = "Side-by-side comparison of LLM architecture parameters, context windows, benchmark ELO, and pricing.";
+  } else if (path.startsWith('/calculator')) {
+    title = "LLM API Cost Calculator — LLM Atlas";
+    description = "Estimate the monthly API cost of every major LLM from your input and output token volume.";
+  } else if (path.startsWith('/company/')) {
+    const company = decode(path.replace('/company/', ''));
+    title = `${company} Models, Pricing & Benchmarks — LLM Atlas`;
+    description = `Every ${company} model with its pricing, context window, benchmark scores and architecture.`;
+    canonicalPath = `/company/${encodeURIComponent(company)}`;
   } else if (path.startsWith('/methodology')) {
     title = "Methodology & Scoring — LLM Atlas";
     description = "Transparent methodology explaining Arena ELO, active parameter efficiency score, and value frontier calculation.";
@@ -53,12 +62,18 @@ export async function onRequest(context) {
     title = "Ingestion Pipeline Log & Changelog — LLM Atlas";
     description = "Live log of weekly ingestion pipeline runs, model additions, and benchmark updates.";
   } else if (path.startsWith('/model/')) {
-    const modelId = decodeURIComponent(path.replace('/model/', ''));
+    const modelId = decode(path.replace('/model/', ''));
+    canonicalPath = `/model/${encodeURIComponent(modelId)}`;
     title = `${modelId} — LLM Atlas Specs & Benchmarks`;
     description = `Detailed architecture specs, benchmark scores, context window, and pricing for ${modelId}.`;
   }
 
   return new HTMLRewriter()
+    .on('link[rel="canonical"]', {
+      element(el) {
+        el.setAttribute('href', url.origin + canonicalPath);
+      }
+    })
     .on('title', {
       element(el) {
         el.setInnerContent(title);
@@ -90,4 +105,12 @@ export async function onRequest(context) {
       }
     })
     .transform(response);
+}
+
+function decode(segment) {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
 }
