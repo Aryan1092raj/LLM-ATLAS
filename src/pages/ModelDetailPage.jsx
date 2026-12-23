@@ -12,7 +12,7 @@ import getDiagramComponent from "../architectures/DiagramRegistry";
 import "./ModelDetailPage.css";
 
 export default function ModelDetailPage() {
-  const { modelId } = useParams();
+  const { "*": modelId } = useParams();
   const { findModel } = useContext(DataContext);
   useRevealLive([modelId]);
 
@@ -50,7 +50,7 @@ export default function ModelDetailPage() {
         <span className="crumbs__current">{model.name}</span>
       </nav>
 
-      <header className="model-detail__header fx-rise" style={{ display: "flex", alignItems: "center", gap: 16 }}>
+      <header className="model-detail__header fx-rise">
         <ModelIcon model={model} size={64} />
         <div>
           <div className="model-detail__chips">
@@ -63,18 +63,40 @@ export default function ModelDetailPage() {
         </div>
       </header>
 
-      {model.why && (
+      {model.why && !model.why.startsWith("Auto-added") && (
         <div className="model-detail__why clay fx-rise">
           <p>{model.why}</p>
         </div>
       )}
 
       <div className="model-detail__layout">
-        <div className="fx-reveal fx-reveal--left">
-          <ArchitecturePanel model={model} />
+        <div className="model-detail__main">
+          <div className="fx-reveal">
+            <ArchitecturePanel model={model} />
+          </div>
+
+          <section className="fx-reveal">
+            <header style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
+              <h2>Benchmarks</h2>
+              <span style={{ fontSize: "0.8rem", color: "var(--clay-ink-faint)" }}>
+                Raw scores · no composites
+              </span>
+            </header>
+            <BenchmarksTable benchmarks={model.benchmarks || []} />
+          </section>
+
+          <section className="fx-reveal">
+            <header style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
+              <h2>Hosted pricing</h2>
+              <span style={{ fontSize: "0.8rem", color: "var(--clay-ink-faint)" }}>
+                USD per 1M tokens
+              </span>
+            </header>
+            <PricingCard pricing={model.pricing || []} />
+          </section>
         </div>
 
-        <aside className="model-detail__sidebar fx-reveal fx-reveal--left">
+        <aside className="model-detail__sidebar fx-reveal">
           <section className="clay clay--sm" style={{ padding: 20 }}>
             <h3>Derived metrics</h3>
             <Metric label="Efficiency score" value={eff != null ? eff.toFixed(3) : "—"} hint="benchmark ÷ active params (B)" />
@@ -97,26 +119,6 @@ export default function ModelDetailPage() {
           )}
         </aside>
       </div>
-
-      <section className="fx-reveal">
-        <header style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
-          <h2>Benchmarks</h2>
-          <span style={{ fontSize: "0.8rem", color: "var(--clay-ink-faint)" }}>
-            Raw scores · no composites
-          </span>
-        </header>
-        <BenchmarksTable benchmarks={model.benchmarks || []} />
-      </section>
-
-      <section className="fx-reveal">
-        <header style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
-          <h2>Hosted pricing</h2>
-          <span style={{ fontSize: "0.8rem", color: "var(--clay-ink-faint)" }}>
-            USD per 1M tokens
-          </span>
-        </header>
-        <PricingCard pricing={model.pricing || []} />
-      </section>
 
       <section className="fx-reveal">
         <h2 style={{ marginBottom: 12 }}>Architecture diagram</h2>

@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import React, { useEffect, useMemo } from "react";
+import { BrowserRouter, Routes, Route, useNavigate, useLocation, useNavigationType } from "react-router-dom";
 import "./index.css";
 import "./styles/animations.css";
 import "./App.css";
 
+import { useLiveData } from "./hooks/useLiveData";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
@@ -21,28 +22,10 @@ import NotFoundPage from "./pages/NotFoundPage";
 import { DataContext } from "./context/DataContext";
 
 function Shell() {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, error, loading } = useLiveData();
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
   const location = useLocation();
-
-  // Load data.json once
-  useEffect(() => {
-    let cancelled = false;
-    fetch(`${process.env.PUBLIC_URL}/data.json`, { cache: "no-store" })
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status} loading data.json`);
-        return r.json();
-      })
-      .then((d) => {
-        if (cancelled) return;
-        setData(d);
-      })
-      .catch((e) => !cancelled && setError(e.message))
-      .finally(() => !cancelled && setLoading(false));
-    return () => { cancelled = true; };
-  }, []);
 
   const ctxValue = useMemo(() => {
     if (!data) return { data: null, companies: [], allModels: [], findModel: () => null };
@@ -77,6 +60,11 @@ function Shell() {
     if (p === "/" || p === "") return "home";
     return "";
   })();
+
+  // Back and forward keep the browser's own scroll position.
+  useEffect(() => {
+    if (navigationType !== "POP") window.scrollTo(0, 0);
+  }, [location.pathname, navigationType]);
 
   useEffect(() => {
     const p = location.pathname;
@@ -124,7 +112,7 @@ function Shell() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/company/:companyKey" element={<CompanyPage />} />
-          <Route path="/model/:modelId" element={<ModelDetailPage />} />
+          <Route path="/model/*" element={<ModelDetailPage />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/calculator" element={<CalculatorPage />} />
           <Route path="/families" element={<FamiliesPage />} />

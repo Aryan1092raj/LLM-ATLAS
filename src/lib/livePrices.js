@@ -1,0 +1,35 @@
+function updateModel(model, prices) {
+  const ids = [model.id, ...(model.aliases || [])].filter((id) => id?.includes("/"));
+  const live = ids.map((id) => prices[id.toLowerCase()]).find(Boolean);
+  if (!live) return model;
+
+  const [input, output, contextWindow] = live;
+  const fresh = {
+    provider: "openrouter",
+    input_price_per_m: input,
+    output_price_per_m: output,
+    fetched_at: new Date().toISOString(),
+  };
+  const pricing = model.pricing || [];
+  const known = pricing.some((p) => p.provider === "openrouter");
+  const specs = model.architecture_specs || {};
+  return {
+    ...model,
+    // Pages show pricing[0], so keep the row order.
+    pricing: known
+      ? pricing.map((p) => (p.provider === "openrouter" ? { ...p, ...fresh } : p))
+      : [...pricing, fresh],
+    architecture_specs: { ...specs, context_window: specs.context_window || contextWindow },
+  };
+}
+
+// Returns a copy of data.json with OpenRouter prices replaced by live ones.
+export function applyLivePrices(data, prices) {
+  const companies = Object.fromEntries(
+    Object.entries(data.companies || {}).map(([key, company]) => [
+      key,
+      { ...company, models: (company.models || []).map((m) => updateModel(m, prices)) },
+    ])
+  );
+  return { ...data, companies };
+}
