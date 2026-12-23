@@ -54,12 +54,17 @@ def fetch() -> list[dict]:
                 if not name or score is None or (isinstance(score, float) and score != score):
                     continue
 
+                # Other categories are scored separately and must not stand in for the overall score.
+                if row.get("category", "overall") != "overall":
+                    continue
+
                 key = f"{name}:{config_name}"
                 if key in seen_models:
                     continue
                 seen_models.add(key)
 
-                bench_name = "Arena-ELO" if config_name == "text" else f"Arena-ELO-{config_name.title()}"
+                # Agent scores are small effect sizes (about -0.3 to 0.4), not Elo ratings.
+                bench_name = {"text": "Arena-ELO", "agent": "Arena-Agent"}.get(config_name, f"Arena-ELO-{config_name.title()}")
                 out.append({
                     "model_name": str(name),
                     "benchmark_name": bench_name,

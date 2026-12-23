@@ -21,6 +21,8 @@ Run:
 """
 from __future__ import annotations
 
+import copy
+import json
 import sys
 from dataclasses import dataclass
 from datetime import date
@@ -86,8 +88,8 @@ def fetch_hf_config(model_id: str) -> dict | None:
         return None
     url = f"https://huggingface.co/{model_id}/resolve/main/config.json"
     try:
-        return json.loads(http_get(url, timeout=3, retries=1))
-    except Exception:
+        return json.loads(http_get(url, timeout=3, retries=1, use_cache=False))
+    except (RuntimeError, ValueError):
         return None
 
 
@@ -167,8 +169,6 @@ class NewModelDraft:
     family: str
     disclosure: str
     specs: dict
-    benchmarks: list[dict]
-    pricing: list[dict]
 
 
 OPEN_WEIGHT_VENDORS = {
@@ -210,9 +210,10 @@ def build_draft(candidate: dict, idx_data: dict) -> NewModelDraft:
     fetched_at = now()
 
     # 1. Try HF config.json (open-weight fast-path).
-    config = fetch_hf_config(raw_id) if "/" in raw_id else None
+    hf_id = candidate.get("hugging_face_id") or raw_id
+    config = fetch_hf_config(hf_id) if "/" in hf_id else None
     if config is not None:
-        config["_model_id"] = raw_id
+        config["_model_id"] = hf_id
         specs = extract_specs(config, fetched_at)
         disclosure = "open_weight"
     elif is_open_weight_model(raw_id, name, vendor):
@@ -242,46 +243,85 @@ def build_draft(candidate: dict, idx_data: dict) -> NewModelDraft:
         family=family,
         disclosure=disclosure,
         specs=specs,
-        benchmarks=_attach_benchmarks(raw_id, name, fetched_at),
-        pricing=_attach_pricing(raw_id, fetched_at),
     )
 
 
-def _attach_benchmarks(raw_id: str, name: str, fetched_at: str) -> list[dict]:
-    out: list[dict] = []
-    seen_lb = load_latest_raw("leaderboard")
-    seen_ar = load_latest_raw("arena")
-    norm_targets = {normalize_name(raw_id), normalize_name(name)}
-
-    for b in seen_lb:
-        if normalize_name(b.get("model_id", "")) in norm_targets:
-            out.append(_clean_bench(b))
-    for b in seen_ar:
-        if normalize_name(b.get("model_name", "")) in norm_targets:
-            out.append(_clean_bench(b))
-    return out
+def _model_key(model_id: str) -> str:
+    """Id without vendor, separator-agnostic: Arena writes 4-6 where ids use 4.6."""
+    return model_id.split("/")[-1].lower().replace(".", "-").replace(" ", "-")
 
 
-def _attach_pricing(raw_id: str, fetched_at: str) -> list[dict]:
-    out: list[dict] = []
-    seen_or = load_latest_raw("openrouter")
-    if not seen_or:
-        return out
-    norm = normalize_name(raw_id)
-    for r in seen_or:
-        if normalize_name(r.get("id", "")) == norm:
-            p_in = r.get("pricing_prompt_per_m")
-            p_out = r.get("pricing_completion_per_m")
-            if p_in is None and p_out is None:
-                continue
-            out.append({
-                "provider": "openrouter",
-                "input_price_per_m": p_in,
-                "output_price_per_m": p_out,
-                "fetched_at": r.get("fetched_at") or fetched_at,
-            })
-            break
-    return out
+def index_sources() -> dict[str, dict]:
+    """Index the latest raw snapshots by the id each source publishes."""
+    prices: dict[str, dict] = {}
+    for r in load_latest_raw("openrouter"):
+        hf_id = (r.get("raw") or {}).get("hugging_face_id")
+        if hf_id and ":" not in r["id"]:
+            prices.setdefault(hf_id.lower(), r)
+    for r in load_latest_raw("openrouter"):
+        prices[r["id"].lower()] = r
+
+    leaderboard: dict[str, list[dict]] = {}
+    for b in load_latest_raw("leaderboard"):
+        leaderboard.setdefault((b.get("model_id") or "").lower(), []).append(_clean_bench(b))
+
+    arena: dict[str, dict[str, dict]] = {}
+    # Ascending dates, so an undated id ends up with its newest dated release.
+    for b in sorted(load_latest_raw("arena"), key=lambda b: b["model_name"]):
+        key = _model_key(b["model_name"])
+        arena.setdefault(normalize_name(key), {})[b["benchmark_name"]] = _clean_bench(b)
+    for b in load_latest_raw("arena"):
+        arena.setdefault("=" + _model_key(b["model_name"]), {})[b["benchmark_name"]] = _clean_bench(b)
+    return {"prices": prices, "leaderboard": leaderboard, "arena": arena}
+
+
+def refresh_model(model: dict, sources: dict[str, dict]) -> None:
+    """Update a model in place from live sources. Unchanged values keep their fetched_at."""
+    ids = [i for i in [model.get("id"), *(model.get("aliases") or [])] if i and "/" in i]
+    live = next((sources["prices"][i.lower()] for i in ids if i.lower() in sources["prices"]), None)
+    if live:
+        _refresh_price(model, live)
+        specs = model.setdefault("architecture_specs", {})
+        if not specs.get("context_window") and live.get("context_window"):
+            specs["context_window"] = live["context_window"]
+
+    # Curated benchmarks are hand-checked; only pipeline-added models are refreshed.
+    if not model.get("_added_from"):
+        return
+    rows = list(model.get("benchmarks") or [])
+    if sources["leaderboard"]:
+        found = next((sources["leaderboard"][i.lower()] for i in ids if i.lower() in sources["leaderboard"]), [])
+        if found:
+            rows = [b for b in rows if b.get("source") != "hf-leaderboard"] + found
+    if sources["arena"]:
+        key = _model_key(model["id"])
+        dated = normalize_name(key) != key
+        found = sources["arena"].get("=" + key) or ({} if dated else sources["arena"].get(key, {}))
+        # A board that failed to download is absent here; its old scores stay.
+        fetched = {name for boards in sources["arena"].values() for name in boards}
+        rows = [b for b in rows if b.get("source") != "lmarena-hf" or b["benchmark_name"] not in fetched]
+        rows += found.values()
+
+    def scores(bs):
+        return sorted((b["benchmark_name"], b["score"]) for b in bs)
+
+    if scores(rows) != scores(model.get("benchmarks") or []):
+        model["benchmarks"] = rows
+
+
+def _refresh_price(model: dict, live: dict) -> None:
+    p_in, p_out = live.get("pricing_prompt_per_m"), live.get("pricing_completion_per_m")
+    if p_in is None and p_out is None:
+        # Variable-price routers were once stored as negative prices.
+        model["pricing"] = [p for p in model.get("pricing") or [] if (p.get("input_price_per_m") or 0) >= 0]
+        return
+    pricing = model.setdefault("pricing", [])
+    row = next((p for p in pricing if p.get("provider") == "openrouter"), None)
+    if row is None:
+        row = {"provider": "openrouter"}
+        pricing.append(row)
+    if (row.get("input_price_per_m"), row.get("output_price_per_m")) != (p_in, p_out):
+        row.update(input_price_per_m=p_in, output_price_per_m=p_out, fetched_at=live["fetched_at"])
 
 
 def _clean_bench(b: dict) -> dict:
@@ -315,10 +355,9 @@ def load_normalized() -> dict:
     return read_json(p)
 
 
-def _status(draft: NewModelDraft) -> str:
-    has_arch = draft.specs.get("num_hidden_layers") or draft.specs.get("params_total")
-    has_bench = bool(draft.benchmarks)
-    if has_arch and has_bench:
+def _status(specs: dict, benchmarks: list[dict]) -> str:
+    has_arch = specs.get("num_hidden_layers") or specs.get("params_total")
+    if has_arch and benchmarks:
         return "complete"
     if has_arch:
         return "enriched"
@@ -359,6 +398,13 @@ def main() -> int:
 
     added = 0
     skipped_ghost = 0
+    before = copy.deepcopy(canonical["companies"])
+    sources = index_sources()
+    known_ids: set[str] = set()
+    for company in canonical["companies"].values():
+        for model in company.get("models") or []:
+            known_ids.add((model.get("id") or "").lower())
+            refresh_model(model, sources)
 
     from concurrent.futures import ThreadPoolExecutor
 
@@ -379,43 +425,49 @@ def main() -> int:
         if not draft:
             continue
 
-        has_arch = draft.disclosure == "open_weight" and (
-            draft.specs.get("num_hidden_layers") or draft.specs.get("params_total")
-        )
-        has_data = has_arch or bool(draft.pricing) or bool(draft.benchmarks)
-        if not has_data:
-            skipped_ghost += 1
-            continue
-
         vendor_key = cand.get("vendor") or "unknown"
-        vendor_label = vendor_key.title()
-        ck = _ensure_company(canonical, vendor_key, vendor_label)
         model_id = draft.raw_id or f"{vendor_key}/{normalize_name(draft.name)}"
-        conf = compute_confidence(draft.disclosure, draft.specs, draft.specs.get("source_url"))
+        if model_id.lower() in known_ids:
+            continue
+        company = canonical["companies"].get(vendor_key) or {}
+        vendor_label = company.get("name") or vendor_key.title()
         model = {
             "id": model_id,
             "name": draft.name,
             "family": draft.family,
             "disclosure": draft.disclosure,
-            "confidence": conf,
-            "status": _status(draft),
-            "aliases": [draft.raw_id, draft.name],
+            "confidence": compute_confidence(draft.disclosure, draft.specs, draft.specs.get("source_url")),
+            "status": "auto_added",
+            "aliases": list(dict.fromkeys(a for a in (draft.raw_id, cand.get("hugging_face_id"), draft.name) if a)),
             "features": {"Developer": vendor_label},
             "architecture_specs": draft.specs,
-            "benchmarks": draft.benchmarks,
-            "pricing": draft.pricing,
+            "benchmarks": [],
+            "pricing": [],
             "why": f"Auto-added by ingestion pipeline from {draft.source}.",
             "_added_at": now(),
             "_added_from": draft.source,
         }
-        # De-dupe by id.
-        if any(m.get("id") == model_id for m in canonical["companies"][ck]["models"]):
+        refresh_model(model, sources)
+        model["status"] = _status(draft.specs, model["benchmarks"])
+
+        has_arch = draft.disclosure == "open_weight" and (
+            draft.specs.get("num_hidden_layers") or draft.specs.get("params_total")
+        )
+        if not (has_arch or model["pricing"] or model["benchmarks"]):
+            skipped_ghost += 1
             continue
+
+        ck = _ensure_company(canonical, vendor_key, vendor_label)
         canonical["companies"][ck]["models"].append(model)
+        known_ids.add(model_id.lower())
         added += 1
 
-    canonical["last_updated"] = now()
-    write_json(CANONICAL_PATH, canonical)
+    # Leave the file untouched when nothing changed, so a quiet run needs no commit or deploy.
+    if canonical["companies"] != before:
+        canonical["last_updated"] = now()
+        write_json(CANONICAL_PATH, canonical)
+    else:
+        log.info("enrich: no data changes")
 
     log.info("enrich: added %d new models to canonical dataset", added)
     stats.new_models_found = added
