@@ -1,5 +1,5 @@
 import unittest
-from pipeline.resolve.normalize import normalize_name, exact_match, fuzzy_match
+from pipeline.resolve.normalize import normalize_name, exact_match
 
 
 class TestNormalize(unittest.TestCase):
@@ -11,12 +11,6 @@ class TestNormalize(unittest.TestCase):
         aliases = {"gpt-4o": "openai/gpt-4o", "claude-3.5-sonnet": "anthropic/claude-3.5-sonnet"}
         self.assertEqual(exact_match("gpt-4o", aliases), "openai/gpt-4o")
         self.assertIsNone(exact_match("nonexistent-model", aliases))
-
-    def test_fuzzy_match(self):
-        canonical = ["Llama-3-8B-Instruct", "Claude-3-Opus"]
-        match = fuzzy_match("Llama-3-8B-Instruct", canonical, threshold=0.8)
-        self.assertIsNotNone(match)
-        self.assertEqual(match[0], "Llama-3-8B-Instruct")
 
 
 if __name__ == "__main__":

@@ -42,11 +42,7 @@ from lib import (
     write_json,
     write_run,
 )
-from resolve.normalize import (
-    DEFAULT_THRESHOLD,
-    normalize_name,
-    resolve,
-)
+from resolve.normalize import exact_match, normalize_name
 
 
 # ---------------------------------------------------------------------------
@@ -60,6 +56,8 @@ class CanonicalIndex:
     by_name: dict[str, dict] = field(default_factory=dict)
     # normalized_alias -> normalized_canonical_name
     aliases: dict[str, str] = field(default_factory=dict)
+    # lowercased ids and aliases exactly as published
+    ids: set[str] = field(default_factory=set)
     # canonical_name -> company_key (for fast add-to-company)
     canonical_to_company: dict[str, str] = field(default_factory=dict)
     # human-friendly company_name by key
@@ -95,6 +93,7 @@ class CanonicalIndex:
                 norm = normalize_name(model.get("name", ""))
                 if norm:
                     idx.by_name[norm] = {"company_key": ck, "model_idx": mi}
+                idx.ids.update(i.lower() for i in [model.get("id"), *(model.get("aliases") or [])] if i)
                 for alias in (model.get("aliases") or []):
                     idx.aliases[normalize_name(alias)] = norm
                 # Also index the canonical id if present, as an alias fallback.
@@ -118,7 +117,8 @@ VENDOR_HINTS = {
     "qwen/": "qwen",
     "tiiuae/": "falcon",
     "nanbeige/": "nanbeige",
-    "xai/": "xai",
+    "xai/": "xai", "x-ai/": "xai",
+    "z-ai/": "zai",
     "cohere/": "cohere",
     "stabilityai/": "stability",
     "bytedance/": "bytedance",
@@ -163,13 +163,15 @@ def looks_like_derivative(name: str, tags: list[str]) -> tuple[bool, str | None]
 # Process a single source
 # ---------------------------------------------------------------------------
 
+# Hugging Face lists thousands of personal finetunes; keep widely used models only.
+MIN_HF_DOWNLOADS = 10_000
+
+
 def process_source(
     source: str,
     raw_records: list[dict],
     idx: CanonicalIndex,
     stats: RunStats,
-    *,
-    threshold: float = DEFAULT_THRESHOLD,
 ) -> dict:
     """Classify raw records into matched / new / skipped."""
     out = {"matched": [], "new": [], "skipped": []}
@@ -178,33 +180,36 @@ def process_source(
         name = rec.get("name") or rec.get("model_name") or raw_id
         tags = rec.get("tags") or []
 
+        # OpenRouter routing aliases ("~vendor/x-latest") and pricing variants
+        # ("model:batch") are not models of their own.
+        if source == "openrouter" and (raw_id.startswith("~") or ":" in raw_id):
+            out["skipped"].append({"source": source, "raw_id": raw_id, "name": name, "reason": "alias or variant"})
+            continue
+
         is_deriv, reason = looks_like_derivative(name, tags)
         if is_deriv:
             out["skipped"].append({"source": source, "raw_id": raw_id, "name": name, "reason": reason})
             continue
 
-        result = resolve(
-            candidate=name,
-            canonical=idx.by_name,
-            aliases=idx.aliases,
-            threshold=threshold,
-        )
-        if result.matched:
-            out["matched"].append({
-                "source": source,
-                "raw_id": raw_id,
-                "canonical_name": result.canonical_name,
-                "matched_as_alias": result.matched_as_alias,
-                "confidence": round(result.confidence, 4),
-            })
+        if source == "huggingface" and (rec.get("downloads") or 0) < MIN_HF_DOWNLOADS:
+            out["skipped"].append({"source": source, "raw_id": raw_id, "name": name, "reason": "few downloads"})
+            continue
+
+        hf_id = (rec.get("raw") or {}).get("hugging_face_id") or ""
+        known = raw_id.lower() in idx.ids or hf_id.lower() in idx.ids
+        if not known and source == "huggingface":
+            known = exact_match(normalize_name(name), idx.aliases) is not None
+        idx.ids.update(i.lower() for i in (raw_id, hf_id) if i)
+        if known:
+            out["matched"].append({"source": source, "raw_id": raw_id})
             stats.matched_to_existing += 1
         else:
             out["new"].append({
                 "source": source,
                 "raw_id": raw_id,
+                "hugging_face_id": hf_id or None,
                 "name": name,
                 "vendor": vendor_key_for(source, raw_id, name),
-                "normalized": result.normalized,
             })
             stats.new_models_found += 1
     return out

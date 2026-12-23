@@ -68,9 +68,11 @@ def _to_per_million(per_token: str | float | None) -> float | None:
     if per_token is None:
         return None
     try:
-        return float(per_token) * 1_000_000
+        price = round(float(per_token) * 1_000_000, 6)
     except (TypeError, ValueError):
         return None
+    # OpenRouter uses -1 for "varies by routed model".
+    return price if price >= 0 else None
 
 
 def fetch() -> list[dict]:

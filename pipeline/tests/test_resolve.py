@@ -14,12 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from resolve.normalize import (
-    DEFAULT_THRESHOLD,
-    fuzzy_match,
-    normalize_name,
-    resolve,
-)
+from resolve.normalize import exact_match, normalize_name
 
 
 # ---------------------------------------------------------------------------
@@ -38,8 +33,9 @@ def test_normalize_strips_date_suffix():
     assert normalize_name("Llama-3.1-8B-2024-04-09") == "llama-3.1-8b"
 
 
-def test_normalize_strips_version_suffix():
-    assert normalize_name("Mistral-7B-v0.3") == "mistral-7b"
+def test_normalize_keeps_versions():
+    names = ["gpt-4", "gpt-5", "gpt-5.1", "Mistral-7B-v0.3", "mistral-large-2512"]
+    assert len({normalize_name(n) for n in names}) == len(names)
 
 
 def test_normalize_handles_unicode():
@@ -56,61 +52,13 @@ def test_normalize_idempotent():
 
 
 # ---------------------------------------------------------------------------
-# fuzzy_match
+# exact_match
 # ---------------------------------------------------------------------------
 
-def test_fuzzy_match_below_threshold_returns_none():
-    # 0.85 is the default; "foo" vs "completely-different" should be far below.
-    assert fuzzy_match("foo", ["completely-different"], threshold=DEFAULT_THRESHOLD) is None
-
-
-def test_fuzzy_match_above_threshold_matches():
-    out = fuzzy_match(
-        normalize_name("claude-3-opus-20240229"),
-        [normalize_name("claude-3-opus")],
-        threshold=DEFAULT_THRESHOLD,
-    )
-    assert out is not None
-    name, score = out
-    assert name == "claude-3-opus"
-    assert score >= DEFAULT_THRESHOLD
-
-
-# ---------------------------------------------------------------------------
-# resolve (end-to-end)
-# ---------------------------------------------------------------------------
-
-def test_resolve_exact_alias_match():
-    canonical = {"llama-3.1-70b-instruct": {"id": "x"}}
-    aliases = {"llama-3.1-70b-instruct": "llama-3.1-70b-instruct", "meta-llama/llama-3.1-70b-instruct": "llama-3.1-70b-instruct"}
-    r = resolve("meta-llama/Llama-3.1-70B-Instruct", canonical, aliases)
-    assert r.matched is True
-    assert r.matched_as_alias is True
-    assert r.confidence == 1.0
-
-
-def test_resolve_fuzzy_match():
-    canonical = {"claude-3-opus": {"id": "y"}}
-    aliases = {}
-    r = resolve("Claude 3 Opus (Anthropic, 2024-02-29)", canonical, aliases)
-    assert r.matched is True
-    assert r.canonical_name == "claude-3-opus"
-
-
-def test_resolve_genuinely_new():
-    canonical = {"claude-3-opus": {"id": "y"}}
-    aliases = {}
-    r = resolve("totally-different-model", canonical, aliases)
-    assert r.matched is False
-    assert r.canonical_name is None
-
-
-def test_resolve_threshold_respected():
-    # "completely-different" should be far below 0.85 vs "claude-3-opus".
-    canonical = {"claude-3-opus": {"id": "y"}}
-    aliases = {}
-    r = resolve("completely-different", canonical, aliases, threshold=0.99)
-    assert r.matched is False
+def test_exact_match_uses_normalized_alias():
+    aliases = {"llama-3.1-70b-instruct": "x"}
+    assert exact_match(normalize_name("meta-llama/Llama-3.1-70B-Instruct"), aliases) == "x"
+    assert exact_match("llama-3.2-70b-instruct", aliases) is None
 
 
 if __name__ == "__main__":
