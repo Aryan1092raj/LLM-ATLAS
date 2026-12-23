@@ -1,0 +1,36 @@
+.calc__lead { margin-top: 6px; color: var(--clay-ink-soft); }
+
+.calc__panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: var(--s-4) 0;
+  padding: var(--s-5);
+}
+.calc__field { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; }
+.calc__field input { font-size: 1rem; }
+.calc__picker { grid-column: 1 / -1; }
+.calc__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-3); }
+.calc__chips .chip { border: 0; font-family: inherit; }
+.calc__note { color: var(--clay-ink-soft); font-size: 0.9rem; }
+
+.calc__results { overflow-x: auto; }
+.calc__table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+.calc__table th, .calc__table td { padding: 12px var(--s-4); }
+.calc__table th { color: var(--clay-ink-soft); font-size: 0.82rem; white-space: nowrap; }
+.calc__table th:first-child, .calc__table td:first-child { text-align: left; }
+.calc__table tbody tr { border-top: 1px solid rgba(160, 152, 195, 0.18); transition: background var(--t-fast); }
+.calc__table tbody tr:hover { background: rgba(255, 255, 255, 0.5); }
+.calc__table small { display: block; color: var(--clay-ink-soft); }
+.calc__model { font-weight: 700; }
+.calc__model:hover { color: var(--clay-accent); }
+.calc__cost { color: #5b4bd0; font-weight: 800; }
+
+.calc__more { margin-top: var(--s-5); text-align: center; }
+
+@media (max-width: 640px) {
+  .calc__panel { grid-template-columns: minmax(0, 1fr); padding: var(--s-4); }
+  /* Unit prices are on each model's page. */
+  .calc__table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+  .calc__table th, .calc__table td { padding: 10px var(--s-2); font-size: 0.85rem; }
+}
