@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  background: rgba(243, 239, 250, 0.78);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(140%) blur(14px);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   border-radius: var(--r-pill);
@@ -64,7 +64,7 @@
 }
 .nav__link:hover {
   color: var(--clay-ink);
-  background: rgba(255,255,255,0.55);
+  background: var(--clay-surface);
   box-shadow: var(--clay-shadow-out-sm);
 }
 .nav__link.is-active {

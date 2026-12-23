@@ -16,7 +16,8 @@ const FAMILY_COLOR = {
   moe: "mint",
   hybrid_attention_ssm: "peach",
   looped: "warn",
-  multimodal: "accent"
+  multimodal: "accent",
+  unknown: "closed"
 };
 
 export function StatusChip({ status }) {
@@ -68,7 +69,7 @@ export default function ModelCard({ model, onClick }) {
 
       {price && (
         <div className="model-card__price">
-          from <strong>{fmtPrice(price.input_price_per_m)}</strong>/M in
+          {price.delisted ? "No longer listed" : <>from <strong>{fmtPrice(price.input_price_per_m)}</strong>/M in</>}
         </div>
       )}
     </Wrapper>

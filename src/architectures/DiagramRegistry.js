@@ -148,6 +148,12 @@ export function resolveDiagramKey(modelOrName) {
   return "ParametricArchitecture";
 }
 
+/** Closed designs are not public, and the parametric drawing is the same for every model. */
+export const hasOwnDiagram = (model) =>
+  model.architecture_specs?.disclosure === "open_weight" &&
+  model.family !== "unknown" &&
+  resolveDiagramKey(model) !== "ParametricArchitecture";
+
 export default async function getDiagramComponent(modelOrName) {
   const key = resolveDiagramKey(modelOrName);
   if (cache.has(key)) return cache.get(key);

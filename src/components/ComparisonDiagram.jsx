@@ -1,5 +1,5 @@
 import React from "react";
-import { fmtParams, familyLabel, disclosureLabel } from "../lib/format";
+import { fmtParams, familyLabel, disclosureLabel, fmtContext } from "../lib/format";
 import "./ComparisonDiagram.css";
 
 /**
@@ -54,7 +54,7 @@ export default function ComparisonDiagram({ model }) {
         </div>
         <div className="cdf__metaItem">
           <div className="cdf__metaKey">Context window</div>
-          <div className="cdf__metaVal">{specs.context_window ? `${(specs.context_window / 1000).toFixed(0)}K` : "—"}</div>
+          <div className="cdf__metaVal">{fmtContext(specs.context_window)}</div>
         </div>
       </div>
     </figure>

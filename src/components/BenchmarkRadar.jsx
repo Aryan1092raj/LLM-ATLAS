@@ -24,6 +24,8 @@ const SHORT = {
   "ifeval": "IFEval",
   "bigbench": "BIG-Bench",
   "alpaca-eval": "AlpacaEval",
+  "arena-elo-webdev": "Arena Webdev",
+  "arena-elo-vision": "Arena Vision",
   "arena[-_ ]?elo": "Arena ELO",
   "chatbot[-_ ]?arena": "Arena ELO",
   "swebench": "SWE-Bench",

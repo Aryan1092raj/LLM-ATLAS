@@ -11,7 +11,8 @@ const FAMILY_FILTERS = [
   { id: "moe", label: "MoE" },
   { id: "hybrid_attention_ssm", label: "Hybrid SSM" },
   { id: "looped", label: "Looped" },
-  { id: "multimodal", label: "Multimodal" }
+  { id: "multimodal", label: "Multimodal" },
+  { id: "unknown", label: "Unconfirmed" }
 ];
 
 const score = (m) => pickHeadlineBenchmark(m.benchmarks) ?? -Infinity;

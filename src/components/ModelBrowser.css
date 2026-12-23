@@ -39,7 +39,7 @@
   color: var(--clay-ink-soft);
   transition: background var(--t-fast) var(--ease-clay), color var(--t-fast) var(--ease-clay), box-shadow var(--t-fast) var(--ease-clay);
 }
-.filter-chip:hover { background: rgba(255, 255, 255, 0.5); color: var(--clay-ink); }
+.filter-chip:hover { background: var(--clay-surface); color: var(--clay-ink); }
 .filter-chip.is-active {
   background: var(--clay-surface-raised);
   color: var(--clay-accent);

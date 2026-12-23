@@ -31,7 +31,7 @@ export default function PricingCard({ pricing }) {
             </div>
           </div>
           <div className="pricing-card__col">
-            <div className="pricing-card__label">Fetched</div>
+            <div className="pricing-card__label">{p.delisted ? "No longer listed, last price" : "Price as of"}</div>
             <div className="pricing-card__value" style={{ fontSize: "0.95rem", fontFamily: "var(--font-sans)", fontWeight: 600, color: "var(--clay-ink-soft)" }}>
               {fmtDate(p.fetched_at)}
             </div>
