@@ -68,7 +68,7 @@ export function pickHeadlineBenchmark(benchmarks) {
  */
 export function blendedCost(model) {
   const p = model?.pricing?.[0];
-  if (!p) return null;
+  if (!p || p.delisted) return null;
   return (p.input_price_per_m * 0.25) + (p.output_price_per_m * 0.75);
 }
 
@@ -99,7 +99,8 @@ export function familyLabel(f) {
     moe: "MoE",
     hybrid_attention_ssm: "Hybrid (SSM+Attn)",
     looped: "Looped",
-    multimodal: "Multimodal"
+    multimodal: "Multimodal",
+    unknown: "Architecture unconfirmed"
   }[f] || f;
 }
 

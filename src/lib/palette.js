@@ -27,7 +27,8 @@ export const FAMILY_COLORS = {
   moe: CB_PALETTE[5],                 // vermilion
   hybrid_attention_ssm: CB_PALETTE[2],// bluish green
   looped: CB_PALETTE[6],              // reddish purple
-  multimodal: CB_PALETTE[0]           // orange
+  multimodal: CB_PALETTE[0],          // orange
+  unknown: "#8d8a99"                  // grey
 };
 
 export const FAMILY_COLORS_FALLBACK = CB_PALETTE[7];

@@ -9,6 +9,7 @@ function updateModel(model, prices) {
     input_price_per_m: input,
     output_price_per_m: output,
     fetched_at: new Date().toISOString(),
+    delisted: false,
   };
   const pricing = model.pricing || [];
   const known = pricing.some((p) => p.provider === "openrouter");

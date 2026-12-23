@@ -1,0 +1,84 @@
+import { blendedCost, fmtContext, fmtPrice, pickHeadlineBenchmark } from "./format";
+
+const PAIR_POOL = 12;
+const PER_COMPANY = 2;
+const TIE_SCORE = 10;
+
+const slug = (m) => m.id.split("/").pop().toLowerCase();
+const context = (m) => m.architecture_specs?.context_window || 0;
+
+/** Current price, Arena score and context window are all known. */
+const isComparable = (m) => blendedCost(m) != null && pickHeadlineBenchmark(m.benchmarks) != null && context(m) > 0;
+
+export function pairPath(a, b) {
+  return `/compare/${[slug(a), slug(b)].sort().map(encodeURIComponent).join("-vs-")}`;
+}
+
+/** Finds the two models of "gpt-5-vs-gemini-3", or null when either is unknown or lacks data. */
+export function findPair(text, models) {
+  const parts = text.toLowerCase().split("-vs-");
+  if (parts.length !== 2 || parts[0] === parts[1]) return null;
+  const pair = parts.sort().map((s) => models.find((m) => slug(m) === s && isComparable(m)));
+  return pair.every(Boolean) ? pair : null;
+}
+
+/** Pairs between the highest scoring models, at most two models per company. */
+export function topPairs(models) {
+  const perCompany = {};
+  const seen = new Set();
+  const pool = models
+    .filter(isComparable)
+    .sort((a, b) => pickHeadlineBenchmark(b.benchmarks) - pickHeadlineBenchmark(a.benchmarks))
+    .filter((m) => {
+      if (seen.has(slug(m))) return false;
+      seen.add(slug(m));
+      perCompany[m.companyKey] = (perCompany[m.companyKey] || 0) + 1;
+      return perCompany[m.companyKey] <= PER_COMPANY;
+    })
+    .slice(0, PAIR_POOL);
+  return pool.flatMap((a, i) => pool.slice(i + 1).map((b) => [a, b]));
+}
+
+/** Plain sentences that answer "which one should I use?" from the stored numbers. */
+export function comparePair(a, b) {
+  const [scoreA, scoreB] = [a, b].map((m) => Math.round(pickHeadlineBenchmark(m.benchmarks)));
+  const [costA, costB] = [a, b].map(blendedCost);
+  const lines = [];
+
+  const gap = Math.abs(scoreA - scoreB);
+  const better = scoreA >= scoreB ? a : b;
+  lines.push(
+    gap <= TIE_SCORE
+      ? `${a.name} (${scoreA}) and ${b.name} (${scoreB}) are close on Arena score.`
+      : `${better.name} has the higher Arena score, ${Math.max(scoreA, scoreB)} against ${Math.min(scoreA, scoreB)}.`
+  );
+
+  const [cheap, dear] = costA <= costB ? [a, b] : [b, a];
+  const [low, high] = [Math.min(costA, costB), Math.max(costA, costB)];
+  if (low === high) lines.push(`Both cost ${fmtPrice(low)} per 1M tokens at a 25% input, 75% output mix.`);
+  else lines.push(`${cheap.name} is cheaper: ${fmtPrice(low)} against ${fmtPrice(high)} for ${dear.name} per 1M tokens at a 25% input, 75% output mix.`);
+
+  const [ctxA, ctxB] = [fmtContext(context(a)), fmtContext(context(b))];
+  if (ctxA === ctxB) lines.push(`Both have a ${ctxA} token context window.`);
+  else {
+    const [wide, wideCtx, otherCtx] = context(a) > context(b) ? [a, ctxA, ctxB] : [b, ctxB, ctxA];
+    lines.push(`${wide.name} takes more context: ${wideCtx} tokens against ${otherCtx}.`);
+  }
+  return lines;
+}
+
+/** Models that fit the monthly budget, highest Arena score first. Token volumes are in millions. */
+export function findModels(models, { input, output, budget, minContext = 0, openOnly = false }) {
+  const seen = new Set();
+  return models
+    .filter((m) => isComparable(m) && context(m) >= minContext)
+    .filter((m) => !openOnly || m.architecture_specs.disclosure === "open_weight")
+    .map((model) => ({
+      model,
+      score: pickHeadlineBenchmark(model.benchmarks),
+      cost: input * model.pricing[0].input_price_per_m + output * model.pricing[0].output_price_per_m
+    }))
+    .filter((r) => r.cost <= budget)
+    .sort((a, b) => b.score - a.score || a.cost - b.cost)
+    .filter(({ model }) => !seen.has(slug(model)) && seen.add(slug(model)));
+}

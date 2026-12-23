@@ -33,7 +33,7 @@ export const FAMILY_CONTENT = {
       "Hard to push past ~70B-active on commodity hardware without quantization",
       "Less parameter-efficient than MoE at matched inference budget"
     ],
-    signatureModelIds: ["meta-llama/llama-3.1-70b-instruct", "meta-llama/llama-3.1-405b-instruct", "google/gemma-3-27b-it"]
+    signatureModelIds: ["meta-llama/llama-3.1-70b-instruct", "meta-llama/llama-3.1-405b-instruct", "microsoft/phi-4"]
   },
 
   moe: {
@@ -75,7 +75,7 @@ export const FAMILY_CONTENT = {
       "Newer paradigm — less mature serving infrastructure than dense/MoE",
       "Recurrent state makes some batching / parallelism patterns harder"
     ],
-    signatureModelIds: ["ai21/jamba-large-1.7", "qwen/qwen3-next-80b-a3b-instruct", "meta-llama/llama-4-scout"]
+    signatureModelIds: ["ai21/jamba-large-1.7", "nvidia/nemotron-3.5-lightning", "ibm-granite/granite-4.0-h-tiny"]
   },
 
   looped: {
