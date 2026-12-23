@@ -2,7 +2,7 @@ import { webcrypto } from "crypto";
 import { TextEncoder } from "util";
 import { onRequestGet } from "../../functions/api/admin/stats";
 
-const PASSWORD = "a-long-enough-password";
+const PASSWORD = "8-chars!";
 const env = { ADMIN_PASSWORD: PASSWORD, CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "tok" };
 const call = (envVars, password, days = 7) =>
   onRequestGet({
@@ -26,7 +26,7 @@ beforeEach(() => {
 
 test.each([
   ["no secrets", {}, PASSWORD, 503],
-  ["short admin password", { ...env, ADMIN_PASSWORD: "short" }, "short", 503],
+  ["short admin password", { ...env, ADMIN_PASSWORD: "7-chars" }, "7-chars", 503],
   ["no password sent", env, "", 401],
   ["wrong password", env, "wrong", 401]
 ])("%s is refused without calling Cloudflare", async (_, envVars, password, status) => {

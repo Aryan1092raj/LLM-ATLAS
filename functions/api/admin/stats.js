@@ -2,7 +2,7 @@
  * Visitor numbers for /admin, read from Cloudflare Web Analytics.
  * Needs three secrets on the Pages project: ADMIN_PASSWORD, CF_ACCOUNT_ID, CF_API_TOKEN.
  */
-const MIN_PASSWORD = 16;
+const MIN_PASSWORD = 8;
 const RANGES = [1, 7, 30];
 const GROUPS = {
   byDay: 'date',
