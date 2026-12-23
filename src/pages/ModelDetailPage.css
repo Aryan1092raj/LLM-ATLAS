@@ -19,7 +19,7 @@
   padding: 4px 10px; border-radius: var(--r-pill);
   transition: background var(--t-fast) var(--ease-clay);
 }
-.crumbs__link:hover { background: rgba(255,255,255,0.45); }
+.crumbs__link:hover { background: var(--clay-surface); }
 .crumbs__sep { opacity: 0.55; }
 .crumbs__current { color: var(--clay-ink); font-weight: 600; }
 
@@ -27,7 +27,7 @@
   display: flex; align-items: flex-start; gap: var(--s-4);
   padding: var(--s-4) var(--s-5);
   margin: var(--s-4) 0;
-  background: linear-gradient(135deg, rgba(139,124,246,0.10), rgba(102,196,184,0.10));
+  background: var(--clay-surface-raised);
   border-radius: var(--r-md);
   box-shadow: var(--clay-shadow-out);
 }
@@ -67,10 +67,6 @@
   font-family: var(--font-mono);
   font-size: 1.4rem; font-weight: 800;
   margin-top: 2px;
-  background: linear-gradient(135deg, #6f5fe0, #4ebfa8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .metric__hint {
   font-size: 0.75rem; color: var(--clay-ink-faint); margin-top: 2px;

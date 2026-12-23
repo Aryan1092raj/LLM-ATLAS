@@ -115,3 +115,6 @@
   .compare-section { margin-top: 24px; }
   .compare-section__title { font-size: 1.2rem; }
 }
+
+.compare-pairs { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.compare-pairs .chip:hover { color: var(--clay-accent); }

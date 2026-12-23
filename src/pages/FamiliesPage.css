@@ -2,8 +2,14 @@
 
 .family-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: var(--s-5);
+}
+/* Five cards: a row of three, then two wider ones. */
+@media (min-width: 1000px) {
+  .family-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .family-grid > * { grid-column: span 2; }
+  .family-grid > :nth-child(n + 4) { grid-column: span 3; }
 }
 
 .family-card {
@@ -22,9 +28,6 @@
     box-shadow var(--t-base) var(--ease-clay);
 }
 .family-card:hover { transform: translateY(-3px); box-shadow: var(--clay-shadow-out-lg); }
-@media (hover: hover) {
-  .family-card:hover { transform: perspective(900px) translateY(-6px) rotateX(5deg) rotateY(-5deg); }
-}
 .family-card:active { transform: translateY(-1px); box-shadow: var(--clay-shadow-press); }
 .family-card:focus-visible { outline-offset: 4px; }
 
