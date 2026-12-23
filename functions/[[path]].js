@@ -1,5 +1,5 @@
 import { buildCatalog } from '../src/lib/catalog';
-import { breadcrumbJson, describePage, escapeHtml } from '../src/lib/seo';
+import { breadcrumbJson, dataNote, describePage, escapeHtml } from '../src/lib/seo';
 
 /**
  * Serves every page with its own title, description and readable HTML inside #root,
@@ -21,8 +21,10 @@ export async function onRequest({ request, env }) {
   const shell = await env.ASSETS.fetch(new Request(new URL('/', url), { method: request.method === 'HEAD' ? 'HEAD' : 'GET' }));
   if (!shell.ok) return shell;
 
-  const page = describePage(url.pathname, await loadCatalog(env, url));
-  const body = page.body();
+  const catalog = await loadCatalog(env, url);
+  const page = describePage(url.pathname, catalog);
+  const text = page.body();
+  const body = text && text + dataNote(page, catalog);
   const content = (value) => ({ element: (el) => { el.setAttribute('content', value); } });
 
   const html = new HTMLRewriter()
@@ -50,15 +52,15 @@ export async function onRequest({ request, env }) {
 }
 
 // Each deploy starts new isolates, so this never outlives its data.json.
-let catalog = null;
+let cached = null;
 
 async function loadCatalog(env, url) {
-  if (catalog) return catalog;
+  if (cached) return cached;
   try {
     const resp = await env.ASSETS.fetch(new URL('/data.json', url));
-    if (resp.ok) catalog = buildCatalog(await resp.json());
+    if (resp.ok) cached = buildCatalog(await resp.json());
   } catch (err) {
     console.error('data.json could not be read', err);
   }
-  return catalog;
+  return cached;
 }

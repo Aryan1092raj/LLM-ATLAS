@@ -1,0 +1,24 @@
+# LLM Atlas
+
+> Open-source reference for large language models: API prices, Arena scores, context windows, licenses and architectures. Every value has a source and a date. Architecture is marked unconfirmed when the vendor has not published it.
+
+## API
+
+JSON, no key, CORS open. Prices are USD per 1M tokens.
+
+- [Highest rated models](https://llm-atlas.pages.dev/api/v1/models?sort=score&limit=20): `sort` is `score` or `price`, `limit` and `offset` page the results
+- [One model](https://llm-atlas.pages.dev/api/v1/models?id=deepseek/deepseek-r1): exact id or alias
+- [Search](https://llm-atlas.pages.dev/api/v1/models?q=claude&limit=20): matches name, company and alias
+- Filters: `company`, `family` (dense, moe, hybrid_attention_ssm, looped, multimodal, unknown), `disclosure` (open_weight, closed_undisclosed)
+- [Full dataset](https://llm-atlas.pages.dev/data.json): about 1 MB
+
+A price with `"delisted": true` is the last known price of a model the provider no longer offers.
+
+## Pages
+
+- [Model finder](https://llm-atlas.pages.dev/finder): best rated models for a monthly budget
+- [Comparisons](https://llm-atlas.pages.dev/compare): model against model on score, price and context
+- [Cost calculator](https://llm-atlas.pages.dev/calculator)
+- [Architecture families](https://llm-atlas.pages.dev/families)
+- [Methodology](https://llm-atlas.pages.dev/methodology): sources and formulas
+- [Sitemap](https://llm-atlas.pages.dev/sitemap.xml)

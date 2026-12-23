@@ -1,3 +1,5 @@
+import { blendedCost, pickHeadlineBenchmark } from '../../../src/lib/format';
+
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -5,6 +7,12 @@ export async function onRequest(context) {
   const familyFilter = url.searchParams.get('family');
   const companyFilter = url.searchParams.get('company');
   const disclosureFilter = url.searchParams.get('disclosure');
+
+  const id = url.searchParams.get('id')?.toLowerCase();
+  const query = url.searchParams.get('q')?.trim().toLowerCase();
+  const sort = url.searchParams.get('sort');
+  const offset = Math.max(0, parseInt(url.searchParams.get('offset'), 10) || 0);
+  const limit = Math.max(0, parseInt(url.searchParams.get('limit'), 10) || 0);
 
   try {
     const dataUrl = new URL('/data.json', request.url);
@@ -17,6 +25,7 @@ export async function onRequest(context) {
         models.push({
           id: m.id,
           name: m.name,
+          aliases: m.aliases || [],
           company: cVal.name || cKey,
           family: m.family,
           disclosure: m.disclosure,
@@ -38,8 +47,25 @@ export async function onRequest(context) {
       models = models.filter(m => m.disclosure && m.disclosure.toLowerCase() === disclosureFilter.toLowerCase());
     }
 
+    if (id) {
+      models = models.filter(m => [m.id, ...m.aliases].some(a => a.toLowerCase() === id));
+    }
+    if (query) {
+      models = models.filter(m => [m.name, m.company, ...m.aliases].some(s => s.toLowerCase().includes(query)));
+    }
+    if (sort === 'score') {
+      const score = m => pickHeadlineBenchmark(m.benchmarks) ?? 0;
+      models.sort((a, b) => score(b) - score(a));
+    } else if (sort === 'price') {
+      const cost = m => blendedCost(m) ?? Number.MAX_VALUE;
+      models.sort((a, b) => cost(a) - cost(b));
+    }
+    const total = models.length;
+    models = models.slice(offset, limit ? offset + limit : undefined);
+
     return new Response(JSON.stringify({
       version: "v1",
+      total,
       count: models.length,
       last_updated: data.last_updated,
       models: models

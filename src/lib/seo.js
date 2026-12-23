@@ -1,6 +1,7 @@
 import { FAMILY_CONTENT } from "../data/familyContent";
 import { blendedCost, fmtContext, fmtParams, fmtPrice, pickHeadlineBenchmark } from "./format";
 import { hasUsefulData } from "./catalog";
+import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare";
 
 /**
  * Titles, descriptions and crawlable HTML for every route.
@@ -16,6 +17,11 @@ export const STATIC_PAGES = {
     title: "Compare LLMs Side by Side — LLM Atlas",
     heading: "Compare LLMs side by side",
     description: "Put up to four LLMs side by side: architecture, context window, benchmark scores and API pricing."
+  },
+  "/finder": {
+    title: "Best LLM for Your Budget — LLM Atlas",
+    heading: "Best LLM for your budget",
+    description: "Enter a monthly budget and token volume to see the highest rated LLMs that fit, with current API prices and context windows."
   },
   "/calculator": {
     title: "LLM API Cost Calculator — LLM Atlas",
@@ -85,6 +91,22 @@ export function describePage(pathname, catalog) {
     return { status: 200, noindex: true, title: "Admin — LLM Atlas", description: "", canonical: "/admin", body: () => "" };
   }
 
+  const pairText = path.match(/^\/compare\/([^/]+)$/)?.[1];
+  if (pairText) {
+    if (!catalog) return { status: 200, ...STATIC_PAGES["/compare"], canonical: path, body: () => "" };
+    const pair = findPair(decode(pairText) || "", catalog.allModels);
+    if (!pair) return NOT_FOUND;
+    const [a, b] = pair;
+    return {
+      status: 200,
+      title: `${a.name} vs ${b.name}: Price, Score & Context — LLM Atlas`,
+      description: comparePair(a, b).join(" "),
+      canonical: pairPath(a, b),
+      crumbs: [["Compare LLMs", "/compare"], [`${a.name} vs ${b.name}`, pairPath(a, b)]],
+      body: () => `<h1>${escapeHtml(a.name)} vs ${escapeHtml(b.name)}</h1><p>${escapeHtml(comparePair(a, b).join(" "))}</p>${modelTable(pair)}${siteLinks()}`
+    };
+  }
+
   const [, kind, rest] = path.match(/^\/(model|company|family)\/(.+)$/) || [];
   const id = rest && decode(rest);
   if (!id) return NOT_FOUND;
@@ -125,9 +147,17 @@ export function describePage(pathname, catalog) {
     title: `${model.name} Pricing, Benchmarks & Specs — LLM Atlas`,
     description: modelSummary(model),
     canonical: modelPath(model),
+    api: `/api/v1/models?id=${encodeURIComponent(model.id)}`,
     crumbs: [[model.companyName, companyPath({ key: model.companyKey })], [model.name, modelPath(model)]],
     body: () => modelBody(model, catalog)
   };
+}
+
+/** Tells readers and agents how fresh the page is and where to get the same data as JSON. */
+export function dataNote(page, catalog) {
+  const updated = catalog?.data?.last_updated?.slice(0, 10);
+  if (!updated) return "";
+  return `<p>Data updated <time datetime="${escapeHtml(updated)}">${escapeHtml(updated)}</time>. ${link(page.api || "/api/v1/models?sort=score&limit=20", "Get this data as JSON")}.</p>`;
 }
 
 /** Breadcrumb JSON-LD, safe to place inside a script element. */
@@ -149,7 +179,7 @@ function modelSummary(model) {
   const context = model.architecture_specs?.context_window;
   const score = pickHeadlineBenchmark(model.benchmarks);
   const facts = [
-    price && `costs ${fmtPrice(price.input_price_per_m)} input and ${fmtPrice(price.output_price_per_m)} output per 1M tokens`,
+    price && `${price.delisted ? "is no longer listed by its provider and last cost" : "costs"} ${fmtPrice(price.input_price_per_m)} input and ${fmtPrice(price.output_price_per_m)} output per 1M tokens`,
     context && `has a ${fmtContext(context)} token context window`,
     score != null && `scores ${Math.round(score)} on the Arena leaderboard`
   ].filter(Boolean);
@@ -198,6 +228,15 @@ function staticBody(path, page, catalog) {
       .sort((a, b) => b.score - a.score);
     html += `<h2>Top models by Arena score</h2>${modelTable(ranked.slice(0, 30).map((r) => r.m))}`;
   }
+  if (catalog && path === "/finder") {
+    for (const budget of [10, 50, 200]) {
+      const rows = findModels(catalog.allModels, { input: 10, output: 2, budget }).slice(0, 10);
+      html += `<h2>Best LLMs under $${budget} a month</h2><p>For 10M input and 2M output tokens.</p>${modelTable(rows.map((r) => r.model))}`;
+    }
+  }
+  if (catalog && path === "/compare") {
+    html += `<h2>Comparisons of top rated models</h2>${list(topPairs(catalog.allModels).map(([a, b]) => link(pairPath(a, b), `${a.name} vs ${b.name}`)))}`;
+  }
   if (catalog && path === "/") html += `<h2>Companies</h2>${list(catalog.companies.map((c) => link(companyPath(c), c.name)))}`;
   return html + siteLinks();
 }
@@ -234,7 +273,7 @@ function modelBody(model, catalog) {
   if (model.pricing?.length) {
     html += `<h2>Pricing per 1M tokens</h2>${table(
       ["Provider", "Input", "Output"],
-      model.pricing.map((p) => [escapeHtml(p.provider), fmtPrice(p.input_price_per_m), fmtPrice(p.output_price_per_m)])
+      model.pricing.map((p) => [escapeHtml(p.provider) + (p.delisted ? " (no longer listed)" : ""), fmtPrice(p.input_price_per_m), fmtPrice(p.output_price_per_m)])
     )}`;
   }
   if (model.benchmarks?.length) {

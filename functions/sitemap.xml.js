@@ -1,4 +1,5 @@
 import { buildCatalog, hasUsefulData } from '../src/lib/catalog';
+import { pairPath, topPairs } from '../src/lib/compare';
 import { STATIC_PAGES } from '../src/lib/seo';
 import { FAMILY_CONTENT } from '../src/data/familyContent';
 
@@ -12,6 +13,7 @@ export async function onRequest({ request, env }) {
   const paths = [
     ...Object.keys(STATIC_PAGES),
     ...Object.keys(FAMILY_CONTENT).map((id) => `/family/${id}`),
+    ...topPairs(allModels).map(([a, b]) => pairPath(a, b)),
     ...companies.map((c) => `/company/${encodeURIComponent(c.key)}`),
     ...allModels.filter(hasUsefulData).map((m) => `/model/${encodeURIComponent(m.id)}`)
   ];
