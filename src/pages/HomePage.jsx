@@ -63,10 +63,20 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div role="group" className="stats-strip fx-stagger" aria-label="Atlas overview">
-          <Stat value={allModels.length} label="Models" />
-          <Stat value={companies.length} label="Companies" />
-          <Stat value={openCount} label="Open weights" />
+        <div className="hero__aside">
+          <div className="layer-stack" aria-hidden="true">
+            <div className="layer-stack__body">
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
+          <div role="group" className="stats-strip fx-stagger" aria-label="Atlas overview">
+            <Stat value={allModels.length} label="Models" />
+            <Stat value={companies.length} label="Companies" />
+            <Stat value={openCount} label="Open weights" />
+          </div>
         </div>
       </section>
 

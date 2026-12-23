@@ -22,6 +22,9 @@
     box-shadow var(--t-base) var(--ease-clay);
 }
 .family-card:hover { transform: translateY(-3px); box-shadow: var(--clay-shadow-out-lg); }
+@media (hover: hover) {
+  .family-card:hover { transform: perspective(900px) translateY(-6px) rotateX(5deg) rotateY(-5deg); }
+}
 .family-card:active { transform: translateY(-1px); box-shadow: var(--clay-shadow-press); }
 .family-card:focus-visible { outline-offset: 4px; }
 
@@ -76,13 +79,6 @@
   color: var(--clay-accent);
   margin-top: 4px;
 }
-
-/* Per-family accent dots — small visual cue, no full re-theme. */
-.family-card--dense     { border-left: 4px solid var(--cb-dense); }
-.family-card--moe        { border-left: 4px solid var(--cb-moe); }
-.family-card--hybrid_attention_ssm { border-left: 4px solid var(--cb-hybrid); }
-.family-card--looped     { border-left: 4px solid var(--cb-looped); }
-.family-card--multimodal { border-left: 4px solid var(--cb-multimodal); }
 
 /* --- FamilyExplainerPage --------------------------------------------- */
 

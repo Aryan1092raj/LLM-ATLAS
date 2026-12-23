@@ -60,6 +60,63 @@
   display: flex; gap: var(--s-3); flex-wrap: wrap;
 }
 
+.hero__aside { position: relative; z-index: 1; min-width: 0; }
+
+/* --- 3D layer stack: four slabs of a transformer block -------------- */
+
+.layer-stack {
+  height: 270px;
+  padding-bottom: 28px;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.layer-stack__body {
+  --size: 150px;
+  --depth: 18px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(62deg) rotateZ(-38deg);
+  animation: layer-sway 9s ease-in-out infinite alternate;
+}
+@keyframes layer-sway {
+  from { transform: rotateX(62deg) rotateZ(-58deg); }
+  to   { transform: rotateX(56deg) rotateZ(-22deg); }
+}
+.layer-stack__body span {
+  position: absolute;
+  inset: 0;
+  background: var(--slab);
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z));
+}
+.layer-stack__body span::before,
+.layer-stack__body span::after {
+  content: "";
+  position: absolute;
+  background: var(--slab-side);
+}
+/* Front and right walls, folded down from the slab's edges. */
+.layer-stack__body span::before {
+  left: 0; top: 100%;
+  width: 100%; height: var(--depth);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.layer-stack__body span::after {
+  left: 100%; top: 0;
+  width: var(--depth); height: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  filter: brightness(0.88);
+}
+.layer-stack__body span:nth-child(1) { --z: 66px;  --slab: #c9beff; --slab-side: #8b7cf6; }
+.layer-stack__body span:nth-child(2) { --z: 26px;  --slab: #b5e8df; --slab-side: #66c4b8; }
+.layer-stack__body span:nth-child(3) { --z: -14px; --slab: #ffd0d6; --slab-side: #ff9aa8; }
+.layer-stack__body span:nth-child(4) { --z: -54px; --slab: #fbdcb2; --slab-side: #f6b66b; }
+
 /* --- Stats strip --------------------------------------------------- */
 
 .stats-strip {
@@ -142,6 +199,8 @@
 
 @media (max-width: 880px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
+  .layer-stack { height: 220px; }
+  .layer-stack__body { --size: 112px; }
 }
 
 @media (max-width: 640px) {
