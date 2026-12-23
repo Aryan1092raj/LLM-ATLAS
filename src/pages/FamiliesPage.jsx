@@ -24,9 +24,8 @@ export default function FamiliesPage() {
       <header className="fx-rise" style={{ marginBottom: 32 }}>
         <h1>Architecture families</h1>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
-          Five families cover essentially every LLM shipping today. Each page below
-          explains the architectural choice, why it matters for benchmarks or cost,
-          and shows two or three real models that prove it out.
+          Five ways to build an LLM, what each one costs you, and real models that use it.
+          {" "}{counts.get("unknown") || 0} more models are not listed here because their architecture is unconfirmed.
         </p>
       </header>
 
@@ -46,7 +45,7 @@ export default function FamiliesPage() {
             >
               <div className="family-card__head">
                 <h2 className="family-card__title">{c.title}</h2>
-                <span className="chip">{count} models</span>
+                <span className="chip">{count} {count === 1 ? "model" : "models"}</span>
               </div>
               <p className="family-card__subtitle">{c.subtitle}</p>
               <p className="family-card__summary">{c.summary}</p>

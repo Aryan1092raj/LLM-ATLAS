@@ -48,11 +48,12 @@ export default function MethodologyPage() {
 
       <Section title="Architecture family">
         <p>
-          Every model is tagged with one of five families: <strong>dense</strong>, <strong>moe</strong>,
+          A model gets one of five families when its config or its vendor supports it: <strong>dense</strong>, <strong>moe</strong>,
           {" "}<strong>hybrid_attention_ssm</strong>, <strong>looped</strong>, or <strong>multimodal</strong>.
           The tag is set automatically during enrichment from <code>config.json</code> fields
           (e.g. <code>num_local_experts</code> → MoE, <code>mixer_type</code> → SSM hybrid) and corrected
-          manually for cases where the signal is ambiguous. See the <Link to="/families" style={{ color: "var(--clay-accent)" }}>Families</Link> page
+          manually for cases where the signal is ambiguous. Everything else is marked
+          <strong> Architecture unconfirmed</strong>, including closed models whose vendor has not published the design. See the <Link to="/families" style={{ color: "var(--clay-accent)" }}>Families</Link> page
           for a plain-English explanation of each.
         </p>
       </Section>

@@ -59,7 +59,7 @@ export default function ExplorePage() {
         <table>
           <caption>Models on the map, best Arena score first</caption>
           <thead>
-            <tr><th scope="col">Model</th><th scope="col">Arena</th><th scope="col">Price / 1M</th><th scope="col">Context</th></tr>
+            <tr><th scope="col">Model</th><th scope="col">Arena</th><th scope="col">Blended price / 1M</th><th scope="col">Context</th></tr>
           </thead>
           <tbody>
             {shown.map((r) => (

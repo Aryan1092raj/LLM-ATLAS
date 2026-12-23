@@ -9,7 +9,7 @@ import PricingCard from "../components/PricingCard";
 import { StatusChip, FamilyChip, DisclosureChip } from "../components/ModelCard";
 import ModelIcon from "../components/ModelIcon";
 import { efficiencyScore, pickHeadlineBenchmark, blendedCost } from "../lib/format";
-import getDiagramComponent from "../architectures/DiagramRegistry";
+import getDiagramComponent, { hasOwnDiagram } from "../architectures/DiagramRegistry";
 import "./ModelDetailPage.css";
 
 export default function ModelDetailPage() {
@@ -128,10 +128,12 @@ export default function ModelDetailPage() {
         </section>
       )}
 
-      <section className="fx-reveal">
-        <h2 style={{ marginBottom: 12 }}>Architecture diagram</h2>
-        <DiagramSlot model={model} />
-      </section>
+      {hasOwnDiagram(model) && (
+        <section className="fx-reveal">
+          <h2 style={{ marginBottom: 12 }}>Architecture diagram</h2>
+          <DiagramSlot model={model} />
+        </section>
+      )}
 
       {/* Compare CTA */}
       <div className="model-detail__cta fx-pop">

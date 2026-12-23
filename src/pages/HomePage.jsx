@@ -1,5 +1,5 @@
 import React, { useContext, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { blendedCost, fmtPrice, pickHeadlineBenchmark } from "../lib/format";
 import CountUp from "../components/CountUp";
@@ -42,6 +42,13 @@ function buildShortlists(models) {
 
 export default function HomePage() {
   const { allModels, companies } = useContext(DataContext);
+  const [, setParams] = useSearchParams();
+  const search = (e) => {
+    e.preventDefault();
+    const q = new FormData(e.currentTarget).get("q").trim();
+    setParams(q ? { q } : {}, { preventScrollReset: true });
+    document.getElementById("models").scrollIntoView();
+  };
   const shortlists = useMemo(() => buildShortlists(allModels), [allModels]);
   const openCount = useMemo(
     () => allModels.filter((m) => m.architecture_specs?.disclosure === "open_weight").length,
@@ -54,13 +61,17 @@ export default function HomePage() {
         <div className="hero__inner">
           <h1>Every LLM, explained honestly.</h1>
           <p className="lead">
-            Architecture, benchmarks and cost — side by side, never blended.
-            Find the right model, then see what it costs you.
+            Prices, Arena scores and context windows for {allModels.length} models.
+            Every number has a source.
           </p>
+          <form className="hero__search" role="search" onSubmit={search}>
+            <input className="field" type="search" name="q" placeholder="Search a model or company" aria-label="Search models" />
+            <button type="submit" className="btn btn--accent">Search</button>
+          </form>
           <div className="hero__cta">
-            <a href="#models" className="btn btn--accent">Browse models ↓</a>
-            <Link to="/calculator" className="btn btn--ghost">Estimate my cost →</Link>
-            <Link to="/explore" className="btn btn--ghost">Explore in 3D →</Link>
+            <Link to="/finder" className="btn">Find one for my budget</Link>
+            <Link to="/compare" className="btn">Compare models</Link>
+            <Link to="/explore" className="btn">Explore in 3D</Link>
           </div>
         </div>
 

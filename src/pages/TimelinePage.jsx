@@ -13,7 +13,7 @@ import {
 import { FAMILY_COLORS, FAMILY_COLORS_FALLBACK as DOT_COLOR_FALLBACK } from "../lib/palette";
 import "./FamiliesPage.css";
 
-const LANE_ORDER = ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal"];
+const LANE_ORDER = ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal", "unknown"];
 
 export default function TimelinePage() {
   const { allModels } = useContext(DataContext);

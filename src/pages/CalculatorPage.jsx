@@ -23,6 +23,7 @@ export default function CalculatorPage() {
     () =>
       allModels
         .filter((m) => m.pricing?.[0]?.input_price_per_m != null && m.pricing[0].output_price_per_m != null)
+        .filter((m) => !m.pricing[0].delisted)
         .map((m) => ({ model: m, price: m.pricing[0], score: pickHeadlineBenchmark(m.benchmarks) })),
     [allModels]
   );

@@ -1,5 +1,5 @@
-import React, { useContext, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import React, { useContext, useMemo } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
 import {
@@ -13,6 +13,7 @@ import {
   disclosureLabel,
   fmtScore
 } from "../lib/format";
+import { comparePair, findPair, pairPath, topPairs } from "../lib/compare";
 import ModelBrowser from "../components/ModelBrowser";
 import ModelIcon from "../components/ModelIcon";
 import ComparisonDiagram from "../components/ComparisonDiagram";
@@ -26,13 +27,14 @@ const MAX_SLOTS = 4;
 
 export default function ComparePage() {
   const { allModels } = useContext(DataContext);
-  const [params, setParams] = useSearchParams();
-  const [ids, setIds] = useState(() => params.get("ids")?.split(",").filter(Boolean) ?? []);
-
-  useEffect(() => {
-    const next = params.get("ids")?.split(",").filter(Boolean) ?? [];
-    setIds(next);
-  }, [params]);
+  const [params] = useSearchParams();
+  const { pair: pairText } = useParams();
+  const navigate = useNavigate();
+  const pair = useMemo(() => pairText && findPair(pairText, allModels), [pairText, allModels]);
+  const ids = useMemo(
+    () => (pair ? pair.map((m) => m.id) : params.get("ids")?.split(",").filter(Boolean) ?? []),
+    [pair, params]
+  );
 
   useRevealLive([ids.join(",")]);
 
@@ -52,16 +54,10 @@ export default function ComparePage() {
   }, [selected]);
 
   const updateIds = (next) => {
-    setIds(next);
-    setParams(
-      (prev) => {
-        const query = new URLSearchParams(prev);
-        if (next.length) query.set("ids", next.join(","));
-        else query.delete("ids");
-        return query;
-      },
-      { replace: true }
-    );
+    const query = new URLSearchParams(params);
+    if (next.length) query.set("ids", next.join(","));
+    else query.delete("ids");
+    navigate({ pathname: "/compare", search: query.toString() }, { replace: true, preventScrollReset: true });
   };
 
   const toggle = (id) => {
@@ -103,15 +99,15 @@ export default function ComparePage() {
             <strong>{coverage.pending}</strong> benchmarks pending
           </span>
         </div>
-        <h1 style={{ marginTop: 14 }}>Compare models</h1>
+        <h1 style={{ marginTop: 14 }}>{pair ? `${pair[0].name} vs ${pair[1].name}` : "Compare models"}</h1>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 640 }}>
-          Pick up to {MAX_SLOTS} models. Architecture, raw benchmarks, and pricing side by side — no composites, no blending.
+          {pair
+            ? comparePair(...pair).join(" ")
+            : `Pick up to ${MAX_SLOTS} models below to see architecture, raw benchmarks and pricing side by side.`}
         </p>
       </header>
 
-      {selected.length === 0 ? (
-        <EmptyState />
-      ) : (
+      {selected.length > 0 && (
         <>
           <div className="clay clay--lg fx-rise compare-slots">
             <div className="compare-slot-grid">
@@ -143,6 +139,7 @@ export default function ComparePage() {
             </div>
           </div>
 
+          {selected.some((m) => m.disclosure === "open_weight") && (
           <section className="compare-section fx-rise" aria-labelledby="arch-head">
             <h2 id="arch-head" className="compare-section__title">Architecture</h2>
             <p className="compare-section__lede">
@@ -157,35 +154,23 @@ export default function ComparePage() {
               ))}
             </div>
           </section>
+          )}
 
+          {efficiencyRanked.length > 0 && (
           <section className="compare-section fx-rise" aria-labelledby="es-head">
             <h2 id="es-head" className="compare-section__title">Efficiency score</h2>
             <p className="compare-section__lede">
               benchmark score ÷ active parameters (in billions). Rewards sparse / efficient designs, not brute-force scale.
             </p>
             <div className="compare-efficiency">
-              {efficiencyRanked.length > 0 ? (
-                efficiencyRanked.map((m, i) => (
-                  <EfficiencyScoreCard
-                    key={m.id}
-                    model={m}
-                    rank={i}
-                    total={efficiencyRanked.length}
-                  />
-                ))
-              ) : (
-                selected.map((m) => (
-                  <EfficiencyScoreCard
-                    key={m.id}
-                    model={m}
-                    rank={0}
-                    total={selected.length}
-                  />
-                ))
-              )}
+              {efficiencyRanked.map((m, i) => (
+                <EfficiencyScoreCard key={m.id} model={m} rank={i} total={efficiencyRanked.length} />
+              ))}
             </div>
           </section>
+          )}
 
+          {unionBenchmarks(selected).length >= 3 && (
           <section className="compare-section fx-rise" aria-labelledby="bench-head">
             <h2 id="bench-head" className="compare-section__title">Benchmarks</h2>
             <p className="compare-section__lede">
@@ -193,6 +178,7 @@ export default function ComparePage() {
             </p>
             <BenchmarkRadar models={selected} />
           </section>
+          )}
 
           <section className="compare-section fx-rise" aria-labelledby="cost-head">
             <h2 id="cost-head" className="compare-section__title">Cost</h2>
@@ -233,6 +219,15 @@ export default function ComparePage() {
             />
           )}
         />
+      </section>
+
+      <section style={{ marginTop: 32 }}>
+        <h2 style={{ marginBottom: 12 }}>Top models head to head</h2>
+        <div className="compare-pairs">
+          {topPairs(allModels).slice(0, 12).map(([a, b]) => (
+            <Link key={pairPath(a, b)} className="chip" to={pairPath(a, b)}>{a.name} vs {b.name}</Link>
+          ))}
+        </div>
       </section>
     </div>
   );
@@ -396,16 +391,5 @@ function PickerCard({ model, selected, full, onToggle }) {
         <div className="model-card__org">{model.companyName}</div>
       </div>
     </button>
-  );
-}
-
-function EmptyState() {
-  return (
-    <div className="clay clay--lg fx-rise" style={{ padding: 24, textAlign: "center" }}>
-      <h3>Pick up to 4 models to compare</h3>
-      <p style={{ color: "var(--clay-ink-soft)", marginTop: 8, maxWidth: 480, margin: "8px auto 0" }}>
-        Tap a model card below. We'll line up architecture, raw benchmarks, efficiency, value frontier, and pricing — side by side.
-      </p>
-    </div>
   );
 }

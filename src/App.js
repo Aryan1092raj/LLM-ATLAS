@@ -20,6 +20,7 @@ import FamilyExplainerPage from "./pages/FamilyExplainerPage";
 import TimelinePage from "./pages/TimelinePage";
 import ChangelogPage from "./pages/ChangelogPage";
 import CalculatorPage from "./pages/CalculatorPage";
+import FinderPage from "./pages/FinderPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { DataContext } from "./context/DataContext";
 
@@ -90,7 +91,7 @@ function Shell() {
         items={navItems}
         activeId={activeId}
         cta={
-          <Link to="/compare" className="btn btn--accent">Compare →</Link>
+          <Link to="/finder" className="btn btn--accent">Find a model</Link>
         }
       />
       <main id="main" className="container" tabIndex={-1}>
@@ -99,6 +100,8 @@ function Shell() {
           <Route path="/company/:companyKey" element={<CompanyPage />} />
           <Route path="/model/*" element={<ModelDetailPage />} />
           <Route path="/compare" element={<ComparePage />} />
+          <Route path="/compare/:pair" element={<ComparePage />} />
+          <Route path="/finder" element={<FinderPage />} />
           <Route path="/calculator" element={<CalculatorPage />} />
           <Route path="/explore" element={<Suspense fallback={null}><ExplorePage /></Suspense>} />
           <Route path="/admin" element={<Suspense fallback={null}><AdminPage /></Suspense>} />
