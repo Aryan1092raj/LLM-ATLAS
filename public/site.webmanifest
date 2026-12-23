@@ -1,6 +1,6 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "LLM Atlas",
+  "short_name": "LLM Atlas",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

@@ -1,17 +1,20 @@
-const STATIC_PATHS = ['/', '/compare', '/calculator', '/families', '/timeline', '/methodology', '/changelog'];
+import { buildCatalog, hasUsefulData } from '../src/lib/catalog';
+import { STATIC_PAGES } from '../src/lib/seo';
+import { FAMILY_CONTENT } from '../src/data/familyContent';
 
 // Lists every page for search engines. Built from data.json, so new models appear by themselves.
 export async function onRequest({ request, env }) {
   const { origin } = new URL(request.url);
   const resp = await env.ASSETS.fetch(new URL('/data.json', origin));
   if (!resp.ok) return new Response('data.json unavailable', { status: 502 });
-  const data = await resp.json();
+  const { companies, allModels } = buildCatalog(await resp.json());
 
-  const paths = [...STATIC_PATHS, ...(data.families || []).map((f) => `/family/${f.id || f}`)];
-  for (const [key, company] of Object.entries(data.companies)) {
-    paths.push(`/company/${encodeURIComponent(key)}`);
-    for (const model of company.models || []) paths.push(`/model/${encodeURIComponent(model.id)}`);
-  }
+  const paths = [
+    ...Object.keys(STATIC_PAGES),
+    ...Object.keys(FAMILY_CONTENT).map((id) => `/family/${id}`),
+    ...companies.map((c) => `/company/${encodeURIComponent(c.key)}`),
+    ...allModels.filter(hasUsefulData).map((m) => `/model/${encodeURIComponent(m.id)}`)
+  ];
 
   const urls = paths.map((p) => `<url><loc>${origin}${p.replace(/&/g, '&amp;').replace(/'/g, '&apos;')}</loc></url>`);
   return new Response(
