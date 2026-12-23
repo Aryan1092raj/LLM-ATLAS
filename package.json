@@ -7,14 +7,12 @@
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.2.0",
-    "@testing-library/user-event": "^13.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.2",
     "react-scripts": "^5.0.1",
     "reactflow": "^11.11.4",
-    "recharts": "^3.10.1",
-    "web-vitals": "^2.1.4"
+    "recharts": "^3.10.1"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -22,7 +20,6 @@
     "prebuild": "python3 scripts/validate_curated_ids.py",
     "build": "react-scripts build",
     "test": "react-scripts test --watchAll=false",
-    "seed": "node scripts/seed-data.js",
     "eject": "react-scripts eject"
   },
   "jest": {

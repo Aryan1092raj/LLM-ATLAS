@@ -86,7 +86,7 @@ npm run validate-ids
 If you identify an inaccurate parameter or missing source URL:
 1. Open an issue using our [Data Correction Template](.github/ISSUE_TEMPLATE/data-correction.yml).
 2. Provide a link to the official system card, paper, or Hugging Face model repository.
-3. Submit a PR updating `scripts/seed-data.js` or `pipeline/enrich/enrich.py`.
+3. Submit a PR that edits the model in `public/data.json`. The weekly update keeps hand-written fields.
 
 ---
 

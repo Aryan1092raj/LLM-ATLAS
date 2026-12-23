@@ -1,98 +1,73 @@
 # LLM Atlas
 
-[![Pipeline CI](https://github.com/Google-Developers-Group-IIT-MANDI/LLM-ATLAS/actions/workflows/ci.yml/badge.svg)](https://github.com/Google-Developers-Group-IIT-MANDI/LLM-ATLAS/actions/workflows/ci.yml)
+[![CI](https://github.com/Google-Developers-Group-IIT-MANDI/LLM-ATLAS/actions/workflows/ci.yml/badge.svg)](https://github.com/Google-Developers-Group-IIT-MANDI/LLM-ATLAS/actions/workflows/ci.yml)
 
-> Every LLM, explained honestly. Architecture specs, raw benchmark scores, and hosted token economics — side-by-side, never blended.
+Compare large language models by architecture, benchmark score and price. Every number links to its source, and scores are never blended.
 
-**LLM Atlas** is an open-source interactive atlas and automated tracking engine for Large Language Model (LLM) architectures. It covers dense models, Mixture-of-Experts (MoE), Hybrid Attention-SSM (Mamba/Jamba), Looped architectures, and Multimodal foundation models.
+**Live site: [llm-atlas.pages.dev](https://llm-atlas.pages.dev)**
 
----
+## What you can do
 
-## 🌟 Key Features
+- Find top-rated, best-value and open-weight models, or search the full list.
+- Compare up to four models side by side.
+- Estimate your monthly API cost from your token volume.
+- Read how each architecture family works, with interactive diagrams.
 
-- **Side-by-Side Model Comparison**: Compare parameter counts (active vs total), context windows, attention mechanisms (GQA/MLA/SSM), hosted pricing, and raw benchmark scores.
-- **Parametric & Interactive Visualizers**: Dynamic React Flow architecture flow diagrams for over 50+ major model families, auto-generated from Hugging Face configs.
-- **LLM Pricing & Cost Calculator**: Interactive token volume calculator to estimate monthly API costs and filter by quality thresholds.
-- **Automated Data Ingestion Pipeline**: Python engine fetching weekly model releases, specs, pricing, and benchmark scores from OpenRouter, Hugging Face Hub, Open LLM Leaderboards, and Artificial Analysis.
-- **Entity Resolution & Provenance**: Automatic model deduplication, alias normalization, and visual confidence badges (🟢 Verified ground truth, 🟡 Reported, ⚪ Undisclosed).
-- **Public Versioned API & RSS Feed**: Serverless `/api/v1/models.json` endpoint and `/feed.xml` RSS feed.
+## Run it locally
 
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technology |
-|---|---|
-| **Frontend** | React 18, React Router (`BrowserRouter`), Claymorphism CSS |
-| **Diagrams** | React Flow 11 |
-| **Ingestion Pipeline** | Python 3.10+ (Zero-dependency stdlib core + pandas/pyarrow for parquet ingestion) |
-| **Data Storage** | Canonical JSON (`public/data.json`) & Line-delimited JSON run logs |
-| **Deployment** | Cloudflare Pages & GitHub Actions Cron Automation |
-
----
-
-## 🚀 Quickstart
-
-### Prerequisites
-- Node.js `18+` or `20+`
-- Python `3.10+`
-
-### 1. Web Application
+You need Node.js 20+ and Python 3.10+.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start local dev server (http://localhost:3000)
-npm start
-
-# Create production build
-npm run build
+npm start          # http://localhost:3000
 ```
 
-### 2. Ingestion Pipeline
+Run the checks before you open a pull request:
 
 ```bash
-# Execute full ingestion flow (fetch → normalize → resolve → enrich → commit)
-python3 -m pipeline.run
-
-# Run entity resolution unit tests
-python3 pipeline/tests/test_resolve.py
-
-# Validate curated seed IDs against canonical data
-npm run validate-ids
+npm test
+npm run build
+python3 -m unittest discover -s pipeline/tests
 ```
 
----
+## How the data stays current
 
-## 📁 Repository Structure
+| Data | Source | Updated |
+|---|---|---|
+| Prices | OpenRouter, through `/api/v1/live-prices` | Hourly, no CI |
+| New models, context windows | OpenRouter, Hugging Face | Weekly |
+| Benchmarks | LMArena, Open LLM Leaderboard | Weekly |
 
-```
-├── .github/workflows/      # CI and weekly data update
-├── functions/              # Cloudflare Pages Functions (HTMLRewriter SEO engine)
-├── pipeline/               # Ingestion & normalization engine
-│   ├── fetchers/           # OpenRouter, HuggingFace, Leaderboard, Arena fetchers
-│   ├── resolve/            # Name normalization & alias matching module
-│   ├── enrich/             # Spec extraction, benchmark matching & auto-promotion
-│   └── tests/              # Pipeline unit tests
-├── public/                 # Static assets & canonical dataset (public/data.json)
-├── scripts/                # Validation & seed maintenance utilities
-└── src/
-    ├── architectures/      # Interactive React Flow diagram components & registry
-    ├── components/         # Comparison tables, scorecards, charts, navbar, footer
-    ├── context/            # DataContext state provider
-    ├── lib/                # Value frontier, efficiency scoring & formatters
-    └── pages/              # Compare, Model Detail, Families, Timeline & Changelog
+The weekly job (`.github/workflows/weekly-data.yml`) commits `public/data.json` only when model data changed. To run the pipeline yourself:
+
+```bash
+pip install -r requirement.txt
+python3 pipeline/run.py
 ```
 
----
+## API
 
-## 🤝 Contributing
+| Endpoint | Returns |
+|---|---|
+| [`/api/v1/models`](https://llm-atlas.pages.dev/api/v1/models) | All models as JSON |
+| [`/api/v1/live-prices`](https://llm-atlas.pages.dev/api/v1/live-prices) | Current OpenRouter prices by model id |
+| [`/data.json`](https://llm-atlas.pages.dev/data.json) | The full dataset |
+| [`/feed.xml`](https://llm-atlas.pages.dev/feed.xml) | RSS feed of new models |
 
-New to open source? Issues labelled `good first issue` are a good place to start. Read [CONTRIBUTING.md](CONTRIBUTING.md) for a step-by-step first pull request, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+## Project layout
 
----
+```
+functions/   Cloudflare Pages Functions: API, RSS, sitemap, page titles
+pipeline/    Python: fetch, match and enrich model data
+public/      Static files and the dataset (data.json)
+scripts/     Dataset validation
+src/         React app
+```
 
-## 📄 License
+## Contributing
 
-Distributed under the MIT License. See [LICENSE](LICENSE) for more details. Forked from [Devisri-B/LLM-Architectures](https://github.com/Devisri-B/LLM-Architectures) (MIT).
+Start with an issue labelled `good first issue` and read [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+[MIT](LICENSE). Forked from [Devisri-B/LLM-Architectures](https://github.com/Devisri-B/LLM-Architectures).
