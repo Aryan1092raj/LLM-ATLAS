@@ -29,7 +29,7 @@ const GROUPS = ["Input", "Output", "Blended"];
  *   models: array of selected model objects
  */
 export default function CostBarChart({ models }) {
-  const [flat, setFlat] = useState(false);
+  const [flat, setFlat] = useState(true);
   const data = useMemo(() => {
     return models.map((m) => {
       const p = m.pricing?.[0];

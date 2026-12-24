@@ -129,7 +129,7 @@ function multimodal(color) {
   return {
     boxes: [...inputs.map((i) => i.box), join, ...layers, output],
     labels: [
-      ...inputs.map(({ text, box }) => ({ text, at: [box.lo[0] + 0.4, 0, -0.4], dy: 20 })),
+      ...inputs.map(({ text, box }) => ({ text, side: box })),
       { text: "Same token space", side: join },
       { text: "One shared stack", side: layers[2] },
       { text: "Next token", side: output }
@@ -144,7 +144,7 @@ function multimodal(color) {
 }
 
 const SCENES = { dense, moe, hybrid_attention_ssm: hybrid, looped, multimodal };
-const PAD = { top: 16, right: 140, bottom: 30, left: 16 };
+const PAD = { top: 16, right: 150, bottom: 16, left: 16 };
 const START = { yaw: -0.6, pitch: 0.42 };
 
 function paint(box, step, last) {

@@ -4,12 +4,12 @@ import { seriesColors } from "../lib/palette";
 
 const HEIGHT = 3;
 const COLORS = seriesColors(4);
-const PAD = { top: 34, right: 20, bottom: 16, left: 20 };
+const PAD = { top: 16, right: 20, bottom: 16, left: 20 };
 const START = { yaw: -0.45, pitch: 0.35 };
 
 /** Layer stacks of the compared models on one scale: one slab per published layer. */
 export default function LayerTowers({ models }) {
-  const { towers, missing, boxes, labels } = useMemo(() => {
+  const { towers, missing, boxes } = useMemo(() => {
     const all = models.map((model, i) => ({ model, color: COLORS[i], layers: model.architecture_specs?.num_hidden_layers }));
     const towers = all.filter((t) => t.layers);
     const step = HEIGHT / Math.max(...towers.map((t) => t.layers));
@@ -22,8 +22,7 @@ export default function LayerTowers({ models }) {
           hi: [i * 1.7 + 1, (n + 0.7) * step, 1],
           color: t.color
         }))
-      ),
-      labels: towers.map((t, i) => ({ text: String(t.layers), at: [i * 1.7 + 0.5, t.layers * step, 1], dy: -10 }))
+      )
     };
   }, [models]);
 
@@ -31,7 +30,6 @@ export default function LayerTowers({ models }) {
     <div className="towers clay">
       <Scene3D
         boxes={boxes}
-        labels={labels}
         height={360}
         pad={PAD}
         start={START}

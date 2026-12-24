@@ -65,7 +65,7 @@ function getScore(model, name) {
  *   models: array of selected model objects
  */
 export default function BenchmarkRadar({ models }) {
-  const [flat, setFlat] = useState(false);
+  const [flat, setFlat] = useState(true);
   const { data, axes, legendLabels, groups, series } = useMemo(() => {
     const allBn = new Set();
     models.forEach((m) => (m.benchmarks || []).forEach((b) => allBn.add(b.benchmark_name)));

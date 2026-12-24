@@ -11,13 +11,14 @@ const SHADE = [
   (c) => `color-mix(in srgb, ${c} 82%, black)`
 ];
 const CHAR = 7;
+const LINE = 18;
 
 /**
  * Boxes, labels and arrows that turn by dragging or with the arrow keys.
  *
  * Props:
  *   boxes: [{ lo, hi, color, title }]
- *   labels: [{ text, at }] centred on a point, or [{ text, side: box }] to the right of a box.
+ *   labels: [{ text, at }] centred on a point, or [{ text, side: box }] beside the scene, with a line to the box.
  *           `minWidth` and `maxWidth` limit it to some scene widths, `tilt` slants it.
  *   arrows: [{ points, color }] that run outside the boxes, on one side of the scene's centre
  *   pad: { top, right, bottom, left } pixels kept free for labels
@@ -46,12 +47,24 @@ export default function Scene3D({ boxes, labels = [], arrows = [], label, height
   };
   const path = (points) => points.map(project).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 
-  const place = (l) => {
-    if (l.side) {
+  // Side labels share one column right of the whole scene, so no box can sit under them.
+  const columnX = pad.left + roomX / 2 + ((right - left) / 2) * sizeX + 22;
+  const side = labels
+    .filter((l) => l.side)
+    .map((l) => {
       const pts = corners(l.side).map(project);
-      const ys = pts.map((p) => p.y);
-      return { x: Math.max(...pts.map((p) => p.x)) + 12, y: (Math.min(...ys) + Math.max(...ys)) / 2 + 4, anchor: "start" };
-    }
+      const x = Math.max(...pts.map((p) => p.x));
+      const ys = pts.filter((p) => p.x > x - 0.5).map((p) => p.y);
+      const y = (Math.min(...ys) + Math.max(...ys)) / 2;
+      return { text: l.text, x, y, labelY: y };
+    })
+    .sort((p, q) => p.y - q.y);
+  side.forEach((l, i) => { if (i) l.labelY = Math.max(l.labelY, side[i - 1].labelY + LINE); });
+  for (let i = side.length - 1, max = height - LINE / 2; i >= 0; i--, max -= LINE) {
+    side[i].labelY = Math.min(side[i].labelY, max);
+  }
+
+  const place = (l) => {
     const p = project(l.at);
     const y = p.y + (l.dy || 0);
     if (l.tilt) return { x: p.x, y, anchor: "end", transform: `rotate(-35 ${p.x} ${y})` };
@@ -86,7 +99,13 @@ export default function Scene3D({ boxes, labels = [], arrows = [], label, height
             </g>
           ))}
           {arrows.filter((a) => !isBehind(a)).map(arrow)}
-          {labels.filter((l) => width >= (l.minWidth ?? 0) && width < (l.maxWidth ?? Infinity)).map((l, i) => {
+          {side.map((l) => (
+            <g key={`${l.text} ${l.y}`}>
+              <polyline className="scene3d__leader" points={`${l.x},${l.y} ${columnX - 5},${l.labelY}`} />
+              <text x={columnX} y={l.labelY + 4}>{l.text}</text>
+            </g>
+          ))}
+          {labels.filter((l) => !l.side && width >= (l.minWidth ?? 0) && width < (l.maxWidth ?? Infinity)).map((l, i) => {
             const { x, y, anchor, transform } = place(l);
             return <text key={i} x={x} y={y} textAnchor={anchor} transform={transform}>{l.text}</text>;
           })}

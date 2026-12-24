@@ -7,15 +7,15 @@ const KEYS = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08],
  * Turn a 3D view by dragging or with the arrow keys. Angles are in radians.
  * Set `touch-action: pan-y` on the element so vertical swipes still scroll the page.
  */
-export function useDragRotate({ yaw, pitch, minPitch, maxPitch }) {
+export function useDragRotate({ yaw, pitch, minPitch, maxPitch, maxYaw = Infinity }) {
   const [angle, setAngle] = useState({ yaw, pitch });
   const last = useRef(null);
   const moved = useRef(false);
 
   const turn = useCallback(
     (dYaw, dPitch) =>
-      setAngle((a) => ({ yaw: a.yaw + dYaw, pitch: clamp(a.pitch + dPitch, minPitch, maxPitch) })),
-    [minPitch, maxPitch]
+      setAngle((a) => ({ yaw: clamp(a.yaw + dYaw, -maxYaw, maxYaw), pitch: clamp(a.pitch + dPitch, minPitch, maxPitch) })),
+    [minPitch, maxPitch, maxYaw]
   );
 
   const end = () => { last.current = null; };
