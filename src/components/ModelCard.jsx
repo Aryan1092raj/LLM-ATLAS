@@ -17,12 +17,12 @@ const FAMILY_COLOR = {
   hybrid_attention_ssm: "peach",
   looped: "warn",
   multimodal: "accent",
-  unknown: "closed"
+  unknown: "muted"
 };
 
 export function StatusChip({ status }) {
   const k = STATUS_MAP[status] || "auto";
-  return <span className={`status-chip status-chip--${k}`}>{status || "pending"}</span>;
+  return <span className={`status-chip status-chip--${k}`}>{(status || "pending").replace(/_/g, " ")}</span>;
 }
 
 export function FamilyChip({ family }) {
@@ -49,11 +49,10 @@ export default function ModelCard({ model, onClick }) {
         <div className="model-card__logo" aria-hidden="true">
           <ModelIcon model={model} size={44} />
         </div>
-      </div>
-
-      <div>
-        <h3 className="model-card__title">{model.name}</h3>
-        <div className="model-card__org">{model.companyName}</div>
+        <div className="model-card__id">
+          <h3 className="model-card__title">{model.name}</h3>
+          <div className="model-card__org">{model.companyName}</div>
+        </div>
       </div>
 
       <div className="model-card__meta">

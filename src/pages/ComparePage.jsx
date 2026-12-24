@@ -73,37 +73,16 @@ export default function ComparePage() {
     updateIds(next);
   };
 
-  const coverage = useMemo(() => {
-    const total = allModels.length;
-    let benchmarked = 0;
-    for (const m of allModels) {
-      if ((m.benchmarks || []).length > 0) benchmarked++;
-    }
-    return { total, benchmarked, pending: total - benchmarked };
-  }, [allModels]);
+  const benchmarked = useMemo(() => allModels.filter((m) => m.benchmarks?.length > 0).length, [allModels]);
 
   return (
     <div className="section fx-fade compare-page">
       <header className="fx-rise" style={{ marginBottom: 24 }}>
-        <div className="compare-coverage">
-          <span className="compare-coverage__chip">
-            <strong>{coverage.total}</strong> models
-          </span>
-          <span className="compare-coverage__chip is-good">
-            <strong>{coverage.benchmarked}</strong> benchmarked
-          </span>
-          <span
-            className="compare-coverage__chip is-pending"
-            title="Newly-released models often take weeks to accumulate Arena votes and Open LLM Leaderboard data."
-          >
-            <strong>{coverage.pending}</strong> benchmarks pending
-          </span>
-        </div>
-        <h1 style={{ marginTop: 14 }}>{pair ? `${pair[0].name} vs ${pair[1].name}` : "Compare models"}</h1>
+        <h1>{pair ? `${pair[0].name} vs ${pair[1].name}` : "Compare models"}</h1>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 640 }}>
           {pair
             ? comparePair(...pair).join(" ")
-            : `Pick up to ${MAX_SLOTS} models below to see architecture, raw benchmarks and pricing side by side.`}
+            : `Pick up to ${MAX_SLOTS} models below to see architecture, raw benchmarks and pricing side by side. ${benchmarked} of ${allModels.length} have benchmark scores so far.`}
         </p>
       </header>
 
@@ -143,7 +122,7 @@ export default function ComparePage() {
           <section className="compare-section fx-rise" aria-labelledby="arch-head">
             <h2 id="arch-head" className="compare-section__title">Architecture</h2>
             <p className="compare-section__lede">
-              Drawn from each model's published specs. Closed / undisclosed models show as a dashed block — no inventing.
+              Drawn from each model's published specs. Models with undisclosed specs show as a dashed block.
             </p>
             <div className="compare-diagrams">
               {selected.map((m) => (
@@ -191,7 +170,7 @@ export default function ComparePage() {
           <section className="compare-section fx-rise" aria-labelledby="vf-head">
             <h2 id="vf-head" className="compare-section__title">Value frontier</h2>
             <p className="compare-section__lede">
-              Pareto set over quality vs. cost. Circled points are undominated — nothing in the selection beats them on both axes.
+              Quality against cost. Nothing in the selection beats a circled model on both.
             </p>
             <ValueFrontierChart models={selected} frontier={frontier} />
           </section>
@@ -384,11 +363,11 @@ function PickerCard({ model, selected, full, onToggle }) {
         <div className="model-card__logo" aria-hidden="true">
           <ModelIcon model={model} size={44} />
         </div>
+        <div className="model-card__id">
+          <h3 className="model-card__title">{model.name}</h3>
+          <div className="model-card__org">{model.companyName}</div>
+        </div>
         {selected && <span className="chip chip--ok">Selected</span>}
-      </div>
-      <div>
-        <h3 className="model-card__title">{model.name}</h3>
-        <div className="model-card__org">{model.companyName}</div>
       </div>
     </button>
   );

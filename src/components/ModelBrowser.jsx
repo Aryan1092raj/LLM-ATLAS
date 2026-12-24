@@ -84,10 +84,13 @@ export default function ModelBrowser({ models, renderItem }) {
     <div className="browser">
       <div className="browser__controls clay">
         <div className="field browser__search">
-          <span aria-hidden="true">⌕</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
+          </svg>
           <input
             type="search"
-            placeholder="Search by name, vendor, or alias…"
+            placeholder="Model or company"
             value={q}
             onChange={(e) => update({ q: e.target.value })}
             aria-label="Search models"

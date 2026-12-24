@@ -65,13 +65,13 @@ export default function HomePage() {
             Every number has a source.
           </p>
           <form className="hero__search" role="search" onSubmit={search}>
-            <input className="field" type="search" name="q" placeholder="Search a model or company" aria-label="Search models" />
+            <input className="field" type="search" name="q" placeholder="Model or company" aria-label="Search models" />
             <button type="submit" className="btn btn--accent">Search</button>
           </form>
           <div className="hero__cta">
-            <Link to="/finder" className="btn">Find one for my budget</Link>
-            <Link to="/compare" className="btn">Compare models</Link>
-            <Link to="/explore" className="btn">Explore in 3D</Link>
+            <Link to="/finder" className="link-btn">Find one for my budget</Link>
+            <Link to="/compare" className="link-btn">Compare models</Link>
+            <Link to="/explore" className="link-btn">Explore in 3D</Link>
           </div>
         </div>
 
@@ -85,9 +85,9 @@ export default function HomePage() {
             </div>
           </div>
           <div role="group" className="stats-strip fx-stagger" aria-label="Atlas overview">
-            <Stat value={allModels.length} label="Models" />
-            <Stat value={companies.length} label="Companies" />
-            <Stat value={openCount} label="Open weights" />
+            <Stat value={allModels.length} label="models" />
+            <Stat value={companies.length} label="companies" />
+            <Stat value={openCount} label="open weights" />
           </div>
         </div>
       </section>

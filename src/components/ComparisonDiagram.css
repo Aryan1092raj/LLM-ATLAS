@@ -43,9 +43,7 @@
   background: var(--clay-surface-raised);
   box-shadow: var(--clay-shadow-out-sm);
   color: var(--clay-ink);
-  transition: transform var(--t-fast) var(--ease-clay);
 }
-.cdf__block:hover { transform: translateY(-2px); }
 
 .cdf__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; max-width: 100%; }
 .cdf__sub {

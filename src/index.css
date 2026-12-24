@@ -63,8 +63,8 @@
   --gutter: clamp(12px, 1.8vw, 28px);
 
   /* --- Cursors ------------------------------------------------------*/
-  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M4 3 L21 14.5 L13 16.2 L9.2 24 Z' fill='%232b2640' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
-  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 26 28'%3E%3Cpath d='M4 3 L21 14.5 L13 16.2 L9.2 24 Z' fill='%237b6bf0' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
+  --cursor-default: auto;
+  --cursor-pointer: pointer;
 
   /* --- Motion -------------------------------------------------------*/
   --ease-clay: cubic-bezier(0.22, 1, 0.36, 1);
@@ -126,7 +126,7 @@ a, button, select, summary, [role="button"] { cursor: var(--cursor-pointer); }
 .clay--press:active,
 .clay.is-pressed { box-shadow: var(--clay-shadow-press); transform: translateY(0); }
 
-.clay--hover:hover { transform: translateY(-2px); box-shadow: var(--clay-shadow-out-lg); }
+.clay--hover:hover { box-shadow: var(--clay-shadow-out-lg); }
 
 .clay--inset { box-shadow: var(--clay-shadow-in); }
 .clay--inset-sm { box-shadow: var(--clay-shadow-in-sm); }
@@ -152,7 +152,7 @@ a, button, select, summary, [role="button"] { cursor: var(--cursor-pointer); }
     color var(--t-fast) var(--ease-clay);
   user-select: none;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: var(--clay-shadow-out); }
+.btn:hover { box-shadow: 0 0 0 1px var(--clay-line-strong); }
 .btn:active { box-shadow: var(--clay-shadow-press); transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: var(--clay-shadow-in-sm); }
 
@@ -233,6 +233,7 @@ a, button, select, summary, [role="button"] { cursor: var(--cursor-pointer); }
 .chip--pending{ color: #5e4b87; background: #e0d6f3; }
 .chip--ok     { color: #1f7a55; background: #cdeedb; }
 .chip--closed { color: #555; background: #d8d6e0; }
+.chip--muted  { padding-inline: 0; background: none; box-shadow: none; color: var(--clay-ink-faint); font-weight: 500; }
 .chip--inset  { box-shadow: var(--clay-shadow-in-sm); }
 
 /* --- Layout helpers -------------------------------------------------*/

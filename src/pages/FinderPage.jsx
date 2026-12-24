@@ -84,10 +84,10 @@ export default function FinderPage() {
       </p>
 
       {rows.length > 0 && (
-        <ol className="finder">
+        <ol className="finder clay">
           {rows.slice(0, SHOWN).map(({ model, score, cost }, i) => (
             <li key={model.id}>
-              <Link className="finder__row clay" to={`/model/${encodeURIComponent(model.id)}`}>
+              <Link className="finder__row" to={`/model/${encodeURIComponent(model.id)}`}>
                 <span className="finder__rank" aria-hidden="true">{i + 1}</span>
                 <ModelIcon model={model} size={36} />
                 <span className="finder__name">

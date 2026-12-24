@@ -35,9 +35,11 @@
   .calc__table th, .calc__table td { padding: 10px var(--s-2); font-size: 0.85rem; }
 }
 
-.finder { display: grid; gap: var(--s-2); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.finder { margin: var(--s-4) 0 0; padding: 0; list-style: none; overflow: hidden; }
+.finder li + li { border-top: 1px solid var(--clay-line); }
 .finder__row { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-4); }
-.finder__row:hover { box-shadow: var(--clay-shadow-out-lg); }
+.finder__row:hover { background: var(--clay-surface); }
+.finder__row:focus-visible { outline-offset: -3px; }
 .finder__rank { width: 2ch; color: var(--clay-ink-soft); font-weight: 700; text-align: right; }
 .finder__name { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
 .finder__row small { display: block; color: var(--clay-ink-soft); font-size: 0.8rem; font-weight: 500; }
