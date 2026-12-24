@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Radar,
   RadarChart,
@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { fmtScore } from "../lib/format";
 import { seriesColors } from "../lib/palette";
+import Bars3D, { ViewToggle } from "./Bars3D";
 import "./BenchmarkRadar.css";
 
 const PALETTE = seriesColors(4);
@@ -64,7 +65,8 @@ function getScore(model, name) {
  *   models: array of selected model objects
  */
 export default function BenchmarkRadar({ models }) {
-  const { data, axes, legendLabels } = useMemo(() => {
+  const [flat, setFlat] = useState(false);
+  const { data, axes, legendLabels, groups, series } = useMemo(() => {
     const allBn = new Set();
     models.forEach((m) => (m.benchmarks || []).forEach((b) => allBn.add(b.benchmark_name)));
     const axes = Array.from(allBn).sort();
@@ -94,7 +96,17 @@ export default function BenchmarkRadar({ models }) {
       return name.length > 24 ? `${name.slice(0, 22)}…` : name;
     });
 
-    return { data, axes, legendLabels };
+    const groups = data.map((row) => row.axis);
+    const series = models.map((m, i) => ({
+      id: m.id,
+      name: legendLabels[i],
+      bars: axes.map((axis, a) => {
+        const raw = getScore(m, axis);
+        return raw == null ? null : { height: data[a][m.id] / 100, text: fmtScore(raw, axis) };
+      })
+    }));
+
+    return { data, axes, legendLabels, groups, series };
   }, [models]);
 
   if (axes.length === 0) {
@@ -114,13 +126,17 @@ export default function BenchmarkRadar({ models }) {
   return (
     <div className="radar clay clay--md">
       <header className="radar__head">
-        <h3>Benchmark radar</h3>
+        <h3>{flat ? "Benchmark radar" : "Benchmark scores"}</h3>
         <p className="radar__sub">
-          Each axis = one benchmark. 100 = best in this set. Hollow markers = missing data.
+          {flat
+            ? "Each axis is one benchmark. 100 is the best in this set. Missing scores sit at the center."
+            : "The tallest bar in each group is the best in this set. A gap means no score."}
         </p>
+        <ViewToggle flat={flat} onChange={setFlat} />
       </header>
 
-      <div className="radar__chart">
+      {!flat && <Bars3D groups={groups} series={series} label="Benchmark scores in 3D bars." />}
+      {flat && <div className="radar__chart">
         <ResponsiveContainer width="100%" height={360}>
           <RadarChart data={data} margin={{ top: 8, right: 24, bottom: 8, left: 24 }}>
             <PolarGrid stroke="rgba(140, 120, 180, 0.18)" />
@@ -157,7 +173,7 @@ export default function BenchmarkRadar({ models }) {
             />
           </RadarChart>
         </ResponsiveContainer>
-      </div>
+      </div>}
 
       {noDataModels.length > 0 && (
         <p className="radar__note">

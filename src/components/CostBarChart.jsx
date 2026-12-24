@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   BarChart,
   Bar,
@@ -11,11 +11,15 @@ import {
 } from "recharts";
 import { fmtPrice } from "../lib/format";
 import { CB_PALETTE } from "../lib/palette";
+import Bars3D, { ViewToggle } from "./Bars3D";
 import "./CostBarChart.css";
 
 const COLOR_INPUT = CB_PALETTE[4];    // blue
 const COLOR_OUTPUT = CB_PALETTE[2];   // bluish green
 const COLOR_BLENDED = CB_PALETTE[5];  // vermilion
+
+const FLOOR = 0.01; // cheapest price on the log scale
+const GROUPS = ["Input", "Output", "Blended"];
 
 /**
  * Horizontal-grouped bar of input / output / blended cost per 1M tokens.
@@ -25,6 +29,7 @@ const COLOR_BLENDED = CB_PALETTE[5];  // vermilion
  *   models: array of selected model objects
  */
 export default function CostBarChart({ models }) {
+  const [flat, setFlat] = useState(false);
   const data = useMemo(() => {
     return models.map((m) => {
       const p = m.pricing?.[0];
@@ -43,6 +48,18 @@ export default function CostBarChart({ models }) {
     });
   }, [models]);
 
+  const maxVal = Math.max(...data.flatMap((d) => [d.input, d.output, d.blended]).filter((v) => v > 0), 1);
+
+  const series = useMemo(() => {
+    const bar = (has, v) =>
+      has ? { height: Math.log(Math.max(v, FLOOR) / FLOOR) / Math.log(maxVal / FLOOR), text: fmtPrice(v) } : null;
+    return data.map((d, i) => ({
+      id: models[i].id,
+      name: d.name,
+      bars: [bar(d._hasInput, d.input), bar(d._hasOutput, d.output), bar(d._hasBlended, d.blended)]
+    }));
+  }, [data, models, maxVal]);
+
   const anyPricing = data.some((d) => d._hasInput || d._hasOutput);
 
   if (!anyPricing) {
@@ -57,8 +74,6 @@ export default function CostBarChart({ models }) {
     );
   }
 
-  const maxVal = Math.max(...data.flatMap((d) => [d.input, d.output, d.blended]).filter((v) => v > 0), 1);
-
   return (
     <div className="costbar clay clay--md">
       <header className="costbar__head">
@@ -66,9 +81,11 @@ export default function CostBarChart({ models }) {
         <p className="costbar__sub">
           Log scale. Blended = 25% input + 75% output. Latency not yet measured.
         </p>
+        <ViewToggle flat={flat} onChange={setFlat} />
       </header>
 
-      <div className="costbar__chart">
+      {!flat && <Bars3D groups={GROUPS} series={series} label="Price per 1M tokens in 3D bars." />}
+      {flat && <div className="costbar__chart">
         <ResponsiveContainer width="100%" height={Math.max(220, 50 + 50 * models.length)}>
           <BarChart
             data={data}
@@ -99,7 +116,7 @@ export default function CostBarChart({ models }) {
             <Bar dataKey="blended" name="Blended 25/75" fill={COLOR_BLENDED} radius={[0, 6, 6, 0]} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
-      </div>
+      </div>}
 
       <p className="costbar__note">
         Numbers come from OpenRouter's pricing mirror. Free-tier providers show as <code>$0.000</code>.

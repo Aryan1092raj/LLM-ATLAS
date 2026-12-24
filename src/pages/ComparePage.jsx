@@ -17,6 +17,7 @@ import { comparePair, findPair, pairPath, topPairs } from "../lib/compare";
 import ModelBrowser from "../components/ModelBrowser";
 import ModelIcon from "../components/ModelIcon";
 import ComparisonDiagram from "../components/ComparisonDiagram";
+import LayerTowers from "../components/LayerTowers";
 import BenchmarkRadar from "../components/BenchmarkRadar";
 import CostBarChart from "../components/CostBarChart";
 import ValueFrontierChart from "../components/ValueFrontierChart";
@@ -135,6 +136,14 @@ export default function ComparePage() {
           </section>
           )}
 
+          {selected.some((m) => m.architecture_specs?.num_hidden_layers) && (
+          <section className="compare-section fx-rise" aria-labelledby="layers-head">
+            <h2 id="layers-head" className="compare-section__title">Layers in 3D</h2>
+            <p className="compare-section__lede">One slab per layer, all on the same scale.</p>
+            <LayerTowers models={selected} />
+          </section>
+          )}
+
           {efficiencyRanked.length > 0 && (
           <section className="compare-section fx-rise" aria-labelledby="es-head">
             <h2 id="es-head" className="compare-section__title">Efficiency score</h2>
@@ -153,7 +162,7 @@ export default function ComparePage() {
           <section className="compare-section fx-rise" aria-labelledby="bench-head">
             <h2 id="bench-head" className="compare-section__title">Benchmarks</h2>
             <p className="compare-section__lede">
-              Radar of raw benchmark scores. Each axis is normalized to the best score in this selection.
+              Raw benchmark scores, each scaled to the best one in this selection.
             </p>
             <BenchmarkRadar models={selected} />
           </section>
