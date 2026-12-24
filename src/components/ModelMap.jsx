@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDragRotate } from "../hooks/useDragRotate";
+import { useWidth } from "../hooks/useWidth";
 import { fmtContext, fmtPrice } from "../lib/format";
 import { FAMILY_COLORS, FAMILY_COLORS_FALLBACK } from "../lib/palette";
 
@@ -16,7 +17,8 @@ export default function ModelMap({ rows, highlight }) {
   const navigate = useNavigate();
   const canvasRef = useRef(null);
   const drawn = useRef([]);
-  const [width, setWidth] = useState(0);
+  const wrapRef = useRef(null);
+  const width = useWidth(wrapRef);
   const [hover, setHover] = useState(null);
   const { angle, turn, bind, wasDragged } = useDragRotate({ yaw: -0.6, pitch: 0.35, minPitch: -0.1, maxPitch: 1.3 });
   const height = Math.round(Math.min(560, Math.max(340, width * 0.62)));
@@ -27,13 +29,6 @@ export default function ModelMap({ rows, highlight }) {
     const z = scale(rows.map((r) => Math.log10(r.context)));
     return rows.map((r) => ({ row: r, at: [x(Math.log10(r.cost)), y(r.score), z(Math.log10(r.context))] }));
   }, [rows]);
-
-  useEffect(() => {
-    const parent = canvasRef.current.parentElement;
-    const observer = new ResizeObserver(() => setWidth(parent.clientWidth));
-    observer.observe(parent);
-    return () => observer.disconnect();
-  }, []);
 
   // One short turn on load shows that the chart is 3D.
   useEffect(() => {
@@ -150,7 +145,7 @@ export default function ModelMap({ rows, highlight }) {
   };
 
   return (
-    <div className="model-map">
+    <div className="model-map" ref={wrapRef}>
       <canvas
         ref={canvasRef}
         style={{ width: "100%", height, cursor: hover ? "pointer" : "grab" }}
