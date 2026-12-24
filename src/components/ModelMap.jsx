@@ -62,13 +62,30 @@ export default function ModelMap({ rows, highlight }) {
     ctx.scale(ratio, ratio);
 
     const [cy, sy, cp, sp] = [Math.cos(angle.yaw), Math.sin(angle.yaw), Math.cos(angle.pitch), Math.sin(angle.pitch)];
-    const size = Math.min(width * 0.33, height * 0.36);
-    const project = ([x, y, z]) => {
+    const turned = ([x, y, z]) => {
       const rx = x * cy + z * sy;
       const rz = z * cy - x * sy;
       const depth = rz * cp - y * sp;
       const zoom = 5 / (5 + depth);
-      return { x: width / 2 + rx * size * zoom, y: height / 2 - (y * cp + rz * sp) * size * zoom, depth, zoom };
+      return { x: rx * zoom, y: -(y * cp + rz * sp) * zoom, depth, zoom };
+    };
+    // Fit the turned box to the canvas, so nothing is cut off at any angle.
+    const corners = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x, y, z])));
+    const box = corners.map(turned);
+    const [left, right] = [Math.min(...box.map((p) => p.x)), Math.max(...box.map((p) => p.x))];
+    const [top, bottom] = [Math.min(...box.map((p) => p.y)), Math.max(...box.map((p) => p.y))];
+    const pad = 30;
+    const fitX = (width - 2 * pad) / (right - left);
+    const fitY = (height - 2 * pad) / (bottom - top);
+    const sizeX = Math.min(fitX, fitY * 1.9);
+    const sizeY = Math.min(fitY, fitX * 1.5);
+    const project = (at) => {
+      const p = turned(at);
+      return {
+        ...p,
+        x: width / 2 + (p.x - (left + right) / 2) * sizeX,
+        y: height / 2 + (p.y - (top + bottom) / 2) * sizeY
+      };
     };
     const line = (a, b, style) => {
       const [p, q] = [project(a), project(b)];
@@ -83,16 +100,9 @@ export default function ModelMap({ rows, highlight }) {
       line([i, -1, -1], [i, -1, 1], "rgba(90, 86, 117, 0.22)");
       line([-1, -1, i], [1, -1, i], "rgba(90, 86, 117, 0.22)");
     }
-    line([-1, -1, -1], [-1, 1, -1], "rgba(90, 86, 117, 0.6)");
-
-    ctx.fillStyle = INK;
-    ctx.font = "600 13px Inter, system-ui, sans-serif";
-    ctx.textAlign = "center";
-    for (const [text, at] of [["Price →", [0, -1.15, -1.15]], ["Context →", [-1.2, -1.15, 0]], ["Arena score ↑", [-1, 1.15, -1]]]) {
-      const p = project(at);
-      const half = ctx.measureText(text).width / 2 + 4;
-      ctx.fillText(text, Math.min(width - half, Math.max(half, p.x)), Math.min(height - 6, Math.max(14, p.y)));
-    }
+    // The score axis stands on the leftmost corner, clear of the balls.
+    const [ax, , az] = corners[box.findIndex((p) => p.x === left)];
+    line([ax, -1, az], [ax, 1, az], "rgba(90, 86, 117, 0.6)");
 
     const visible = points.map((p) => ({ ...p, ...project(p.at) })).sort((a, b) => b.depth - a.depth);
     for (const p of visible) {
@@ -112,6 +122,20 @@ export default function ModelMap({ rows, highlight }) {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+
+    ctx.fillStyle = INK;
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 4;
+    ctx.lineJoin = "round";
+    ctx.font = "600 13px Inter, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    for (const [text, at] of [["Price →", [0, -1.15, -1.15]], ["Context →", [-1.2, -1.15, 0]], ["Arena score ↑", [ax, 1.12, az]]]) {
+      const p = project(at);
+      const half = ctx.measureText(text).width / 2 + 4;
+      const spot = [Math.min(width - half, Math.max(half, p.x)), Math.min(height - 6, Math.max(14, p.y))];
+      ctx.strokeText(text, ...spot);
+      ctx.fillText(text, ...spot);
+    }
     drawn.current = visible;
   }, [angle, points, width, height, highlight, hover]);
 

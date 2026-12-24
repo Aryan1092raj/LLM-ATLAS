@@ -40,7 +40,7 @@ export default function ExplorePage() {
       <div className="clay clay--lg explore__stage">
         <div className="explore__bar">
           <label>
-            Highlight{" "}
+            Highlight
             <select className="select" value={company} onChange={(e) => setCompany(e.target.value)}>
               <option value="">All companies</option>
               {companies.map(([key, name]) => <option key={key} value={key}>{name}</option>)}

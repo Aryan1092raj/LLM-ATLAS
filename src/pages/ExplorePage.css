@@ -1,6 +1,7 @@
 .explore__lead { margin: 8px 0 24px; max-width: 65ch; color: var(--clay-ink-soft); }
 .explore__stage { padding: clamp(14px, 2vw, 24px); }
 .explore__bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.explore__bar label { display: grid; gap: 6px; min-width: 240px; font-size: 0.88rem; font-weight: 600; }
 .explore__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
 .explore__legend li { display: flex; align-items: center; gap: 6px; }
 .explore__legend span { width: 12px; height: 12px; border-radius: 50%; }

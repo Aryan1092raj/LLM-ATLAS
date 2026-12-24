@@ -20,7 +20,7 @@ export default function MethodologyPage() {
         <p>
           We pick one benchmark per model to drive comparisons. Default: <strong>Arena ELO</strong> from the
           LMArena mirror (api.wulong.dev). If Arena data isn't available, we fall back to the model's
-          highest-scoring benchmark. The score is shown raw — never normalized, never weighted.
+          highest-scoring benchmark. The score is shown raw, with no weighting.
         </p>
       </Section>
 
@@ -28,7 +28,7 @@ export default function MethodologyPage() {
         <Code>efficiency = headline_score / active_params_in_billions</Code>
         <p>
           Rewards sparse and efficient designs. A 13B-active MoE at 1200 ELO scores higher than a 405B dense at 1265.
-          When <code>params_active</code> is null (closed model, never disclosed), we fall back to
+          When <code>params_active</code> is null (closed model, never disclosed), we fall back to{" "}
           <code>params_total</code>. The two are equal for dense models.
         </p>
       </Section>
@@ -41,7 +41,7 @@ export default function MethodologyPage() {
         </p>
         <p>
           A model with no published pricing (most local/open-weight releases) is excluded from frontier
-          computation — there's no cost axis to compare on. We surface this with a "no pricing" badge
+          computation, because there's no cost to compare on. We surface this with a "no pricing" badge
           on the relevant cards rather than inventing a value.
         </p>
       </Section>
@@ -60,6 +60,7 @@ export default function MethodologyPage() {
 
       <Section title="Sources">
         <p style={{ marginTop: 0 }}>Four primary sources, all accessed via official APIs or sanctioned mirrors. We never scrape sites that disallow it.</p>
+        <div className="methodology-scroll" role="region" aria-label="Data sources" tabIndex={0}>
         <table className="methodology-table">
           <thead>
             <tr>
@@ -108,6 +109,7 @@ export default function MethodologyPage() {
             </tr>
           </tbody>
         </table>
+        </div>
         <p style={{ color: "var(--clay-ink-faint)", fontSize: "0.85rem", marginTop: 12 }}>
           Explicitly not used: direct scraping of artificialanalysis.ai or lmarena.ai HTML. If the Arena
           mirror disappears, we fall back to manual periodic spot-checks rather than scraping the primary site.
@@ -120,11 +122,11 @@ export default function MethodologyPage() {
         </p>
         <ul>
           <li>
-            <strong style={{ color: "var(--clay-accent)" }}>Benchmarks pending</strong> — open-weight model, data will
+            <strong style={{ color: "var(--clay-accent)" }}>Benchmarks pending:</strong> open-weight model, data will
             arrive as Arena/HF-leaderboard votes accumulate. Often takes weeks for newly-released models.
           </li>
           <li>
-            <strong>Architecture not publicly disclosed</strong> — closed model, specs will never be populated by
+            <strong>Architecture not publicly disclosed:</strong> closed model, specs will never be populated by
             design. We do not fill these from leaks, third-party estimates, or rumor. If a vendor officially
             discloses a partial spec (e.g., a blog post confirms total param count), we record only the confirmed
             fields with the source link.

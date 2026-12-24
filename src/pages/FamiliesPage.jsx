@@ -29,7 +29,7 @@ export default function FamiliesPage() {
         </p>
       </header>
 
-      <div className="family-grid fx-stagger" role="list">
+      <div className="family-grid fx-stagger">
         {FAMILY_ORDER.map((familyId) => {
           const c = FAMILY_CONTENT[familyId];
           const count = counts.get(familyId) || 0;
@@ -37,9 +37,7 @@ export default function FamiliesPage() {
           return (
             <button
               key={familyId}
-              type="button"
-              role="listitem"
-              className={`family-card family-card--${familyId} clay clay--lg`}
+              type="button"              className={`family-card family-card--${familyId} clay clay--lg`}
               onClick={() => navigate(`/family/${familyId}`)}
               aria-label={`Open ${c.title} explainer`}
             >
@@ -47,9 +45,7 @@ export default function FamiliesPage() {
                 <h2 className="family-card__title">{c.title}</h2>
                 <span className="chip">{count} {count === 1 ? "model" : "models"}</span>
               </div>
-              <p className="family-card__subtitle">{c.subtitle}</p>
-              <p className="family-card__summary">{c.summary}</p>
-              <div className="family-card__examples">
+              <p className="family-card__subtitle">{c.subtitle}</p>              <div className="family-card__examples">
                 {liveExamples.slice(0, 3).map((m) => (
                   <span key={m.id} className="family-card__example-pill">{m.name}</span>
                 ))}

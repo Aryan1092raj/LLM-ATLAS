@@ -44,14 +44,15 @@ export default function TimelinePage() {
     const maxYear = new Date(max).getUTCFullYear();
     const ticks = [];
     for (let y = minYear; y <= maxYear; y++) {
-      ticks.push({ year: y, ts: Date.UTC(y, 0, 1) });
+      const ts = Date.UTC(y, 0, 1);
+      if (ts >= min) ticks.push({ year: y, ts });
     }
     return { minTs: min, maxTs: max, yearTicks: ticks };
   }, [points]);
 
   const span = Math.max(maxTs - minTs, 1);
   const laneHeight = 88;
-  const padLeft = 150;
+  const padLeft = 190;
   const padRight = 24;
 
   const xPct = (ts) => ((ts - minTs) / span) * 100;
@@ -87,12 +88,10 @@ export default function TimelinePage() {
           Real model releases plotted on a timeline. Each lane is an architecture family;
           dot size scales with total parameters; hover for headline score and context window.
         </p>
-        <div style={{ marginTop: 12 }}>
-          <span className="timeline-era">Era 1 — dense dominance</span>
-          <span className="timeline-era">Era 2 — MoE goes mainstream (late 2023 →)</span>
-          <span className="timeline-era">Era 3 — hybrid attention + long context (2024 →)</span>
-          <span className="timeline-era">Era 4 — looped / parameter-shared small models (2025 →)</span>
-        </div>
+        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
+          Dense models came first. MoE went mainstream in late 2023, hybrid attention and long context
+          followed in 2024, and small looped models in 2025.
+        </p>
       </header>
 
       <div className="timeline-controls">
@@ -166,8 +165,7 @@ export default function TimelinePage() {
                           zIndex: 1,
                           width: r * 2,
                           height: r * 2,
-                          background: FAMILY_COLORS[fam] || DOT_COLOR_FALLBACK,
-                          borderStyle: p.model.architecture_specs?.disclosure === "closed_undisclosed" ? "dashed" : "solid"
+                          background: FAMILY_COLORS[fam] || DOT_COLOR_FALLBACK
                         }}
                         aria-label={`${p.model.name}, ${p.date}`}
                         onMouseEnter={(e) => {
