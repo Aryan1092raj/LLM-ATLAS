@@ -66,12 +66,6 @@
   color: var(--clay-ink);
 }
 
-.footer-connect__sub {
-  margin: 0 0 8px 0;
-  font-size: 0.85rem;
-  color: var(--clay-ink-soft);
-}
-
 .footer-social-links {
   display: flex;
   flex-wrap: wrap;
@@ -91,15 +85,10 @@
   color: var(--clay-ink);
   background: var(--clay-surface);
   box-shadow: var(--clay-shadow-out-sm);
-  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: color var(--t-fast) var(--ease-clay);
 }
 
-.footer-social-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--clay-shadow-out-md);
-  color: var(--clay-accent);
-}
+.footer-social-btn:hover { color: var(--clay-accent); }
 
 .footer-social-btn--github svg {
   color: var(--clay-ink);
@@ -118,14 +107,4 @@
   color: var(--clay-ink-faint);
   padding-top: 16px;
   border-top: 1px solid rgba(160, 152, 195, 0.18);
-}
-
-.footer-pill {
-  background: var(--clay-surface);
-  padding: 4px 12px;
-  border-radius: 12px;
-  box-shadow: var(--clay-shadow-in-sm);
-  font-weight: 600;
-  font-size: 0.78rem;
-  color: var(--clay-accent);
 }

@@ -50,7 +50,7 @@ export default function ValueFrontierChart({ models, frontier }) {
     return (
       <div className="vf vf--empty clay clay--md">
         <div className="vf__emptyIcon" aria-hidden="true">◎</div>
-        <h3 className="vf__emptyTitle">Value Frontier — not enough data</h3>
+        <h3 className="vf__emptyTitle">Not enough data for a value frontier</h3>
         <p className="vf__emptyBody">
           Need at least one model with both cost and a published benchmark score to draw the Pareto plot.
         </p>

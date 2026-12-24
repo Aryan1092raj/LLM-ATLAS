@@ -114,7 +114,7 @@ export default function BenchmarkRadar({ models }) {
   return (
     <div className="radar clay clay--md">
       <header className="radar__head">
-        <h3>Radar — benchmarks</h3>
+        <h3>Benchmark radar</h3>
         <p className="radar__sub">
           Each axis = one benchmark. 100 = best in this set. Hollow markers = missing data.
         </p>

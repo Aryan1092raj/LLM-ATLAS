@@ -26,7 +26,7 @@ export default function EfficiencyScoreCard({ model, rank, total }) {
         <h4 className="esc__name">{model.name}</h4>
         {isBest && (
           <span className="esc__badge" aria-label="Most efficient in selection">
-            <span aria-hidden="true">★</span> Most efficient
+            Most efficient
           </span>
         )}
       </header>
@@ -59,7 +59,7 @@ export default function EfficiencyScoreCard({ model, rank, total }) {
 
       {isNaN && (
         <p className="esc__note">
-          Cannot compute — needs at least one benchmark and a published active-params count.
+          Needs at least one benchmark and a published active-params count.
         </p>
       )}
     </article>

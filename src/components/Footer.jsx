@@ -1,15 +1,9 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
-import { DataContext } from "../context/DataContext";
 import "./Footer.css";
 
 export default function Footer() {
-  const { allModels = [], companies = [] } = useContext(DataContext) || {};
-
-  const modelCount = allModels.length;
-  const providerCount = companies.length;
-
   return (
     <footer className="footer-section">
       <div className="container">
@@ -24,16 +18,14 @@ export default function Footer() {
                 <span>LLM Atlas</span>
               </Link>
               <p className="footer-about__text">
-                LLM Atlas is an open-source platform tracking large language models across architecture families 
-                (Dense, MoE, Hybrid SSM, Looped, Multimodal), raw benchmarks (Arena ELO, MMLU-Pro, GPQA, MATH-500), 
-                and token economics. Designed for transparent, side-by-side evaluation without blended scores.
+                Prices, benchmarks and architecture notes for large language models. Benchmark scores are
+                shown as published, never blended into one number.
               </p>
             </div>
 
             {/* Social / Connect Section */}
             <div className="footer-connect">
-              <h3 className="footer-connect__title">Connect & Contribute</h3>
-              <p className="footer-connect__sub">Explore code repositories and connect with maintainers.</p>
+              <h3 className="footer-connect__title">Code and contact</h3>
               <div className="footer-social-links">
                 {/* UPDATE YOUR GITHUB URL HERE */}
                 <a
@@ -67,10 +59,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-bottom">
-            <span>LLM Atlas · Open Source (MIT)</span>
-            <span className="footer-pill">{modelCount} Models Tracked</span>
-            <span className="footer-pill">{providerCount} Providers</span>
-          </div>
+            <span>LLM Atlas · Open Source (MIT)</span>          </div>
         </div>
       </div>
     </footer>

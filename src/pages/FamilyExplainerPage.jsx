@@ -36,10 +36,9 @@ export default function FamilyExplainerPage() {
           ← All families
         </button>
         <div className="clay clay--lg fx-pop" style={{ padding: 48, textAlign: "center", maxWidth: 540, margin: "40px auto" }}>
-          <div style={{ fontSize: "3.5rem", marginBottom: 16 }} aria-hidden="true">🧬</div>
-          <h2>Architecture Family Not Found</h2>
+          <h2>Architecture family not found</h2>
           <p style={{ color: "var(--clay-ink-soft)", marginTop: 12, lineHeight: 1.6, fontSize: "1.05rem" }}>
-            This architecture family did not come into existence yet... or it is hiding from us in novel research papers.
+            We have no page for this family. The link may be wrong.
           </p>
           <button onClick={() => navigate("/families")} className="btn btn--accent" style={{ marginTop: 24 }}>Browse All Families</button>
         </div>
@@ -86,7 +85,7 @@ export default function FamilyExplainerPage() {
         <p style={{ color: "var(--clay-ink-soft)", maxWidth: 640, marginTop: 0 }}>
           Two or three real {familyLabel(familyId)} models from our dataset that illustrate the family in practice.
           {familyModels.length > signatureModels.length && (
-            <> {familyModels.length} total {familyLabel(familyId)} models tracked — see <Link to="/" style={{ color: "var(--clay-accent)" }}>the full list</Link>.</>
+            <> {familyModels.length} total {familyLabel(familyId)} models tracked. See <Link to="/" style={{ color: "var(--clay-accent)" }}>the full list</Link>.</>
           )}
         </p>
         <div className="family-explainer__models">
@@ -99,7 +98,7 @@ export default function FamilyExplainerPage() {
           ))}
           {signatureModels.length === 0 && (
             <div className="clay" style={{ padding: 24, color: "var(--clay-ink-soft)" }}>
-              No {familyLabel(familyId)} models in the dataset yet — try the
+              No {familyLabel(familyId)} models in the dataset yet. Try the
               {" "}<Link to="/" style={{ color: "var(--clay-accent)" }}>home page</Link> filter.
             </div>
           )}

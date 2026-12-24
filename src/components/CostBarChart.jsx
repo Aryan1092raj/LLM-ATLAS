@@ -62,7 +62,7 @@ export default function CostBarChart({ models }) {
   return (
     <div className="costbar clay clay--md">
       <header className="costbar__head">
-        <h3>Cost — USD per 1M tokens</h3>
+        <h3>USD per 1M tokens</h3>
         <p className="costbar__sub">
           Log scale. Blended = 25% input + 75% output. Latency not yet measured.
         </p>
