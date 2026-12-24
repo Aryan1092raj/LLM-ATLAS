@@ -2,7 +2,8 @@ import React, { useContext, useMemo } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
-import { getFamilyContent, getSignatureModels } from "../data/familyContent";
+import FamilyDiagram3D from "../components/FamilyDiagram3D";
+import { getFamilyContent,getSignatureModels } from "../data/familyContent";
 import {
   fmtParams,
   fmtContext,
@@ -63,6 +64,11 @@ export default function FamilyExplainerPage() {
         <p style={{ marginTop: 16, marginBottom: 0, color: "var(--clay-ink-soft)" }}>
           {content.whyItMatters}
         </p>
+      </section>
+
+      <section className="fx-reveal">
+        <h2 style={{ marginBottom: 12 }}>How it works</h2>
+        <FamilyDiagram3D key={familyId} familyId={familyId} />
       </section>
 
       <section className="family-explainer__proscons fx-reveal">
