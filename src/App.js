@@ -72,7 +72,6 @@ function Shell() {
     if (data) document.title = describePage(location.pathname, ctxValue).title;
   }, [location.pathname, data, ctxValue]);
 
-  if (loading) return <LoadingScreen />;
   if (error) {
     return (
       <div className="container section">
@@ -94,8 +93,8 @@ function Shell() {
           <Link to="/finder" className="btn btn--accent">Find a model</Link>
         }
       />
-      <main id="main" className="container" tabIndex={-1}>
-        <Routes>
+      <main id="main" className="container" tabIndex={-1} aria-busy={loading}>
+        {loading ? <LoadingScreen /> : <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/company/:companyKey" element={<CompanyPage />} />
           <Route path="/model/*" element={<ModelDetailPage />} />
@@ -111,9 +110,9 @@ function Shell() {
           <Route path="/methodology" element={<MethodologyPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        </Routes>}
       </main>
-      <Footer />
+      {!loading && <Footer />}
     </DataContext.Provider>
   );
 }

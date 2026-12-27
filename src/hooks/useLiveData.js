@@ -15,7 +15,7 @@ export function useLiveData() {
     let cancelled = false;
     let lastFetch = 0;
 
-    fetch(`${process.env.PUBLIC_URL}/data.json`, { cache: "no-cache" })
+    fetch(`${process.env.PUBLIC_URL}/data.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status} loading data.json`);
         return r.json();
