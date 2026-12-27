@@ -124,8 +124,10 @@
   inset: 0;
   z-index: 55;
   pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear var(--t-base);
 }
-.nav__sheet.is-open { pointer-events: auto; }
+.nav__sheet.is-open { pointer-events: auto; visibility: visible; transition-delay: 0s; }
 
 .nav__sheet-scrim {
   position: absolute; inset: 0;
