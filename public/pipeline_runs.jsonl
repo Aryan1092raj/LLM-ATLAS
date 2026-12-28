@@ -58,3 +58,9 @@
 {"source": "arena", "started_at": "2026-12-23T06:13:20Z", "finished_at": "2026-12-23T06:13:21Z", "new_models_found": 0, "matched_to_existing": 860, "errors": []}
 {"source": "normalize", "started_at": "2026-12-23T06:13:21Z", "finished_at": "2026-12-23T06:13:21Z", "new_models_found": 80, "matched_to_existing": 532, "errors": []}
 {"source": "enrich", "started_at": "2026-12-23T06:13:21Z", "finished_at": "2026-12-23T06:13:24Z", "new_models_found": 0, "matched_to_existing": 0, "errors": []}
+{"source": "openrouter", "started_at": "2026-12-28T11:53:01Z", "finished_at": "2026-12-28T11:53:01Z", "new_models_found": 0, "matched_to_existing": 496, "errors": []}
+{"source": "huggingface", "started_at": "2026-12-28T11:53:01Z", "finished_at": "2026-12-28T11:53:07Z", "new_models_found": 0, "matched_to_existing": 4000, "errors": []}
+{"source": "leaderboard", "started_at": "2026-12-28T11:53:07Z", "finished_at": "2026-12-28T11:53:08Z", "new_models_found": 0, "matched_to_existing": 27456, "errors": []}
+{"source": "arena", "started_at": "2026-12-28T11:53:08Z", "finished_at": "2026-12-28T11:53:09Z", "new_models_found": 0, "matched_to_existing": 872, "errors": []}
+{"source": "normalize", "started_at": "2026-12-28T11:53:09Z", "finished_at": "2026-12-28T11:53:09Z", "new_models_found": 107, "matched_to_existing": 482, "errors": []}
+{"source": "enrich", "started_at": "2026-12-28T11:53:09Z", "finished_at": "2026-12-28T11:53:13Z", "new_models_found": 33, "matched_to_existing": 0, "errors": []}
