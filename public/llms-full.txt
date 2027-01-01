@@ -118,9 +118,8 @@ curl "https://llm-atlas.pages.dev/api/v1/architectures?limit=20&offset=0"
   "source_url": "https://huggingface.co/publisher/model",
   "verified_at": "2027-01-01T00:00:00Z",
   "components": [
-    { "id": "num_hidden_layers", "type": "layers", "label": "Layers" }
+    { "id": "num_hidden_layers", "type": "layers", "label": "Layers", "value": 61 }
   ],
-  "connections": [["from_id", "to_id"]],
   "text": ["Plain-text note about the stored architecture data."]
 }
 ```
@@ -136,7 +135,7 @@ An unknown model returns HTTP 404 with `{ "error": "..." }`. Without `model`, th
 }
 ```
 
-The list uses `limit` and `offset`; both default to 0, and `limit` 0 returns all remaining models. Architecture data comes from stored specifications. Many models have no components or connections when the vendor has not published details; `text` explains what the stored data supports.
+The list uses `limit` and `offset`; both default to 0, and `limit` 0 returns all remaining models. Architecture data comes from stored specifications. Many models have no components when the vendor has not published details; `text` explains what the stored data supports.
 
 ### GET /api/v1/benchmarks
 

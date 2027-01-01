@@ -68,7 +68,10 @@
             "description": "Sort order. score sorts by the Arena-ELO headline score, highest first, with missing scores treated as 0. price sorts by the 25% input and 75% output blended price, lowest first, with models lacking a usable price last.",
             "schema": {
               "type": "string",
-              "enum": ["score", "price"]
+              "enum": [
+                "score",
+                "price"
+              ]
             }
           },
           {
@@ -336,7 +339,9 @@
     "schemas": {
       "Error": {
         "type": "object",
-        "required": ["error"],
+        "required": [
+          "error"
+        ],
         "properties": {
           "error": {
             "type": "string"
@@ -346,7 +351,10 @@
       "Credit": {
         "type": "object",
         "description": "Attribution for Arena scores.",
-        "required": ["text", "url"],
+        "required": [
+          "text",
+          "url"
+        ],
         "properties": {
           "text": {
             "type": "string",
@@ -360,7 +368,14 @@
       },
       "ModelFamily": {
         "type": "string",
-        "enum": ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal", "unknown"]
+        "enum": [
+          "dense",
+          "moe",
+          "hybrid_attention_ssm",
+          "looped",
+          "multimodal",
+          "unknown"
+        ]
       },
       "ArchitectureSpecs": {
         "type": "object",
@@ -370,30 +385,54 @@
             "type": "string"
           },
           "params_total": {
-            "type": ["number", "null"]
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "params_active": {
-            "type": ["number", "null"]
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "attention_type": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "num_hidden_layers": {
-            "type": ["integer", "null"]
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "context_window": {
-            "type": ["integer", "null"]
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "license": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Real licence id from a source, or null when unknown. Proprietary (API) is kept for closed API models."
           },
           "source_url": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "fetched_at": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "ISO 8601 date or date-time when the specs were fetched."
           }
         },
@@ -402,7 +441,12 @@
       "BenchmarkRow": {
         "type": "object",
         "description": "One benchmark score in data.json. New Arena fields are optional; readers must accept rows without them.",
-        "required": ["benchmark_name", "score", "source", "fetched_at"],
+        "required": [
+          "benchmark_name",
+          "score",
+          "source",
+          "fetched_at"
+        ],
         "properties": {
           "benchmark_name": {
             "type": "string",
@@ -415,7 +459,10 @@
             "type": "string"
           },
           "source_url": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri",
             "description": "For Arena rows, the exact parquet URL pinned to source_revision."
           },
@@ -424,32 +471,53 @@
             "description": "ISO 8601 date or date-time when the row was fetched."
           },
           "score_lower": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Arena only: lower bound of the published score interval."
           },
           "score_upper": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Arena only: upper bound of the published score interval."
           },
           "sample_count": {
-            "type": ["integer", "null"],
+            "type": [
+              "integer",
+              "null"
+            ],
             "description": "Arena only: votes for text boards, or sessions for the agent board."
           },
           "published_at": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date",
             "description": "Arena only: leaderboard publish date (YYYY-MM-DD)."
           },
           "source_revision": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Arena only: dataset commit sha."
           },
           "cost_per_task_p50": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Arena-Agent only: median cost per task in USD."
           },
           "output_tokens_per_task_p50": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Arena-Agent only: median output tokens per task."
           }
         }
@@ -457,27 +525,46 @@
       "PricingRow": {
         "type": "object",
         "description": "One provider price row in data.json. Prices are USD per 1M tokens. Cache fields are optional and omitted when unknown.",
-        "required": ["provider", "input_price_per_m", "output_price_per_m"],
+        "required": [
+          "provider",
+          "input_price_per_m",
+          "output_price_per_m"
+        ],
         "properties": {
           "provider": {
             "type": "string"
           },
           "input_price_per_m": {
-            "type": ["number", "null"]
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "output_price_per_m": {
-            "type": ["number", "null"]
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "cache_read_price_per_m": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Optional cached input read price per 1M tokens."
           },
           "cache_write_price_per_m": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Optional cached input write price per 1M tokens."
           },
           "fetched_at": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "ISO 8601 date or date-time when the price was fetched."
           },
           "delisted": {
@@ -489,7 +576,18 @@
       "ModelsModel": {
         "type": "object",
         "description": "Model projection returned by the models API.",
-        "required": ["id", "name", "aliases", "company", "family", "disclosure", "confidence", "architecture_specs", "benchmarks", "pricing"],
+        "required": [
+          "id",
+          "name",
+          "aliases",
+          "company",
+          "family",
+          "disclosure",
+          "confidence",
+          "architecture_specs",
+          "benchmarks",
+          "pricing"
+        ],
         "properties": {
           "id": {
             "type": "string"
@@ -535,7 +633,13 @@
       },
       "ModelsResponse": {
         "type": "object",
-        "required": ["version", "total", "count", "last_updated", "models"],
+        "required": [
+          "version",
+          "total",
+          "count",
+          "last_updated",
+          "models"
+        ],
         "properties": {
           "version": {
             "type": "string",
@@ -564,7 +668,20 @@
       },
       "DataModel": {
         "type": "object",
-        "required": ["id", "name", "family", "confidence", "disclosure", "status", "aliases", "features", "architecture_specs", "benchmarks", "pricing", "why"],
+        "required": [
+          "id",
+          "name",
+          "family",
+          "confidence",
+          "disclosure",
+          "status",
+          "aliases",
+          "features",
+          "architecture_specs",
+          "benchmarks",
+          "pricing",
+          "why"
+        ],
         "properties": {
           "id": {
             "type": "string",
@@ -626,7 +743,11 @@
       },
       "Company": {
         "type": "object",
-        "required": ["name", "image", "models"],
+        "required": [
+          "name",
+          "image",
+          "models"
+        ],
         "properties": {
           "name": {
             "type": "string"
@@ -644,7 +765,10 @@
       },
       "SourceEntry": {
         "type": "object",
-        "required": ["name", "url"],
+        "required": [
+          "name",
+          "url"
+        ],
         "properties": {
           "name": {
             "type": "string"
@@ -657,7 +781,9 @@
       },
       "Sources": {
         "type": "object",
-        "required": ["primary"],
+        "required": [
+          "primary"
+        ],
         "properties": {
           "primary": {
             "type": "array",
@@ -669,7 +795,13 @@
       },
       "Dataset": {
         "type": "object",
-        "required": ["schema_version", "last_updated", "sources", "families", "companies"],
+        "required": [
+          "schema_version",
+          "last_updated",
+          "sources",
+          "families",
+          "companies"
+        ],
         "properties": {
           "schema_version": {
             "type": "integer"
@@ -698,7 +830,13 @@
       "RegistryModel": {
         "type": "object",
         "description": "One registry entry. Optional keys are omitted when unknown.",
-        "required": ["id", "publisher", "task", "sources", "tier"],
+        "required": [
+          "id",
+          "publisher",
+          "task",
+          "sources",
+          "tier"
+        ],
         "properties": {
           "id": {
             "type": "string"
@@ -718,7 +856,12 @@
           },
           "tier": {
             "type": "string",
-            "enum": ["core", "emerging", "community", "other"]
+            "enum": [
+              "core",
+              "emerging",
+              "community",
+              "other"
+            ]
           },
           "downloads": {
             "type": "integer"
@@ -738,7 +881,12 @@
           },
           "relation": {
             "type": "string",
-            "enum": ["finetune", "quantized", "adapter", "merge"],
+            "enum": [
+              "finetune",
+              "quantized",
+              "adapter",
+              "merge"
+            ],
             "description": "Hugging Face relation to base_model."
           },
           "page": {
@@ -749,7 +897,10 @@
       },
       "Registry": {
         "type": "object",
-        "required": ["generated_at", "models"],
+        "required": [
+          "generated_at",
+          "models"
+        ],
         "properties": {
           "generated_at": {
             "type": "string",
@@ -774,7 +925,10 @@
             "type": "number"
           },
           {
-            "type": ["integer", "null"]
+            "type": [
+              "integer",
+              "null"
+            ]
           }
         ],
         "minItems": 3,
@@ -782,7 +936,10 @@
       },
       "LivePricesResponse": {
         "type": "object",
-        "required": ["fetched_at", "prices"],
+        "required": [
+          "fetched_at",
+          "prices"
+        ],
         "properties": {
           "fetched_at": {
             "type": "string",
@@ -800,7 +957,12 @@
       },
       "ArchitectureComponent": {
         "type": "object",
-        "required": ["id", "type", "label"],
+        "required": [
+          "id",
+          "type",
+          "label",
+          "value"
+        ],
         "properties": {
           "id": {
             "type": "string",
@@ -813,26 +975,29 @@
           "label": {
             "type": "string",
             "description": "Human-readable component label."
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ],
+            "description": "Value published in the model configuration."
           }
         }
       },
-      "ArchitectureConnection": {
-        "type": "array",
-        "description": "Directed edge as [from, to] between component ids.",
-        "prefixItems": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "string"
-          }
-        ],
-        "minItems": 2,
-        "maxItems": 2
-      },
       "Architecture": {
         "type": "object",
-        "required": ["model_id", "family", "disclosure", "confidence", "source_url", "verified_at", "components", "connections", "text"],
+        "required": [
+          "model_id",
+          "family",
+          "disclosure",
+          "confidence",
+          "source_url",
+          "verified_at",
+          "components",
+          "text"
+        ],
         "properties": {
           "model_id": {
             "type": "string"
@@ -849,29 +1014,35 @@
             ]
           },
           "disclosure": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "confidence": {
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "source_url": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "verified_at": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "When the stored architecture details were fetched or checked, as an ISO 8601 date or date-time."
           },
           "components": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ArchitectureComponent"
-            }
-          },
-          "connections": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ArchitectureConnection"
             }
           },
           "text": {
@@ -885,7 +1056,12 @@
       },
       "ArchitecturesListResponse": {
         "type": "object",
-        "required": ["version", "total", "count", "models"],
+        "required": [
+          "version",
+          "total",
+          "count",
+          "models"
+        ],
         "properties": {
           "version": {
             "type": "string",
@@ -907,7 +1083,10 @@
       },
       "BenchmarkCount": {
         "type": "object",
-        "required": ["name", "count"],
+        "required": [
+          "name",
+          "count"
+        ],
         "properties": {
           "name": {
             "type": "string"
@@ -919,7 +1098,11 @@
       },
       "BenchmarksListResponse": {
         "type": "object",
-        "required": ["version", "credit", "benchmarks"],
+        "required": [
+          "version",
+          "credit",
+          "benchmarks"
+        ],
         "properties": {
           "version": {
             "type": "string",
@@ -938,7 +1121,12 @@
       },
       "BenchmarkResult": {
         "type": "object",
-        "required": ["model_id", "name", "score", "source"],
+        "required": [
+          "model_id",
+          "name",
+          "score",
+          "source"
+        ],
         "properties": {
           "model_id": {
             "type": "string"
@@ -951,19 +1139,31 @@
             "type": "number"
           },
           "score_lower": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Optional lower bound of the published score interval."
           },
           "score_upper": {
-            "type": ["number", "null"],
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Optional upper bound of the published score interval."
           },
           "sample_count": {
-            "type": ["integer", "null"],
+            "type": [
+              "integer",
+              "null"
+            ],
             "description": "Optional vote count, or session count for the agent board."
           },
           "published_at": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "date",
             "description": "Optional leaderboard publish date (YYYY-MM-DD)."
           },
@@ -971,14 +1171,24 @@
             "type": "string"
           },
           "source_url": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           }
         }
       },
       "BenchmarkResultsResponse": {
         "type": "object",
-        "required": ["version", "benchmark", "credit", "total", "count", "results"],
+        "required": [
+          "version",
+          "benchmark",
+          "credit",
+          "total",
+          "count",
+          "results"
+        ],
         "properties": {
           "version": {
             "type": "string",

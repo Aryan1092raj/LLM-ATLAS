@@ -11,7 +11,7 @@ export async function onRequest({ request }) {
     if (modelId) {
       const model = catalog.findModel(modelId);
       if (!model) return new Response(JSON.stringify({ error: 'Model not found' }), { status: 404, headers });
-      return new Response(JSON.stringify({ version: 'v1', architecture: describeArchitecture(model) }), { headers });
+      return new Response(JSON.stringify(describeArchitecture(model)), { headers });
     }
     const offset = Math.max(0, parseInt(url.searchParams.get('offset'), 10) || 0);
     const limit = Math.max(0, parseInt(url.searchParams.get('limit'), 10) || 0);
