@@ -955,7 +955,7 @@
           },
           "prices": {
             "type": "object",
-            "description": "Lowercased model id mapped to [input_per_m, output_per_m, context_window].",
+            "description": "Lowercased model id mapped to [input_per_m, output_per_m, context_window, cache_read_per_m].",
             "additionalProperties": {
               "$ref": "#/components/schemas/LivePriceTuple"
             }
