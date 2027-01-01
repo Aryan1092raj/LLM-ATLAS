@@ -1,13 +1,14 @@
 import React, { useContext, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
-import { RANKINGS, bestValue, rankModels } from "../lib/rankings";
+import { NEAR_TOP_RANGE, RANKINGS, bestValue, nearTop, rankModels } from "../lib/rankings";
 import { fmtCost, fmtInterval, fmtScore, commonPriceSource, priceSource } from "../lib/format";
 import ArenaCredit from "../components/ArenaCredit";
 import WorkloadFields, { WORKLOAD_DEFAULTS, toWorkload } from "../components/WorkloadFields";
 import { useQueryState } from "../components/queryState";
 
-const DEFAULTS = { ...WORKLOAD_DEFAULTS, board: "overall" };
+const DEFAULTS = { ...WORKLOAD_DEFAULTS, board: "overall", list: "near" };
+const LISTS = [["near", `Within ${NEAR_TOP_RANGE} points of the top`], ["frontier", "Best at each price"]];
 
 /** /rankings/value. Styles come from RankingsPage, which renders it. */
 export default function ValueRanking() {
@@ -17,7 +18,12 @@ export default function ValueRanking() {
   const { benchmark } = RANKINGS[board];
   const { input, output, cached } = toWorkload(value);
 
-  const rows = useMemo(() => bestValue(allModels, benchmark, { input, output, cached }), [allModels, benchmark, input, output, cached]);
+  const hasNearTop = benchmark === "Arena-ELO";
+  const showNearTop = hasNearTop && value.list !== "frontier";
+  const rows = useMemo(
+    () => (showNearTop ? nearTop : bestValue)(allModels, benchmark, { input, output, cached }),
+    [showNearTop, allModels, benchmark, input, output, cached]
+  );
   const hasScores = useMemo(() => rankModels(allModels, benchmark).length > 0, [allModels, benchmark]);
   const isEmptyWorkload = input + output === 0;
 
@@ -28,7 +34,11 @@ export default function ValueRanking() {
       <header className="fx-rise">
         <Link className="text-link" to="/rankings">All rankings</Link>
         <h1>Best value LLMs</h1>
-        <p className="calc__lead">For every model here, no other model costs less and scores as high at your token volume. Cheapest first.</p>
+        <p className="calc__lead">
+          {showNearTop
+            ? `Models that score within ${NEAR_TOP_RANGE} points of the top Arena score, cheapest first at your token volume.`
+            : "For every model here, no other model costs less and scores as high at your token volume. Cheapest first."}
+        </p>
       </header>
 
       <section className="calc__panel clay" aria-label="Your workload">
@@ -40,6 +50,15 @@ export default function ValueRanking() {
           </select>
         </label>
       </section>
+
+      {hasNearTop && (
+        <div className="value__lists" role="group" aria-label="Which models to list">
+          {LISTS.map(([id, label]) => {
+            const active = showNearTop === (id === "near");
+            return <button key={id} type="button" className={`btn ${active ? "btn--accent" : "btn--ghost"}`} aria-pressed={active} onClick={() => update({ list: id })}>{label}</button>;
+          })}
+        </div>
+      )}
 
       <p className="calc__note" aria-live="polite">
         {isEmptyWorkload

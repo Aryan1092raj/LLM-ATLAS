@@ -55,3 +55,16 @@ export function bestValue(models, benchmark, workload) {
       return true;
     });
 }
+
+/** Points below the top score that still count as near the top. Arena ELO scale only. */
+export const NEAR_TOP_RANGE = 100;
+
+/** Priced models within `range` points of the board's top score, cheapest first: [{ model, row, cost }]. */
+export function nearTop(models, benchmark, workload, range = NEAR_TOP_RANGE) {
+  const ranked = rankModels(models, benchmark);
+  return ranked
+    .filter((r) => r.row.score >= ranked[0].row.score - range)
+    .map((r) => ({ ...r, cost: workloadCost(r.model, workload) }))
+    .filter((r) => r.cost != null)
+    .sort((a, b) => a.cost - b.cost || b.row.score - a.row.score);
+}

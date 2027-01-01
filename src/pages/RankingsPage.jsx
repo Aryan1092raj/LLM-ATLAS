@@ -52,7 +52,7 @@ function RankingIndex() {
           </li>
         ))}
         <li>
-          <Link className="rank-index__card clay clay--hover" to="/rankings/value">
+          <Link className="rank-index__card clay clay--hover" to="/rankings/value?list=frontier">
             <h2>Best value LLMs</h2>
             <TopThree rows={value.map(({ model, cost }) => [model, fmtCost(cost)])} />
             <span>Monthly cost for {WORKLOAD_DEFAULTS.input}M input and {WORKLOAD_DEFAULTS.output}M output tokens. No cheaper model scores as high.</span>

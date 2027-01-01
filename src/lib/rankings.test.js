@@ -1,4 +1,4 @@
-import { bestValue, compareIntervals, rankModels, workloadCost } from "./rankings";
+import { bestValue, compareIntervals, nearTop, rankModels, workloadCost } from "./rankings";
 
 const model = (id, score, input, output, extra = {}) => ({
   id,
@@ -29,4 +29,15 @@ test("prices cached input at the cache price, or at the input price when there i
 test("keeps only models that nothing cheaper matches", () => {
   const models = [model("cheap", 1200, 1, 1), model("worse", 1150, 2, 2), model("tie", 1200, 3, 3), model("top", 1400, 5, 5)];
   expect(bestValue(models, "Arena-ELO", { input: 1, output: 1 }).map((r) => r.model.id)).toEqual(["cheap", "top"]);
+});
+
+test("lists priced models near the top score, cheapest first", () => {
+  const models = [
+    model("top", 1500, 9, 9, { delisted: true }),
+    model("dear", 1480, 5, 5),
+    model("edge", 1400, 1, 1),
+    model("below", 1399, 0.1, 0.1)
+  ];
+  expect(nearTop(models, "Arena-ELO", { input: 1, output: 1 }).map((r) => r.model.id)).toEqual(["edge", "dear"]);
+  expect(nearTop([], "Arena-ELO", { input: 1, output: 1 })).toEqual([]);
 });

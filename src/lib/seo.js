@@ -3,7 +3,7 @@ import { blendedCost, fmtContext, fmtParams, fmtPrice, pickHeadlineBenchmark } f
 import { hasUsefulData } from "./catalog";
 import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare";
 import { METHODOLOGY_CONTENT } from "../data/methodologyContent";
-import { RANKINGS, rankModels, bestValue } from "./rankings";
+import { NEAR_TOP_RANGE, RANKINGS, rankModels, nearTop } from "./rankings";
 import { describeArchitecture } from "./architecture";
 import { huggingFaceFilesUrl } from "./huggingFace";
 import { measurementsFor, measurementRows } from "./measurements";
@@ -217,7 +217,7 @@ const table = (head, rows) =>
     .join("")}</tbody></table>`;
 
 function siteLinks() {
-  const extras = [["/rankings", "Rankings"], ["/models", "Model registry"], ["/rankings/value", "Value frontier"]];
+  const extras = [["/rankings", "Rankings"], ["/models", "Model registry"], ["/rankings/value", "Best value"]];
   return `<nav>${list([...Object.entries(STATIC_PAGES).map(([path, p]) => [path, p.heading]), ...extras].map(([path, heading]) => link(path, heading)))}</nav>`;
 }
 
@@ -315,8 +315,8 @@ function rankingPage(path, slug, catalog) {
   }
   if (!catalog) return { status: 200, title: "LLM Rankings — LLM Atlas", description: "Rankings from published language model benchmarks.", canonical: path, body: () => "" };
   if (slug === "value") {
-    const rows = bestValue(catalog.allModels, "Arena-ELO", { input: 10, output: 2 });
-    return { status: 200, noindex: !rows.length, title: "Best Value LLMs — LLM Atlas", description: "Models on the Arena score and monthly workload cost frontier.", canonical: path, body: () => `<h1>Best value LLMs</h1><p>Frontier for 10M input and 2M output tokens a month, using the first stored price row. Models are sorted by estimated monthly cost.</p>${rows.length ? table(["Model", "Arena score", "Monthly cost"], rows.slice(0, 25).map(({ model, row, cost }) => [link(modelPath(model), model.name), escapeHtml(row.score), fmtPrice(cost)])) : "<p>No scored models have usable pricing yet.</p>"}${siteLinks()}` };
+    const rows = nearTop(catalog.allModels, "Arena-ELO", { input: 10, output: 2 });
+    return { status: 200, noindex: !rows.length, title: "Best Value LLMs — LLM Atlas", description: `The cheapest LLMs that score within ${NEAR_TOP_RANGE} points of the top Arena score, with monthly cost.`, canonical: path, body: () => `<h1>Best value LLMs</h1><p>Models within ${NEAR_TOP_RANGE} points of the top Arena score, cheapest first for 10M input and 2M output tokens a month.</p>${rows.length ? table(["Model", "Arena score", "Monthly cost"], rows.slice(0, 25).map(({ model, row, cost }) => [link(modelPath(model), model.name), escapeHtml(row.score), fmtPrice(cost)])) : "<p>No scored models have usable pricing yet.</p>"}${siteLinks()}` };
   }
   const entry = RANKINGS[slug];
   const rows = rankModels(catalog.allModels, entry.benchmark);
