@@ -29,7 +29,7 @@ export async function onRequest({ request, env }) {
 
   const html = new HTMLRewriter()
     .on('title', { element: (el) => { el.setInnerContent(page.title); } })
-    .on('link[rel="canonical"]', { element: (el) => { el.setAttribute('href', url.origin + page.canonical); } })
+    .on('link[rel="canonical"]', { element: (el) => { if (page.canonical) el.setAttribute('href', url.origin + page.canonical); else el.remove(); } })
     .on('meta[property="og:title"], meta[name="twitter:title"]', content(page.title))
     .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', content(page.description))
     .on('head', {
@@ -38,6 +38,14 @@ export async function onRequest({ request, env }) {
         if (page.noindex) el.append('<meta name="robots" content="noindex">', { html: true });
         if (page.crumbs) {
           el.append(`<script type="application/ld+json">${breadcrumbJson(url.origin, page.crumbs)}</script>`, { html: true });
+        }
+        if (url.pathname === '/') {
+          const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LLM Atlas', url: url.origin }).replace(/</g, '\\u003c');
+          el.append(`<script type="application/ld+json">${schema}</script>`, { html: true });
+        }
+        if (url.pathname.replace(/\/$/, '') === '/models') {
+          const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Dataset', name: 'LLM Atlas Model Registry', description: 'A registry of language models with source, tier, task and available metadata.', url: url.origin + '/models', distribution: ['/registry.json', '/data.json'].map((path) => ({ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: url.origin + path })) }).replace(/</g, '\\u003c');
+          el.append(`<script type="application/ld+json">${schema}</script>`, { html: true });
         }
       }
     })
