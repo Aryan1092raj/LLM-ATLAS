@@ -9,7 +9,7 @@ import Measurements from "../components/Measurements";
 import PricingCard from "../components/PricingCard";
 import { StatusChip, FamilyChip, DisclosureChip } from "../components/ModelCard";
 import ModelIcon from "../components/ModelIcon";
-import { BLEND_LABEL, pickHeadlineBenchmark, blendedCost } from "../lib/format";
+import KeyNumbers from "../components/KeyNumbers";
 import { huggingFaceFilesUrl } from "../lib/huggingFace";
 import getDiagramComponent, { hasOwnDiagram } from "../architectures/DiagramRegistry";
 import "./ModelDetailPage.css";
@@ -38,8 +38,7 @@ export default function ModelDetailPage() {
     );
   }
 
-  const quality = pickHeadlineBenchmark(model.benchmarks || []);
-  const cost = blendedCost(model);
+  const hasFacts = Object.keys(model.features || {}).length > 0;
 
   return (
     <div className="section fx-fade model-detail">
@@ -64,13 +63,23 @@ export default function ModelDetailPage() {
         </div>
       </header>
 
+      <section className="model-detail__key clay" aria-label="Key numbers">
+        <KeyNumbers model={model} split />
+        {model.hugging_face_repo && (
+          <div className="model-detail__download">
+            <a className="btn" href={huggingFaceFilesUrl(model.hugging_face_repo)} target="_blank" rel="noreferrer">Download from Hugging Face</a>
+            <code>hf download {model.hugging_face_repo}</code>
+          </div>
+        )}
+      </section>
+
       {model.why && !model.why.startsWith("Auto-added") && (
         <div className="model-detail__why clay fx-rise">
           <p>{model.why}</p>
         </div>
       )}
 
-      <div className="model-detail__layout">
+      <div className={`model-detail__layout ${hasFacts ? "" : "model-detail__layout--single"}`}>
         <div className="model-detail__main">
           <div className="fx-reveal">
             <ArchitecturePanel model={model} />
@@ -100,22 +109,8 @@ export default function ModelDetailPage() {
         </div>
 
         <aside className="model-detail__sidebar fx-reveal">
-          <section className="clay clay--sm" style={{ padding: 20 }}>
-            <h3>Derived metrics</h3>
-            <Metric label="Headline score" value={quality != null ? Math.round(quality) : "—"} hint="Arena ELO if available, else best" />
-            <Metric label="Blended cost" value={cost != null ? `$${cost.toFixed(3)}/M` : "—"} hint={BLEND_LABEL} />
-          </section>
-
-          {model.hugging_face_repo && (
-            <section className="clay clay--sm" style={{ padding: 20, marginTop: 16 }}>
-              <h3>Download</h3>
-              <p><a className="text-link" href={huggingFaceFilesUrl(model.hugging_face_repo)} target="_blank" rel="noreferrer">Model files on Hugging Face</a></p>
-              <code style={{ overflowWrap: "anywhere" }}>hf download {model.hugging_face_repo}</code>
-            </section>
-          )}
-
-          {model.features && Object.keys(model.features).length > 0 && (
-            <section className="clay clay--sm" style={{ padding: 20, marginTop: 16 }}>
+          {hasFacts && (
+            <section className="clay clay--sm" style={{ padding: 20 }}>
               <h3>Quick facts</h3>
               <dl className="facts">
                 {Object.entries(model.features).slice(0, 8).map(([k, v]) => (
@@ -156,16 +151,6 @@ export default function ModelDetailPage() {
           Open in compare →
         </Link>
       </div>
-    </div>
-  );
-}
-
-function Metric({ label, value, hint }) {
-  return (
-    <div className="metric">
-      <div className="metric__label">{label}</div>
-      <div className="metric__value">{value}</div>
-      {hint && <div className="metric__hint">{hint}</div>}
     </div>
   );
 }
