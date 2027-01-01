@@ -10,6 +10,12 @@
 }
 .calc__field { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; }
 .calc__field input { font-size: 1rem; }
+.calc__presets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-2); min-width: 0; }
+.calc__preset { min-height: 44px; max-width: 100%; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; white-space: normal; }
+.calc__preset small { font-size: 0.75rem; font-weight: 500; opacity: 0.82; }
+.calc__preset:focus-visible { outline: 3px solid var(--clay-accent); outline-offset: 3px; }
+.calc__volume, .calc__volume-note { grid-column: 1 / -1; margin: 0; }
+.calc__volume { font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .calc__picker { grid-column: 1 / -1; }
 .calc__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-3); }
 .calc__chips .chip { border: 0; font-family: inherit; }
