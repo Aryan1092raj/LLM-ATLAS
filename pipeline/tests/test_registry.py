@@ -144,6 +144,23 @@ class TestPages(unittest.TestCase):
                                        "sources": [], "tier": "core", "page": "solo"})
 
 
+class TestLinkRepos(unittest.TestCase):
+    def test_links_a_repo_only_when_it_is_clear(self):
+        def repo(repo_id, page):
+            return {"id": repo_id, "page": page, "sources": ["huggingface"]}
+        canonical = {"companies": {"acme": {"models": [
+            {"id": "acme/one-chat"},
+            {"id": "acme/v3", "architecture_specs": {"source_url": "https://huggingface.co/Acme-AI/V3"}},
+            {"id": "acme/v9", "architecture_specs": {"source_url": "https://huggingface.co/Acme-AI"}},
+            {"id": "acme/api"},
+        ]}}}
+        models = [repo("Acme-AI/One", "acme/one-chat"), repo("Acme-AI/V4-Pro", "acme/v3"), repo("Acme-AI/V4-Flash", "acme/v3")]
+        self.assertTrue(registry.link_repos(canonical, models))
+        self.assertEqual([m.get("hugging_face_repo") for m in canonical["companies"]["acme"]["models"]],
+                         ["Acme-AI/One", "Acme-AI/V3", None, None])
+        self.assertFalse(registry.link_repos(canonical, models))
+
+
 class TestMain(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

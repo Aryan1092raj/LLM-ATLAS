@@ -10,6 +10,7 @@ import PricingCard from "../components/PricingCard";
 import { StatusChip, FamilyChip, DisclosureChip } from "../components/ModelCard";
 import ModelIcon from "../components/ModelIcon";
 import { BLEND_LABEL, pickHeadlineBenchmark, blendedCost } from "../lib/format";
+import { huggingFaceFilesUrl } from "../lib/huggingFace";
 import getDiagramComponent, { hasOwnDiagram } from "../architectures/DiagramRegistry";
 import "./ModelDetailPage.css";
 
@@ -104,6 +105,14 @@ export default function ModelDetailPage() {
             <Metric label="Headline score" value={quality != null ? Math.round(quality) : "—"} hint="Arena ELO if available, else best" />
             <Metric label="Blended cost" value={cost != null ? `$${cost.toFixed(3)}/M` : "—"} hint={BLEND_LABEL} />
           </section>
+
+          {model.hugging_face_repo && (
+            <section className="clay clay--sm" style={{ padding: 20, marginTop: 16 }}>
+              <h3>Download</h3>
+              <p><a className="text-link" href={huggingFaceFilesUrl(model.hugging_face_repo)} target="_blank" rel="noreferrer">Model files on Hugging Face</a></p>
+              <code style={{ overflowWrap: "anywhere" }}>hf download {model.hugging_face_repo}</code>
+            </section>
+          )}
 
           {model.features && Object.keys(model.features).length > 0 && (
             <section className="clay clay--sm" style={{ padding: 20, marginTop: 16 }}>

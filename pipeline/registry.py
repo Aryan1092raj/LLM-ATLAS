@@ -34,6 +34,7 @@ from lib import (
     log,
     now,
     read_json,
+    write_json,
     write_run,
 )
 
@@ -282,6 +283,32 @@ def write_registry(path: Path, models: list[dict]) -> None:
     os.replace(tmp, path)
 
 
+def _short_name(repo: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", repo.split("/")[-1].lower())
+
+
+def link_repos(canonical: dict, models: list[dict]) -> bool:
+    """Set hugging_face_repo on data.json models. Returns whether anything changed."""
+    repos: dict[str, list[str]] = {}
+    for entry in models:
+        if "page" in entry and "huggingface" in entry["sources"]:
+            repos.setdefault(entry["page"], []).append(entry["id"])
+    changed = False
+    for company in canonical["companies"].values():
+        for model in company["models"]:
+            found = repos.get(model["id"], [])
+            if len(found) != 1:
+                # No repo or several: accept only one named like the model.
+                source = re.fullmatch(r"https://huggingface\.co/([^/]+/[^/]+)",
+                                      (model.get("architecture_specs") or {}).get("source_url") or "")
+                named = found + ([source[1]] if source else [])
+                found = [r for r in named if _short_name(r) == _short_name(model["id"])]
+            if found and model.get("hugging_face_repo") != found[0]:
+                model["hugging_face_repo"] = found[0]
+                changed = True
+    return changed
+
+
 def main(path: Path = REGISTRY_PATH) -> int:
     configure_logging()
     stats = RunStats(source="registry")
@@ -307,6 +334,8 @@ def main(path: Path = REGISTRY_PATH) -> int:
         else:
             write_registry(path, models)
             log.info("registry: wrote %d models to %s", len(models), path)
+        if link_repos(canonical, models):
+            write_json(CANONICAL_PATH, canonical)
         known = {m["id"].lower() for m in previous}
         stats.matched_to_existing = sum(m["id"].lower() in known for m in models)
         stats.new_models_found = len(models) - stats.matched_to_existing

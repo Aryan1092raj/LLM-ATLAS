@@ -11,7 +11,7 @@ JSON, no key, CORS open. Prices are USD per 1M tokens.
 - [Search](https://llm-atlas.pages.dev/api/v1/models?q=claude&limit=20): matches name, company and alias
 - Filters: `company`, `family` (dense, moe, hybrid_attention_ssm, looped, multimodal, unknown), `disclosure` (open_weight, closed_undisclosed)
 - [Full dataset](https://llm-atlas.pages.dev/data.json): about 1 MB
-- [Model registry](https://llm-atlas.pages.dev/registry.json): wider list of models with sources, tier and task
+- [Model registry](https://llm-atlas.pages.dev/registry.json): wider list of models with sources, tier and task. Entries from Hugging Face can be downloaded with `hf download <id>`
 - [Architectures API](https://llm-atlas.pages.dev/api/v1/architectures): architecture summary for one model or a paged list
 - [Benchmarks API](https://llm-atlas.pages.dev/api/v1/benchmarks): results for one benchmark or all benchmark names with counts
 - [OpenAPI description](https://llm-atlas.pages.dev/openapi.json): all endpoints and dataset schemas

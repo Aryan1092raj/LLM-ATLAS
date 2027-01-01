@@ -4,6 +4,7 @@ import { fmtDate } from "../lib/format";
 import HubSearch from "../components/HubSearch";
 import { useQueryState } from "../components/queryState";
 import { compareRegistryModels } from "../lib/registrySort.mjs";
+import { huggingFaceFilesUrl, huggingFaceUrl } from "../lib/huggingFace";
 import "./CalculatorPage.css";
 import "./ModelsPage.css";
 
@@ -21,7 +22,6 @@ const RELATIONS = { finetune: "Fine-tune of", quantized: "Quantized from", adapt
 const SORTS = { downloads: ["Most downloads"], likes: ["Most likes"], newest: ["Newest"] };
 
 const count = (n) => (n == null ? "—" : n.toLocaleString());
-const huggingFaceUrl = (id) => `https://huggingface.co/${id.split("/").map(encodeURIComponent).join("/")}`;
 
 /** [[value, how many models], ...], most common first. */
 function tally(values) {
@@ -182,6 +182,11 @@ function Registry({ models, updated }) {
                   <td>
                     <ModelName model={m} />
                     <small>{m.sources.map((s) => SOURCES[s] || s).join(", ")}</small>
+                    {m.sources.includes("huggingface") && (
+                      <small>
+                        <a className="text-link" href={huggingFaceFilesUrl(m.id)} target="_blank" rel="noreferrer" aria-label={`Download ${m.id} from Hugging Face`}>Download files</a>
+                      </small>
+                    )}
                     {m.base_model && <small>{RELATIONS[m.relation] || "Based on"} {m.base_model}</small>}
                   </td>
                   <td>{m.task}</td>

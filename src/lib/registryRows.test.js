@@ -33,6 +33,11 @@ test("links only models with a page", () => {
   expect(html).not.toContain('href="/model/without-page"');
 });
 
+test("links Hugging Face models to their files", () => {
+  const html = registryRows({ total: 2, models: [model("acme/One", 2, { sources: ["huggingface"] }), model("acme/api", 1, { sources: ["openrouter"] })] });
+  expect(html.match(/huggingface\.co[^"]*/g)).toEqual(["huggingface.co/acme/One/tree/main"]);
+});
+
 test("returns an empty string for a missing snapshot", () => {
   expect(registryRows(null)).toBe("");
   expect(registryRows(undefined)).toBe("");

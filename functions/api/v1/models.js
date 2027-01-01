@@ -1,4 +1,5 @@
 import { blendedCost, pickHeadlineBenchmark } from '../../../src/lib/format';
+import { huggingFaceFilesUrl } from '../../../src/lib/huggingFace';
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -30,6 +31,8 @@ export async function onRequest(context) {
           family: m.family,
           disclosure: m.disclosure,
           confidence: m.confidence || 'undisclosed',
+          hugging_face_repo: m.hugging_face_repo || null,
+          download_url: m.hugging_face_repo ? huggingFaceFilesUrl(m.hugging_face_repo) : null,
           architecture_specs: m.architecture_specs,
           benchmarks: m.benchmarks,
           pricing: m.pricing

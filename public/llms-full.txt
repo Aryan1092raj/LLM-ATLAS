@@ -20,7 +20,7 @@ The full stored dataset, about 1 MB. It contains only text LLMs. Top-level field
 - `families`: list of architecture family ids.
 - `companies`: map of company key to `{ name, image, models }`.
 
-Each model has `id`, `name`, `family`, `confidence`, `disclosure`, `status`, `aliases`, `features`, `architecture_specs`, `benchmarks`, `pricing` and `why`, plus `_added_at` and `_added_from` on discovered models.
+Each model has `id`, `name`, `family`, `confidence`, `disclosure`, `status`, `aliases`, `features`, `architecture_specs`, `benchmarks`, `pricing` and `why`, plus `_added_at` and `_added_from` on discovered models. Models with downloadable files also have `hugging_face_repo` (`owner/name`): list the files at `https://huggingface.co/<repo>/tree/main` or run `hf download <repo>`. Some repos ask you to accept a licence and sign in first.
 
 - Model ids are unique ignoring case. A merged id remains in `aliases`, so lookups by alias must ignore case.
 - Benchmark rows have `benchmark_name`, `score`, `source`, `source_url` and `fetched_at`. Arena rows may also have `score_lower`, `score_upper`, `sample_count`, `published_at` (YYYY-MM-DD) and `source_revision` (dataset commit sha). `Arena-Agent` rows may also have `cost_per_task_p50` (USD) and `output_tokens_per_task_p50`. Readers must accept rows without the newer optional fields.
@@ -37,6 +37,7 @@ Always present on each entry: `id`, `publisher`, `task`, `sources`, `tier`. Keys
 - `tier`: `core` (in data.json, or 10,000+ downloads), `emerging` (created in the last 90 days), `community` (has a base model), or `other`. First match wins, except that anything with a base model that is not in data.json is `community`.
 - `relation`: Hugging Face's value: `finetune`, `quantized`, `adapter`, `merge`.
 - `page`: the data.json model id, only when the model has a page on this site.
+- When `sources` includes `huggingface`, `id` is the Hugging Face repo, so its files are at `https://huggingface.co/<id>/tree/main`.
 
 ### /measurements.json
 
@@ -59,6 +60,8 @@ curl "https://llm-atlas.pages.dev/api/v1/models?sort=score&limit=20"
 curl "https://llm-atlas.pages.dev/api/v1/models?id=deepseek/deepseek-r1"
 curl "https://llm-atlas.pages.dev/api/v1/models?q=claude&company=Anthropic&limit=20"
 ```
+
+Each model also has `hugging_face_repo` and `download_url` (the page listing its files). Both are null when no repo is known.
 
 Query parameters:
 
