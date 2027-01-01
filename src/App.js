@@ -13,6 +13,7 @@ import LoadingScreen from "./components/LoadingScreen";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { DataContext } from "./context/DataContext";
+import { ANSWER_PAGES } from "./lib/answers";
 
 // The page being opened starts downloading at once, alongside the data.
 function lazyPage(path, load) {
@@ -33,6 +34,7 @@ const FinderPage = lazyPage("/finder", () => import("./pages/FinderPage"));
 const ExplorePage = lazyPage("/explore", () => import("./pages/ExplorePage"));
 const RankingsPage = lazyPage("/rankings", () => import("./pages/RankingsPage"));
 const ModelsPage = lazyPage("/models", () => import("./pages/ModelsPage"));
+const AnswerPage = lazy(() => import("./pages/AnswerPage"));
 const AdminPage = lazyPage("/admin", () => import("./pages/AdminPage"));
 
 function LoadError({ message }) {
@@ -135,6 +137,7 @@ function Shell() {
                 <Route path="/explore" element={<ExplorePage />} />
                 <Route path="/rankings" element={<RankingsPage />} />
                 <Route path="/rankings/:slug" element={<RankingsPage />} />
+                {Object.keys(ANSWER_PAGES).map((path) => <Route key={path} path={path} element={<AnswerPage path={path} />} />)}
                 <Route path="/models" element={<ModelsPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/families" element={<FamiliesPage />} />

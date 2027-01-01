@@ -60,6 +60,14 @@ test('rankings render top rows and unknown rankings are 404', () => {
   expect(describePage('/rankings/coding', ranked)).toMatchObject({ noindex: true });
 });
 
+test("answer pages keep their heading and canonical, with or without data", () => {
+  for (const source of [catalog, null]) {
+    const page = describePage("/cheapest-llm-api", source);
+    expect(page).toMatchObject({ status: 200, canonical: "/cheapest-llm-api" });
+    expect(page.body()).toContain("<h1>Which LLM API is cheapest?</h1>");
+  }
+});
+
 test('catalog lookup ignores casing in primary ids and aliases', () => {
   expect(catalog.findModel('ACME/ONE')).toBe(catalog.allModels[0]);
   expect(catalog.findModel('ONE-LATEST')).toBe(catalog.allModels[0]);

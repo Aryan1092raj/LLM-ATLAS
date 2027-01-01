@@ -9,7 +9,11 @@ const PAGES = [
   ["/rankings/value", "Best value"],
   ["/models", "All models"],
   ["/compare", "Compare"],
-  ["/calculator", "Cost calculator"]
+  ["/calculator", "Cost calculator"],
+  ["/cheapest-llm-api", "Cheapest LLM API"],
+  ["/cheapest-llm-for-repeated-context", "Cheapest with caching"],
+  ["/largest-context-window", "Largest context window"],
+  ["/best-open-weight-llm", "Best open-weight LLM"]
 ];
 
 export default function Footer() {

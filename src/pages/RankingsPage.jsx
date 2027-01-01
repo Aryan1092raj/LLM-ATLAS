@@ -6,6 +6,7 @@ import { BLEND_LABEL, blendedCost, fmtCost, fmtDate, fmtInterval, fmtPrice, fmtS
 import { downloadFile, toCsv } from "../lib/csv";
 import ArenaCredit from "../components/ArenaCredit";
 import WorkloadFields, { WORKLOAD_DEFAULTS, toWorkload } from "../components/WorkloadFields";
+import { leaderSentence } from "../lib/answers";
 import { useQueryState } from "../components/queryState";
 import NotFoundPage from "./NotFoundPage";
 import ValueRanking from "./ValueRanking";
@@ -121,6 +122,7 @@ function Ranking({ slug }) {
         <Link className="text-link" to="/rankings">All rankings</Link>
         <h1>{heading}</h1>
         <p className="calc__lead">
+          {leaderSentence(ranked, topic, benchmark)}{" "}
           {isAgents
             ? "Ranked by score on the Arena agent board. This is its own scale and cannot be compared with Arena ELO."
             : `Ranked by Arena score for ${topic}, from people voting between two answers.`}

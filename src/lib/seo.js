@@ -5,6 +5,7 @@ import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare
 import { METHODOLOGY_CONTENT } from "../data/methodologyContent";
 import { RANKINGS, rankModels, bestValue } from "./rankings";
 import { describeArchitecture } from "./architecture";
+import { ANSWER_PAGES, answerFor, leaderSentence, overlapSentence } from "./answers";
 
 /**
  * Titles, descriptions and crawlable HTML for every route.
@@ -55,7 +56,8 @@ export const STATIC_PAGES = {
     title: "Data Changelog — LLM Atlas",
     heading: "Data changelog",
     description: "Log of data pipeline runs, model additions and benchmark updates."
-  }
+  },
+  ...ANSWER_PAGES
 };
 
 const NOT_FOUND = {
@@ -231,6 +233,7 @@ function modelTable(models) {
 }
 
 function staticBody(path, page, catalog) {
+  if (Object.hasOwn(ANSWER_PAGES, path)) return answerBody(path, page, catalog);
   let html = `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>`;
   if (path === "/families") html += list(Object.values(FAMILY_CONTENT).map((f) => `${link(`/family/${f.id}`, f.title)}: ${escapeHtml(f.subtitle)}`));
   if (catalog && ["/", "/compare"].includes(path)) {
@@ -255,6 +258,13 @@ function staticBody(path, page, catalog) {
   if (path === "/changelog" && catalog) html += changelogBody(catalog);
   if (path === "/explore") html += `<p>The interactive map plots models by price, Arena score and context window. Models without all three values are not shown.</p>`;
   return html + siteLinks();
+}
+
+function answerBody(path, page, catalog) {
+  const answer = catalog && answerFor(path, catalog.allModels);
+  if (!answer) return `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>${siteLinks()}`;
+  const rows = answer.rows.map(({ model, cells }) => [link(modelPath(model), model.name), ...cells.map(escapeHtml)]);
+  return `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(answer.lead)}</p><p>${link(...answer.tool)}</p>${table(answer.head, rows)}${answer.notes.map((n) => `<p>${escapeHtml(n)}</p>`).join("")}<p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>${siteLinks()}`;
 }
 
 function familyBody(family, catalog) {
@@ -304,7 +314,7 @@ function rankingPage(path, slug, catalog) {
   const entry = RANKINGS[slug];
   const rows = rankModels(catalog.allModels, entry.benchmark);
   const isAgent = entry.benchmark === "Arena-Agent";
-  return { status: 200, noindex: !rows.length, title: `${entry.heading} — LLM Atlas`, description: `Ranked models for ${entry.topic}, with published score intervals, votes and source data.`, canonical: path, body: () => `<h1>${escapeHtml(entry.heading)}</h1><p>Ranked by ${escapeHtml(entry.benchmark)}. ${isAgent ? "Agent scores use a separate scale and are not compared with Arena ELO." : "Overlapping intervals mean no clear lead; non-overlapping intervals mean a clear lead, not a significance test."}</p>${rows.length ? rankingTable(rows, isAgent) : "<p>This board has no rows yet.</p>"}${entry.benchmark.startsWith("Arena-") ? `<p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>` : ""}${siteLinks()}` };
+  return { status: 200, noindex: !rows.length, title: `${entry.heading} — LLM Atlas`, description: rows.length ? leaderSentence(rows, entry.topic, entry.benchmark) : `Ranked models for ${entry.topic}.`, canonical: path, body: () => `<h1>${escapeHtml(entry.heading)}</h1>${rows.length ? `<p>${escapeHtml(`${leaderSentence(rows, entry.topic, entry.benchmark)} ${overlapSentence(rows)}`.trim())}</p>` : ""}<p>Ranked by ${escapeHtml(entry.benchmark)}. ${isAgent ? "Agent scores use a separate scale and are not compared with Arena ELO." : "Overlapping intervals mean no clear lead; non-overlapping intervals mean a clear lead, not a significance test."}</p>${rows.length ? rankingTable(rows, isAgent) : "<p>This board has no rows yet.</p>"}${entry.benchmark.startsWith("Arena-") ? `<p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>` : ""}${siteLinks()}` };
 }
 
 function rankingTable(rows, isAgent) {
