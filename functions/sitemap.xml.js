@@ -13,13 +13,13 @@ export async function onRequest({ request, env }) {
   const rows = [];
   const add = (path, lastmod) => rows.push({ path, lastmod: validDate(lastmod) });
   for (const path of Object.keys(STATIC_PAGES)) add(path, data.last_updated);
-  add('/rankings', data.last_updated);
+  if (rankModels(allModels, RANKINGS.overall.benchmark).length) add('/rankings', data.last_updated);
   if (bestValue(allModels, 'Arena-ELO', { input: 10, output: 2 }).length) add('/rankings/value', data.last_updated);
   for (const [slug, entry] of Object.entries(RANKINGS)) if (rankModels(allModels, entry.benchmark).length) add(`/rankings/${slug}`, data.last_updated);
   add('/models', null);
   for (const id of Object.keys(FAMILY_CONTENT)) add(`/family/${id}`, null);
   for (const [a, b] of topPairs(allModels)) add(pairPath(a, b, allModels), newestModelDate([a, b]));
-  for (const company of companies) add(`/company/${encodeURIComponent(company.key)}`, data.last_updated);
+  for (const company of companies.filter((c) => c.models.some(hasUsefulData))) add(`/company/${encodeURIComponent(company.key)}`, data.last_updated);
   for (const model of allModels.filter(hasUsefulData)) add(`/model/${encodeURIComponent(model.id)}`, newestModelDate([model]));
   const unique = new Map(rows.map((row) => [row.path, row]));
   const urls = [...unique.values()].map(({ path, lastmod }) => `<url><loc>${xml(origin + path)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`);

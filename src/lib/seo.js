@@ -141,6 +141,7 @@ export function describePage(pathname, catalog) {
     if (!company) return NOT_FOUND;
     return {
       status: 200,
+      noindex: !company.models.some(hasUsefulData),
       title: `${company.name} Models: Pricing, Benchmarks & Context — LLM Atlas`,
       description: `All ${company.models.length} ${company.name} models tracked by LLM Atlas, with API pricing, context windows, benchmark scores and architecture.`,
       canonical: companyPath(company),
