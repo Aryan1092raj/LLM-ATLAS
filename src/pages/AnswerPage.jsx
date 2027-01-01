@@ -39,7 +39,7 @@ export default function AnswerPage({ path }) {
             </table>
           </div>
           {answer.notes.map((note) => <p key={note} className="calc__note">{note}</p>)}
-          <p className="calc__note">Data updated {fmtDate(data.last_updated)}. {answer.arena !== false && <ArenaCredit />}</p>
+          <p className="calc__note">Data updated {fmtDate(data.last_updated)}.{data.live_prices_fetched_at && <> Prices fetched {new Date(data.live_prices_fetched_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}.</>} {answer.arena !== false && <ArenaCredit />}</p>
         </>
       )}
     </div>

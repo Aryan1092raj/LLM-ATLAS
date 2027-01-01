@@ -32,5 +32,5 @@ export function applyLivePrices(data, prices, fetchedAt) {
       { ...company, models: (company.models || []).map((m) => updateModel(m, prices, fetchedAt)) },
     ])
   );
-  return { ...data, companies };
+  return { ...data, companies, live_prices_fetched_at: fetchedAt || null };
 }

@@ -76,6 +76,10 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
+export function canonicalUrlTag(origin, page) {
+  return page.canonical ? `<meta property="og:url" content="${escapeHtml(origin + page.canonical)}">` : "";
+}
+
 function decode(segment) {
   try {
     return decodeURIComponent(segment);
@@ -168,10 +172,11 @@ export function describePage(pathname, catalog) {
 }
 
 /** Tells readers and agents how fresh the page is and where to get the same data as JSON. */
-export function dataNote(page, catalog) {
+export function dataNote(page, catalog, pricesFetchedAt = catalog?.data?.live_prices_fetched_at) {
   const updated = catalog?.data?.last_updated?.slice(0, 10);
   if (!updated) return "";
-  return `<p>Data updated <time datetime="${escapeHtml(updated)}">${escapeHtml(updated)}</time>. ${link(page.api || "/api/v1/models?sort=score&limit=20", "Get this data as JSON")}.</p>`;
+  const prices = pricesFetchedAt ? ` Prices fetched <time datetime="${escapeHtml(pricesFetchedAt)}">${escapeHtml(pricesFetchedAt)}</time>.` : "";
+  return `<p>Data updated <time datetime="${escapeHtml(updated)}">${escapeHtml(updated)}</time>.${prices} ${link(page.api || "/api/v1/models?sort=score&limit=20", "Get this data as JSON")}.</p>`;
 }
 
 /** Breadcrumb JSON-LD, safe to place inside a script element. */
@@ -219,7 +224,7 @@ function modelTable(models) {
   return table(
     ["Model", "Context", "Input / 1M", "Output / 1M", "Arena score"],
     models.map((m) => {
-      const price = m.pricing?.[0];
+      const price = m.pricing?.[0]?.delisted ? null : m.pricing?.[0];
       const score = pickHeadlineBenchmark(m.benchmarks);
       const context = m.architecture_specs?.context_window;
       return [
@@ -319,8 +324,8 @@ function rankingPage(path, slug, catalog) {
 }
 
 function rankingTable(rows, isAgent) {
-  return table(["#", "Model", "Score", "Interval", "Votes", ...(isAgent ? ["Median cost/task"] : []), "Price", "Source", "Published"], rows.slice(0, 25).map(({ model, row }, i) => {
-    const price = model.pricing?.[0];
+  return table(["#", "Model", "Score", "Interval", isAgent ? "Sessions" : "Votes", ...(isAgent ? ["Median cost/task"] : []), "Price", "Source", "Published"], rows.slice(0, 25).map(({ model, row }, i) => {
+    const price = model.pricing?.[0]?.delisted ? null : model.pricing?.[0];
     return [i + 1, link(modelPath(model), model.name), escapeHtml(row.score), row.score_lower == null || row.score_upper == null ? "—" : `${escapeHtml(row.score_lower)}–${escapeHtml(row.score_upper)}`, row.sample_count == null ? "—" : escapeHtml(row.sample_count), ...(isAgent ? [row.cost_per_task_p50 == null ? "—" : `$${Number(row.cost_per_task_p50).toFixed(4)}`] : []), price ? `${fmtPrice(price.input_price_per_m)} in / ${fmtPrice(price.output_price_per_m)} out` : "—", row.source_url ? link(row.source_url, row.source || "Source") : escapeHtml(row.source || "—"), escapeHtml(row.published_at || "—")];
   }));
 }

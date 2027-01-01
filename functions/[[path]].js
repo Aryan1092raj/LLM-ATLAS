@@ -1,11 +1,14 @@
 import { buildCatalog } from '../src/lib/catalog';
-import { breadcrumbJson, dataNote, describePage, escapeHtml } from '../src/lib/seo';
+import { breadcrumbJson, canonicalUrlTag, dataNote, describePage, escapeHtml } from '../src/lib/seo';
+import { applyLivePrices } from '../src/lib/livePrices';
+import { getLivePrices } from './lib/livePrices';
 
 /**
  * Serves every page with its own title, description and readable HTML inside #root,
  * so search engines see the content without running JavaScript. React replaces it on load.
  */
-export async function onRequest({ request, env }) {
+export async function onRequest(context) {
+  const { request, env } = context;
   const url = new URL(request.url);
 
   // App routes can contain dots too: /model/openai/gpt-5.1
@@ -21,10 +24,32 @@ export async function onRequest({ request, env }) {
   const shell = await env.ASSETS.fetch(new Request(new URL('/', url), { method: request.method === 'HEAD' ? 'HEAD' : 'GET' }));
   if (!shell.ok) return shell;
 
-  const catalog = await loadCatalog(env, url);
+  let catalog = await loadCatalog(env, url);
+  let pricesFetchedAt = null;
+  if (catalog) {
+    const controller = new AbortController();
+    let timeout;
+    try {
+      const liveResponse = await Promise.race([
+        getLivePrices(request.url, { cache: caches.default, waitUntil: (promise) => context.waitUntil(promise), fetcher: (input) => fetch(input, { signal: controller.signal }) }),
+        new Promise((resolve) => { timeout = setTimeout(() => { controller.abort(); resolve(null); }, 2000); })
+      ]);
+      if (liveResponse?.ok) {
+        const live = await liveResponse.json();
+        if (live.prices) {
+          catalog = { ...buildCatalog(applyLivePrices(catalog.data, live.prices, live.fetched_at)), measurements: catalog.measurements };
+          pricesFetchedAt = live.fetched_at || null;
+        }
+      }
+    } catch (err) {
+      console.error('live prices unavailable', err);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
   const page = describePage(url.pathname, catalog);
   const text = page.body();
-  const body = text && text + dataNote(page, catalog);
+  const body = text && text + dataNote(page, catalog, pricesFetchedAt);
   const content = (value) => ({ element: (el) => { el.setAttribute('content', value); } });
 
   const html = new HTMLRewriter()
@@ -34,7 +59,8 @@ export async function onRequest({ request, env }) {
     .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', content(page.description))
     .on('head', {
       element: (el) => {
-        el.append(`<meta property="og:url" content="${escapeHtml(url.origin + page.canonical)}">`, { html: true });
+        const canonicalUrl = canonicalUrlTag(url.origin, page);
+        if (canonicalUrl) el.append(canonicalUrl, { html: true });
         if (page.noindex) el.append('<meta name="robots" content="noindex">', { html: true });
         if (page.crumbs) {
           el.append(`<script type="application/ld+json">${breadcrumbJson(url.origin, page.crumbs)}</script>`, { html: true });
@@ -62,13 +88,28 @@ export async function onRequest({ request, env }) {
 // Each deploy starts new isolates, so this never outlives its data.json.
 let cached = null;
 
-async function loadCatalog(env, url) {
-  if (cached) return cached;
+export async function loadCatalog(env, url) {
+  if (cached) {
+    if (cached.measurements == null) cached.measurements = await loadMeasurements(env, url);
+    return cached;
+  }
   try {
-    const [resp, extra] = await Promise.all(['/data.json', '/measurements.json'].map((path) => env.ASSETS.fetch(new URL(path, url))));
-    if (resp.ok) cached = { ...buildCatalog(await resp.json()), measurements: extra.ok ? await extra.json() : null };
+    const [resp, measurements] = await Promise.all([
+      env.ASSETS.fetch(new URL('/data.json', url)),
+      loadMeasurements(env, url)
+    ]);
+    if (resp.ok) cached = { ...buildCatalog(await resp.json()), measurements };
   } catch (err) {
     console.error('data.json could not be read', err);
   }
   return cached;
+}
+
+async function loadMeasurements(env, url) {
+  try {
+    const response = await env.ASSETS.fetch(new URL('/measurements.json', url));
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
 }
