@@ -15,7 +15,7 @@
 .calc__preset small { font-size: 0.75rem; font-weight: 500; opacity: 0.82; }
 .calc__preset:focus-visible { outline: 3px solid var(--clay-accent); outline-offset: 3px; }
 .calc__volume, .calc__volume-note { grid-column: 1 / -1; margin: 0; }
-.calc__panel .calc__volume-note { margin-top: calc(-1 * var(--s-3)); }
+.calc__panel .calc__note.calc__volume-note { margin-top: calc(-1 * var(--s-3)); }
 .calc__volume { font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .calc__preset { width: 100%; } }
 .calc__picker { grid-column: 1 / -1; }
