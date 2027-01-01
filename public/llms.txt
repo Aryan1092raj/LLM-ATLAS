@@ -11,11 +11,18 @@ JSON, no key, CORS open. Prices are USD per 1M tokens.
 - [Search](https://llm-atlas.pages.dev/api/v1/models?q=claude&limit=20): matches name, company and alias
 - Filters: `company`, `family` (dense, moe, hybrid_attention_ssm, looped, multimodal, unknown), `disclosure` (open_weight, closed_undisclosed)
 - [Full dataset](https://llm-atlas.pages.dev/data.json): about 1 MB
+- [Model registry](https://llm-atlas.pages.dev/registry.json): wider list of models with sources, tier and task
+- [Architectures API](https://llm-atlas.pages.dev/api/v1/architectures): architecture summary for one model or a paged list
+- [Benchmarks API](https://llm-atlas.pages.dev/api/v1/benchmarks): results for one benchmark or all benchmark names with counts
+- [OpenAPI description](https://llm-atlas.pages.dev/openapi.json): all endpoints and dataset schemas
+- [Full reference](https://llm-atlas.pages.dev/llms-full.txt): datasets, endpoints, field meanings, formulas and known gaps
 
 A price with `"delisted": true` is the last known price of a model the provider no longer offers.
 
 ## Pages
 
+- [Rankings](https://llm-atlas.pages.dev/rankings): overall, coding, math, writing, instruction following, agents and best value
+- [Model registry](https://llm-atlas.pages.dev/models): searchable registry of models and sources
 - [Model finder](https://llm-atlas.pages.dev/finder): best rated models for a monthly budget
 - [Comparisons](https://llm-atlas.pages.dev/compare): model against model on score, price and context
 - [Cost calculator](https://llm-atlas.pages.dev/calculator)

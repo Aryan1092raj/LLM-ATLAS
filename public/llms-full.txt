@@ -1,0 +1,284 @@
+# LLM Atlas — Full Reference
+
+## What this site is
+
+LLM Atlas is a reference site and JSON dataset for large language models. It records API prices, benchmark scores, context windows, architecture specifications, licences and model metadata. Where a value has a source and a date, those are stored with it. Unknown values stay unknown. Benchmark scores are shown raw and are not blended across scales.
+
+Site: https://llm-atlas.pages.dev
+
+The API endpoints require no key and return CORS-open JSON. Prices are in USD per 1M tokens.
+
+## Datasets
+
+### /data.json
+
+The full stored dataset, about 1 MB. It contains only text LLMs. Top-level fields:
+
+- `schema_version`: integer dataset schema version.
+- `last_updated`: ISO 8601 date-time of the last data update.
+- `sources`: `{ primary: [{ name, url }] }` listing the main upstream sources.
+- `families`: list of architecture family ids.
+- `companies`: map of company key to `{ name, image, models }`.
+
+Each model has `id`, `name`, `family`, `confidence`, `disclosure`, `status`, `aliases`, `features`, `architecture_specs`, `benchmarks`, `pricing` and `why`, plus `_added_at` and `_added_from` on discovered models.
+
+- Model ids are unique ignoring case. A merged id remains in `aliases`, so lookups by alias must ignore case.
+- Benchmark rows have `benchmark_name`, `score`, `source`, `source_url` and `fetched_at`. Arena rows may also have `score_lower`, `score_upper`, `sample_count`, `published_at` (YYYY-MM-DD) and `source_revision` (dataset commit sha). `Arena-Agent` rows may also have `cost_per_task_p50` (USD) and `output_tokens_per_task_p50`. Readers must accept rows without the newer optional fields.
+- For Arena rows, `source_url` is the exact parquet URL pinned to `source_revision`.
+- Pricing rows have `provider`, `input_price_per_m`, `output_price_per_m` and usually `fetched_at`. Optional fields are `cache_read_price_per_m`, `cache_write_price_per_m` and `delisted`. `delisted: true` is the last known price of a model the provider no longer offers.
+- `architecture_specs.license` is the real licence id from a source, or `null`. Placeholder values are not used as licences. `"Proprietary (API)"` is kept for closed API models.
+
+### /registry.json
+
+A wider registry of publicly discoverable models, loaded by `/models`. Shape: `{ generated_at, models }`.
+
+Always present on each entry: `id`, `publisher`, `task`, `sources`, `tier`. Keys with unknown values are omitted. Optional keys: `downloads`, `likes`, `created_at` (YYYY-MM-DD), `license`, `base_model`, `relation`, `page`.
+
+- `tier`: `core` (in data.json, or 10,000+ downloads), `emerging` (created in the last 90 days), `community` (has a base model), or `other`. First match wins, except that anything with a base model that is not in data.json is `community`.
+- `relation`: Hugging Face's value: `finetune`, `quantized`, `adapter`, `merge`.
+- `page`: the data.json model id, only when the model has a page on this site.
+
+## APIs
+
+Base URL: https://llm-atlas.pages.dev
+
+### GET /api/v1/models
+
+Example requests:
+
+```bash
+curl "https://llm-atlas.pages.dev/api/v1/models?sort=score&limit=20"
+curl "https://llm-atlas.pages.dev/api/v1/models?id=deepseek/deepseek-r1"
+curl "https://llm-atlas.pages.dev/api/v1/models?q=claude&company=Anthropic&limit=20"
+```
+
+Query parameters:
+
+- `family`: exact architecture family, case-insensitive (`dense`, `moe`, `hybrid_attention_ssm`, `looped`, `multimodal`, `unknown`).
+- `company`: company display name, case-insensitive.
+- `disclosure`: disclosure value, case-insensitive (`open_weight`, `closed_undisclosed`).
+- `id`: exact model id or alias, case-insensitive.
+- `q`: case-insensitive substring match on model name, company and aliases.
+- `sort`: `score` or `price`. `score` sorts by the Arena-ELO headline score, highest first; missing scores count as 0. `price` sorts by the 25% input and 75% output blended price, lowest first; models without a usable price go last.
+- `offset`: non-negative integer, default 0.
+- `limit`: non-negative integer, default 0. 0 or omitted returns all remaining models.
+
+Response:
+
+```json
+{
+  "version": "v1",
+  "total": 0,
+  "count": 0,
+  "last_updated": "2027-01-01T00:00:00Z",
+  "models": []
+}
+```
+
+`total` is the count after filters and before paging. `count` is the number returned. Each model has `id`, `name`, `aliases`, `company`, `family`, `disclosure`, `confidence` (defaults to `undisclosed`), `architecture_specs`, `benchmarks` and `pricing`. On an error the API returns HTTP 500 with `{ "error": "..." }`.
+
+### GET /api/v1/live-prices
+
+Example request:
+
+```bash
+curl "https://llm-atlas.pages.dev/api/v1/live-prices"
+```
+
+Response:
+
+```json
+{
+  "fetched_at": "2027-01-01T00:00:00Z",
+  "prices": {
+    "openai/gpt-4o": [2.5, 10, 128000]
+  }
+}
+```
+
+`fetched_at` is the UTC time the prices were fetched from OpenRouter. Successful responses are cached at the edge for one hour. `prices` maps a lowercased model id to `[input_per_m, output_per_m, context_window]`; `context_window` is an integer or `null`. OpenRouter entries with a negative price (varies by routed model) are skipped. Where OpenRouter provides a Hugging Face id, that id is added as an alias key, then OpenRouter ids take precedence. On failure the API returns HTTP 502 with `{ "error": "..." }`.
+
+### GET /api/v1/architectures
+
+Example requests:
+
+```bash
+curl "https://llm-atlas.pages.dev/api/v1/architectures?model=deepseek/deepseek-r1"
+curl "https://llm-atlas.pages.dev/api/v1/architectures?limit=20&offset=0"
+```
+
+`model` is a model id or alias, matched case-insensitively. With `model`, the response is one architecture object:
+
+```json
+{
+  "model_id": "publisher/model",
+  "family": "moe",
+  "disclosure": "open_weight",
+  "confidence": "verified",
+  "source_url": "https://huggingface.co/publisher/model",
+  "verified_at": "2027-01-01T00:00:00Z",
+  "components": [
+    { "id": "num_hidden_layers", "type": "layers", "label": "Layers" }
+  ],
+  "connections": [["from_id", "to_id"]],
+  "text": ["Plain-text note about the stored architecture data."]
+}
+```
+
+An unknown model returns HTTP 404 with `{ "error": "..." }`. Without `model`, the response is paged:
+
+```json
+{
+  "version": "v1",
+  "total": 0,
+  "count": 0,
+  "models": []
+}
+```
+
+The list uses `limit` and `offset`; both default to 0, and `limit` 0 returns all remaining models. Architecture data comes from stored specifications. Many models have no components or connections when the vendor has not published details; `text` explains what the stored data supports.
+
+### GET /api/v1/benchmarks
+
+Example requests:
+
+```bash
+curl "https://llm-atlas.pages.dev/api/v1/benchmarks"
+curl "https://llm-atlas.pages.dev/api/v1/benchmarks?benchmark=Arena-ELO&limit=20&offset=0"
+```
+
+Without `benchmark`, the response lists names and row counts:
+
+```json
+{
+  "version": "v1",
+  "credit": { "text": "Arena scores: LMArena leaderboard dataset, CC BY 4.0", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" },
+  "benchmarks": [{ "name": "Arena-ELO", "count": 0 }]
+}
+```
+
+With `benchmark`, the response is paged and sorted by score descending:
+
+```json
+{
+  "version": "v1",
+  "benchmark": "Arena-ELO",
+  "credit": { "text": "Arena scores: LMArena leaderboard dataset, CC BY 4.0", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" },
+  "total": 0,
+  "count": 0,
+  "results": [
+    {
+      "model_id": "publisher/model",
+      "name": "Model Name",
+      "score": 1200,
+      "score_lower": 1190,
+      "score_upper": 1210,
+      "sample_count": 1000,
+      "published_at": "2027-01-01",
+      "source": "lmarena-hf",
+      "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet"
+    }
+  ]
+}
+```
+
+`limit` defaults to 100; `offset` defaults to 0. `score_lower`, `score_upper`, `sample_count`, `published_at` and `source_url` are optional or `null` when absent. `sample_count` is votes for text boards and sessions for the agent board. On an error the API returns HTTP 500 with `{ "error": "..." }`.
+
+### GET /openapi.json
+
+OpenAPI 3.1.0 description of all endpoints, datasets and shared schemas.
+
+## Field meanings
+
+- `family`: one of the architecture families below. `unknown` means the design has not been confirmed from a source.
+- `disclosure`: `open_weight` when the model has open weights with published configuration, or `closed_undisclosed` when the design is not published.
+- `confidence`: `verified` for specs read from a model config, `reported` for a published non-OpenRouter source, `undisclosed` otherwise.
+- `architecture_specs`: parameters total/active, attention type, layer count, context window, licence, source URL and fetch date. Missing values are `null`.
+- Benchmark `score` is the published value on that benchmark's own scale. `score_lower` and `score_upper` are the published interval bounds on Arena boards. `published_at` is the leaderboard publish date. `cost_per_task_p50` and `output_tokens_per_task_p50` are median Arena-Agent values.
+- Pricing `input_price_per_m` and `output_price_per_m` are USD per 1M tokens. `cache_read_price_per_m` and `cache_write_price_per_m` are optional. Pages display the first stored price row.
+- Registry `tier`, `relation` and `page` follow the rules in the dataset section above.
+
+## Architecture families
+
+- `dense`: every parameter runs for every token. A standard transformer stack with attention and an MLP block.
+- `moe`: mixture of experts. Many expert MLPs with a router that selects a few experts per token; total parameters can be much larger than active parameters.
+- `hybrid_attention_ssm`: attention layers interleaved with state-space model layers, usually for long-context cost scaling.
+- `looped`: the same block or blocks run multiple times per forward pass, so effective depth exceeds unique parameter count.
+- `multimodal`: a text backbone with adapters for non-text inputs such as image, audio or video.
+- `unknown`: architecture unconfirmed, including closed models whose vendor has not published the design.
+
+## Scores and intervals
+
+Scores are stored raw and are never blended across benchmark families. Different benchmarks use different scales.
+
+- `Arena-ELO` is the overall text Arena board. Specialised text boards are `Arena-ELO-Coding`, `Arena-ELO-Math`, `Arena-ELO-Creative-Writing` and `Arena-ELO-Instruction-Following`. Existing stored boards also include `Arena-ELO-Vision` and `Arena-ELO-Webdev`.
+- `Arena-Agent` uses its own scale (small effect sizes, about -0.3 to 0.4) and is never compared with Arena ELO.
+- Open LLM Leaderboard benchmarks include IFEval, BBH, MATH, GPQA, MUSR and MMLU-Pro, each on its own scale.
+- The headline score uses Arena-ELO when present. Other benchmark scores stay on their own scales and are not substituted for Arena ELO.
+
+When both rows on the same Arena board have `score_lower` and `score_upper`, two intervals that do not touch show a clear lead; overlapping intervals show no clear lead. This interval comparison is not a statistical significance test. Rows without intervals remain usable as point scores.
+
+The efficiency score (score divided by active parameters) is removed everywhere. The 25% input, 75% output blended price remains only as a labelled preset.
+
+## Prices and the value frontier
+
+Stored prices in `data.json` update weekly. Live prices from `/api/v1/live-prices` come from OpenRouter and are cached for one hour, so they can differ from the stored row and from the model maker's own price.
+
+Workload cost uses token counts in millions:
+
+`cost = (input - cached) × input_price_per_m + cached × (cache_read_price_per_m or input_price_per_m) + output × output_price_per_m`
+
+`cached` is the part of `input` read from cache, capped at `input`. If no cache read price is published, cached input uses the regular input price. A model with no usable, non-delisted pricing row has no workload cost and is left out of frontier calculations. Models without an Arena-ELO score are also left out.
+
+The value frontier keeps models for which no cheaper model has an equal or higher Arena-ELO score, cheapest first. `/rankings/value` uses the default workload of 10M input and 2M output tokens a month.
+
+## Sources and credits
+
+- LMArena leaderboard dataset on Hugging Face (`lmarena-ai/leaderboard-dataset`), CC BY 4.0. Arena scores carry the credit "Arena scores: LMArena leaderboard dataset, CC BY 4.0", linked to https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset.
+- OpenRouter API: live prices, stored prices, context windows and model catalog.
+- Hugging Face Hub: model metadata, config files, downloads, likes, base models and licences.
+- Hugging Face Open LLM Leaderboard: IFEval, BBH, MATH, GPQA, MUSR and MMLU-Pro scores.
+- Epoch AI Notable Models: historical compute and release dates as a cross-check.
+- Ollama library: additional registry entries.
+- Model cards and arXiv papers: architecture details not present in a config file, added manually as needed.
+
+The site source code is MIT licensed. No single licence is asserted for the combined dataset; upstream sources keep their own terms and licences.
+
+## Update schedule
+
+The weekly data job on GitHub Actions fetches new models, benchmark scores and metadata, then commits `public/data.json` (and `public/registry.json` where used) only when data changed. When a source fails, its last good values stay in the dataset and the run is marked failed. Live prices update hourly through `/api/v1/live-prices` with no CI job.
+
+## Known gaps
+
+- Latency and throughput are not measured.
+- Models released before 2023 are not tracked.
+- Fine-tunes and quantizations are filtered from the primary list; they are recorded as aliases or base-model links where possible.
+- Looped and hybrid attention/SSM families are sparse in the dataset.
+- Closed-model parameter counts stay `null` unless the vendor confirms a number. No leaks or estimates are used.
+- Many open or local models have no hosted API price and are excluded from value-frontier calculations.
+- Older Arena rows may have no interval bounds; they remain usable as point scores.
+- Architecture details are missing for many closed models. Unknown values are not filled by estimates.
+- Scores from different benchmark families are not comparable. Arena-Agent is a separate scale.
+
+## Important pages
+
+- https://llm-atlas.pages.dev/ — home and model browser
+- https://llm-atlas.pages.dev/models — searchable model registry
+- https://llm-atlas.pages.dev/rankings — rankings index
+- https://llm-atlas.pages.dev/rankings/overall — Arena-ELO overall
+- https://llm-atlas.pages.dev/rankings/coding — coding prompts
+- https://llm-atlas.pages.dev/rankings/math — math prompts
+- https://llm-atlas.pages.dev/rankings/creative-writing — creative writing prompts
+- https://llm-atlas.pages.dev/rankings/instruction-following — instruction following prompts
+- https://llm-atlas.pages.dev/rankings/agents — agent tasks, separate scale
+- https://llm-atlas.pages.dev/rankings/value — cost and score frontier
+- https://llm-atlas.pages.dev/families — architecture families
+- https://llm-atlas.pages.dev/methodology — sources and formulas
+- https://llm-atlas.pages.dev/compare — side-by-side comparisons
+- https://llm-atlas.pages.dev/calculator — API cost calculator
+- https://llm-atlas.pages.dev/finder — models by monthly budget
+- https://llm-atlas.pages.dev/explore — price, score and context map
+- https://llm-atlas.pages.dev/timeline — release timeline
+- https://llm-atlas.pages.dev/changelog — data changes
+- https://llm-atlas.pages.dev/sitemap.xml — sitemap
+- https://llm-atlas.pages.dev/feed.xml — RSS feed of new models
