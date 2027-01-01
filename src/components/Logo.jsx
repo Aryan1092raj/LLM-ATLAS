@@ -1,8 +1,7 @@
 import React from "react";
 
 /**
- * Brand mark — renders the favicon asset as an <img>.
- * Same file as the browser-tab icon. Sized via the `size` prop.
+ * Brand mark: a small copy of the browser-tab icon. Sized via the `size` prop.
  */
 export default function Logo({ size = 36, withShadow = true, title = "LLM Atlas" }) {
   const style = withShadow
@@ -13,7 +12,7 @@ export default function Logo({ size = 36, withShadow = true, title = "LLM Atlas"
     : {};
   return (
     <img
-      src={`${process.env.PUBLIC_URL}/favicon-96x96.png`}
+      src={`${process.env.PUBLIC_URL}/images/logo-72.webp`}
       alt={title}
       width={size}
       height={size}

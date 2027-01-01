@@ -1,4 +1,4 @@
-import React, { useContext, useMemo } from "react";
+import React, { useContext, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
@@ -7,12 +7,16 @@ import {
   fmtContext,
   fmtPrice,
   familyLabel,
-  efficiencyScore,
+  BLEND_LABEL,
+  fmtInterval,
+  priceSource,
+  radarBenchmarks,
   pickHeadlineBenchmark,
   blendedCost,
   disclosureLabel,
   fmtScore
 } from "../lib/format";
+import { compareIntervals, rankModels } from "../lib/rankings";
 import { comparePair, findPair, pairPath, topPairs } from "../lib/compare";
 import ModelBrowser from "../components/ModelBrowser";
 import ModelIcon from "../components/ModelIcon";
@@ -21,38 +25,34 @@ import LayerTowers from "../components/LayerTowers";
 import BenchmarkRadar from "../components/BenchmarkRadar";
 import CostBarChart from "../components/CostBarChart";
 import ValueFrontierChart from "../components/ValueFrontierChart";
-import EfficiencyScoreCard from "../components/EfficiencyScoreCard";
 import "./ComparePage.css";
 
 const MAX_SLOTS = 4;
 
 export default function ComparePage() {
-  const { allModels } = useContext(DataContext);
+  const { allModels, findModel } = useContext(DataContext);
   const [params] = useSearchParams();
   const { pair: pairText } = useParams();
   const navigate = useNavigate();
   const pair = useMemo(() => pairText && findPair(pairText, allModels), [pairText, allModels]);
   const ids = useMemo(
-    () => (pair ? pair.map((m) => m.id) : params.get("ids")?.split(",").filter(Boolean) ?? []),
-    [pair, params]
+    () => {
+      // An old link can hold an id that is now an alias.
+      const models = pair || (params.get("ids")?.split(",") ?? []).map(findModel).filter(Boolean);
+      return [...new Set(models.map((m) => m.id))];
+    },
+    [pair, params, findModel]
   );
 
   useRevealLive([ids.join(",")]);
 
   const selected = useMemo(
-    () => ids.map((id) => allModels.find((m) => m.id === id)).filter(Boolean),
-    [ids, allModels]
+    () => ids.map(findModel),
+    [ids, findModel]
   );
 
   const frontier = useMemo(() => valueFrontier(allModels), [allModels]);
-
-  const efficiencyRanked = useMemo(() => {
-    const scored = selected
-      .map((m) => ({ m, e: efficiencyScore(m) }))
-      .filter((x) => x.e != null)
-      .sort((a, b) => b.e - a.e);
-    return scored.map((x) => x.m);
-  }, [selected]);
+  const ties = useMemo(() => findTies(selected), [selected]);
 
   const updateIds = (next) => {
     const query = new URLSearchParams(params);
@@ -117,6 +117,7 @@ export default function ComparePage() {
                 );
               })}
             </div>
+            <CopyLink key={ids.join(",")} path={pair ? pairPath(...pair, allModels) : `/compare?ids=${selected.map((m) => encodeURIComponent(m.id)).join(",")}`} />
           </div>
 
           {selected.some((m) => m.disclosure === "open_weight") && (
@@ -144,25 +145,11 @@ export default function ComparePage() {
           </section>
           )}
 
-          {efficiencyRanked.length > 0 && (
-          <section className="compare-section fx-rise" aria-labelledby="es-head">
-            <h2 id="es-head" className="compare-section__title">Efficiency score</h2>
-            <p className="compare-section__lede">
-              benchmark score ÷ active parameters (in billions). Rewards sparse / efficient designs, not brute-force scale.
-            </p>
-            <div className="compare-efficiency">
-              {efficiencyRanked.map((m, i) => (
-                <EfficiencyScoreCard key={m.id} model={m} rank={i} total={efficiencyRanked.length} />
-              ))}
-            </div>
-          </section>
-          )}
-
-          {unionBenchmarks(selected).length >= 3 && (
+          {radarBenchmarks(selected).length >= 3 && (
           <section className="compare-section fx-rise" aria-labelledby="bench-head">
             <h2 id="bench-head" className="compare-section__title">Benchmarks</h2>
             <p className="compare-section__lede">
-              Raw benchmark scores, each scaled to the best one in this selection.
+              Raw benchmark scores, each scaled to the best one in this selection. Arena category and agent boards are in the table below.
             </p>
             <BenchmarkRadar models={selected} />
           </section>
@@ -189,6 +176,11 @@ export default function ComparePage() {
             <p className="compare-section__lede">
               Every published field, no normalization. Numbers come straight from the source.
             </p>
+            {ties.map(({ name, leader, others }) => (
+              <p key={name} className="compare-section__lede">
+                {name}: no clear lead between {[leader, ...others].map((m) => m.name).join(", ")}. Their published intervals overlap.
+              </p>
+            ))}
             <CompareTable models={selected} frontier={frontier} />
           </section>
         </>
@@ -213,12 +205,42 @@ export default function ComparePage() {
         <h2 style={{ marginBottom: 12 }}>Top models head to head</h2>
         <div className="compare-pairs">
           {topPairs(allModels).slice(0, 12).map(([a, b]) => (
-            <Link key={pairPath(a, b)} className="chip" to={pairPath(a, b)}>{a.name} vs {b.name}</Link>
+            <Link key={pairPath(a, b, allModels)} className="chip" to={pairPath(a, b, allModels)}>{a.name} vs {b.name}</Link>
           ))}
         </div>
       </section>
     </div>
   );
+}
+
+function CopyLink({ path }) {
+  const [message, setMessage] = useState("");
+  const copy = async () => {
+    const url = window.location.origin + path;
+    try {
+      await navigator.clipboard.writeText(url);
+      setMessage("Link copied.");
+    } catch {
+      setMessage(`Copying is blocked here. The link is ${url}`);
+    }
+  };
+  return (
+    <div className="compare-copy">
+      <button type="button" className="btn" onClick={copy}>Copy link</button>
+      <span role="status">{message}</span>
+    </div>
+  );
+}
+
+/** Boards where the best model's interval overlaps with others in the selection: [{ name, leader, others }]. */
+function findTies(models) {
+  return unionBenchmarks(models)
+    .map((name) => {
+      const [top, ...rest] = rankModels(models, name);
+      const others = rest.filter((r) => compareIntervals(top.row, r.row) === "overlap").map((r) => r.model);
+      return { name, leader: top?.model, others };
+    })
+    .filter((tie) => tie.others.length);
 }
 
 function CompareTable({ models, frontier }) {
@@ -266,17 +288,10 @@ function CompareTable({ models, frontier }) {
           </tr>
           <tr>
             <td>License</td>
-            {models.map((m) => <td key={m.id} style={{ fontSize: "0.85rem", color: "var(--clay-ink-soft)" }}>{m.architecture_specs?.license ?? "—"}</td>)}
+            {models.map((m) => <td key={m.id} style={{ fontSize: "0.85rem", color: "var(--clay-ink-soft)" }}>{m.architecture_specs?.license || "Not stated"}</td>)}
           </tr>
 
           <tr className="row-label"><td>Derived metrics</td>{models.map((m) => <td key={m.id}></td>)}</tr>
-          <tr>
-            <td>Efficiency score</td>
-            {models.map((m) => {
-              const e = efficiencyScore(m);
-              return <td key={m.id} style={{ fontFamily: "var(--font-mono)", fontWeight: 700 }}>{e != null ? e.toFixed(3) : "—"}</td>;
-            })}
-          </tr>
           <tr>
             <td>Headline score</td>
             {models.map((m) => {
@@ -306,11 +321,15 @@ function CompareTable({ models, frontier }) {
             {models.map((m) => <td key={m.id} style={{ fontFamily: "var(--font-mono)" }}>{m.pricing?.[0] ? fmtPrice(m.pricing[0].output_price_per_m) : "—"}</td>)}
           </tr>
           <tr>
-            <td>Blended (25/75)</td>
+            <td>Blended ({BLEND_LABEL})</td>
             {models.map((m) => {
               const c = blendedCost(m);
               return <td key={m.id} style={{ fontFamily: "var(--font-mono)", fontWeight: 700 }}>{c != null ? `$${c.toFixed(3)}` : "—"}</td>;
             })}
+          </tr>
+          <tr>
+            <td>Price source</td>
+            {models.map((m) => <td key={m.id} className="compare-table__note">{priceSource(m.pricing?.[0])}</td>)}
           </tr>
 
           <tr className="row-label"><td>Benchmarks (raw)</td>{models.map((m) => <td key={m.id}></td>)}</tr>
@@ -322,6 +341,7 @@ function CompareTable({ models, frontier }) {
                 return (
                   <td key={m.id} style={{ fontFamily: "var(--font-mono)", fontWeight: 600 }}>
                     {b ? fmtScore(b.score, bn) : <span style={{ color: "var(--clay-ink-faint)" }}>—</span>}
+                    {fmtInterval(b) && <small className="compare-table__note">{fmtInterval(b)}</small>}
                   </td>
                 );
               })}

@@ -8,7 +8,7 @@ import BenchmarksTable from "../components/BenchmarksTable";
 import PricingCard from "../components/PricingCard";
 import { StatusChip, FamilyChip, DisclosureChip } from "../components/ModelCard";
 import ModelIcon from "../components/ModelIcon";
-import { efficiencyScore, pickHeadlineBenchmark, blendedCost } from "../lib/format";
+import { BLEND_LABEL, pickHeadlineBenchmark, blendedCost } from "../lib/format";
 import getDiagramComponent, { hasOwnDiagram } from "../architectures/DiagramRegistry";
 import "./ModelDetailPage.css";
 
@@ -36,7 +36,6 @@ export default function ModelDetailPage() {
     );
   }
 
-  const eff = efficiencyScore(model);
   const quality = pickHeadlineBenchmark(model.benchmarks || []);
   const cost = blendedCost(model);
 
@@ -99,9 +98,8 @@ export default function ModelDetailPage() {
         <aside className="model-detail__sidebar fx-reveal">
           <section className="clay clay--sm" style={{ padding: 20 }}>
             <h3>Derived metrics</h3>
-            <Metric label="Efficiency score" value={eff != null ? eff.toFixed(3) : "—"} hint="benchmark ÷ active params (B)" />
             <Metric label="Headline score" value={quality != null ? Math.round(quality) : "—"} hint="Arena ELO if available, else best" />
-            <Metric label="Blended cost" value={cost != null ? `$${cost.toFixed(3)}/M` : "—"} hint="25% in + 75% out" />
+            <Metric label="Blended cost" value={cost != null ? `$${cost.toFixed(3)}/M` : "—"} hint={BLEND_LABEL} />
           </section>
 
           {model.features && Object.keys(model.features).length > 0 && (

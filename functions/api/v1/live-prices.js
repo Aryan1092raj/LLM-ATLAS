@@ -24,7 +24,7 @@ export async function onRequest(context) {
       if (m.hugging_face_id && !m.id.includes(':')) byHuggingFaceId[m.hugging_face_id.toLowerCase()] ??= live;
     }
 
-    const response = new Response(JSON.stringify({ prices: { ...byHuggingFaceId, ...prices } }), {
+    const response = new Response(JSON.stringify({ fetched_at: new Date().toISOString(), prices: { ...byHuggingFaceId, ...prices } }), {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Access-Control-Allow-Origin': '*',

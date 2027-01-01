@@ -184,6 +184,9 @@
   animation: fx-grow 700ms var(--ease-clay) 200ms both;
 }
 
+.bench-table__note { color: var(--clay-ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bench-table__fetched { display: block; margin-top: 2px; color: var(--clay-ink-faint); white-space: nowrap; }
+
 .bench-empty {
   padding: var(--s-6);
   text-align: center;
@@ -220,6 +223,7 @@
   font-family: var(--font-mono); font-weight: 800; font-size: 1.4rem;
   color: var(--clay-ink);
 }
+.pricing-card__value--text { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--clay-ink-soft); }
 .pricing-card__unit { font-size: 0.75rem; color: var(--clay-ink-soft); font-family: var(--font-sans); margin-left: 4px; font-weight: 600; }
 
 /* --- CompareTable ------------------------------------------------- */

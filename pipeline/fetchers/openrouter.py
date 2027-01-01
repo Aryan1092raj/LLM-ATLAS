@@ -44,6 +44,8 @@ def normalize(model: dict, now: str) -> dict:
     # OpenRouter exposes prices as USD per token; convert to USD per 1M tokens.
     p_in = _to_per_million(pricing.get("prompt"))
     p_out = _to_per_million(pricing.get("completion"))
+    p_cache_read = _to_per_million(pricing.get("input_cache_read"))
+    p_cache_write = _to_per_million(pricing.get("input_cache_write"))
     arch = model.get("architecture") or {}
     return {
         "id": model.get("id") or model.get("slug"),
@@ -52,6 +54,8 @@ def normalize(model: dict, now: str) -> dict:
         "modality": arch.get("input_modalities"),
         "pricing_prompt_per_m": p_in,
         "pricing_completion_per_m": p_out,
+        "cache_read_price_per_m": p_cache_read,
+        "cache_write_price_per_m": p_cache_write,
         "provider": "openrouter",
         "raw": {
             "id": model.get("id"),
@@ -82,7 +86,15 @@ def fetch() -> list[dict]:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     payload = fetch_json(URL)
     models = payload.get("data", payload) if isinstance(payload, dict) else payload
-    return [normalize(m, now) for m in (models or [])]
+    def has_text_output(model: dict) -> bool:
+        arch = model.get("architecture") or {}
+        outputs = arch.get("output_modalities")
+        if outputs is not None:
+            return "text" in outputs
+        modality = arch.get("modality")
+        return bool(modality) and "text" in modality.split("->")[-1]
+
+    return [normalize(m, now) for m in (models or []) if has_text_output(m)]
 
 
 def main() -> int:
@@ -90,6 +102,8 @@ def main() -> int:
     stats = RunStats(source="openrouter")
     try:
         records = fetch()
+        if not records:
+            raise RuntimeError("OpenRouter returned no text models")
         path = raw_snapshot_path("openrouter")
         from lib import write_json
         write_json(path, records)

@@ -1,5 +1,5 @@
 import React from "react";
-import { fmtPrice, fmtDate } from "../lib/format";
+import { fmtPrice, priceSource } from "../lib/format";
 
 export default function PricingCard({ pricing }) {
   if (!pricing || pricing.length === 0) {
@@ -16,28 +16,27 @@ export default function PricingCard({ pricing }) {
     <div className="fx-stagger" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {pricing.map((p, i) => (
         <div key={i} className="pricing-card">
+          <Price label="Input" price={p.input_price_per_m} />
+          <Price label="Output" price={p.output_price_per_m} />
+          <Price label="Cache read" price={p.cache_read_price_per_m} />
+          <Price label="Cache write" price={p.cache_write_price_per_m} />
           <div className="pricing-card__col">
-            <div className="pricing-card__label">Input</div>
-            <div className="pricing-card__value">{fmtPrice(p.input_price_per_m)}<span className="pricing-card__unit">/M tok</span></div>
-          </div>
-          <div className="pricing-card__col">
-            <div className="pricing-card__label">Output</div>
-            <div className="pricing-card__value">{fmtPrice(p.output_price_per_m)}<span className="pricing-card__unit">/M tok</span></div>
-          </div>
-          <div className="pricing-card__col">
-            <div className="pricing-card__label">Provider</div>
-            <div className="pricing-card__value" style={{ fontSize: "1rem", fontFamily: "var(--font-sans)", textTransform: "capitalize" }}>
-              {p.provider}
-            </div>
-          </div>
-          <div className="pricing-card__col">
-            <div className="pricing-card__label">{p.delisted ? "No longer listed, last price" : "Price as of"}</div>
-            <div className="pricing-card__value" style={{ fontSize: "0.95rem", fontFamily: "var(--font-sans)", fontWeight: 600, color: "var(--clay-ink-soft)" }}>
-              {fmtDate(p.fetched_at)}
-            </div>
+            <div className="pricing-card__label">{p.delisted ? "No longer listed, last price" : "Price source"}</div>
+            <div className="pricing-card__value pricing-card__value--text">{priceSource(p)}</div>
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+function Price({ label, price }) {
+  return (
+    <div className="pricing-card__col">
+      <div className="pricing-card__label">{label}</div>
+      {price == null
+        ? <div className="pricing-card__value pricing-card__value--text">Not published</div>
+        : <div className="pricing-card__value">{fmtPrice(price)}<span className="pricing-card__unit">/M tok</span></div>}
     </div>
   );
 }

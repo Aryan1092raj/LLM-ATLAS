@@ -11,8 +11,10 @@ export function buildCatalog(data) {
   const allModels = companies.flatMap((c) =>
     c.models.map((m) => ({ ...m, companyKey: c.key, companyName: c.name, companyImage: c.image }))
   );
-  const findModel = (idOrName) =>
-    allModels.find((m) => m.id === idOrName || m.name === idOrName || (m.aliases || []).includes(idOrName));
+  const findModel = (idOrName) => {
+    const query = String(idOrName || "").toLowerCase();
+    return allModels.find((m) => m.id.toLowerCase() === query) || allModels.find((m) => [m.id, m.name, ...(m.aliases || [])].some((value) => String(value).toLowerCase() === query));
+  };
   return { data, companies, allModels, findModel };
 }
 

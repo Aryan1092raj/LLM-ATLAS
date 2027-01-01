@@ -65,21 +65,17 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.compare-efficiency {
-  display: grid;
-  gap: var(--s-4);
-  grid-template-columns: minmax(0, 1fr);
-}
-
 @media (min-width: 720px) {
   .compare-diagrams { grid-template-columns: repeat(2, 1fr); }
-  .compare-efficiency { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 1100px) {
   .compare-diagrams { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .compare-efficiency { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
+
+.compare-copy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); color: var(--clay-ink-soft); font-size: 0.9rem; overflow-wrap: anywhere; }
+.compare-table__note { display: block; color: var(--clay-ink-soft); font: 500 0.82rem var(--font-sans); }
+td.compare-table__note { display: table-cell; }
 
 /* ----- Existing table preservation ------------------------------------- */
 

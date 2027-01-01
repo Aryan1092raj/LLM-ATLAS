@@ -16,6 +16,18 @@ import re
 from typing import Optional
 
 
+PUBLISHER_ALIASES = {"zai-org": "z-ai"}
+
+
+def canonical_id(model_id: str) -> str:
+    """Return the explicit publisher and case canonical form for a model id."""
+    value = (model_id or "").strip().lower()
+    if "/" not in value:
+        return value
+    publisher, name = value.split("/", 1)
+    return f"{PUBLISHER_ALIASES.get(publisher, publisher)}/{name}"
+
+
 # ---------------------------------------------------------------------------
 # Name normalization
 # ---------------------------------------------------------------------------

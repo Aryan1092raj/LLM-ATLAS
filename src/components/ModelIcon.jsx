@@ -2,16 +2,16 @@ import React from "react";
 
 const COMPANY_LOGOS = {
   openai: "gpt.png",
-  anthropic: "cluade.jpeg",
-  google: "google.webp",
-  "google-open": "google.webp",
-  meta: "meta.png",
+  anthropic: "claude-128.webp",
+  google: "google-128.webp",
+  "google-open": "google-128.webp",
+  meta: "meta-128.webp",
   deepseek: "deepseek.png",
   qwen: "qwen1.png",
   falcon: "falcon.jpeg"
 };
 // Wide files with the mark in the middle: crop them to a square.
-const CROPPED = new Set(["google.webp", "deepseek.png"]);
+const CROPPED = new Set(["deepseek.png"]);
 
 /** Company logo, or the company's initial when there is no logo file. */
 export default function ModelIcon({ model, size = 48 }) {

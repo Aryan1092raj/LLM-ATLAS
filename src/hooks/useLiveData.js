@@ -8,6 +8,7 @@ const REFRESH_MS = 60 * 60 * 1000;
 export function useLiveData() {
   const [base, setBase] = useState(null);
   const [prices, setPrices] = useState(null);
+  const [pricesFetchedAt, setPricesFetchedAt] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -32,7 +33,12 @@ export function useLiveData() {
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           return r.json();
         })
-        .then((d) => !cancelled && d.prices && setPrices(d.prices))
+        .then((d) => {
+          if (!cancelled && d.prices) {
+            setPrices(d.prices);
+            setPricesFetchedAt(d.fetched_at || null);
+          }
+        })
         .catch((e) => console.warn("Live prices unavailable, showing saved prices:", e.message));
     };
     refreshPrices();
@@ -44,6 +50,6 @@ export function useLiveData() {
     };
   }, []);
 
-  const data = useMemo(() => (base && prices ? applyLivePrices(base, prices) : base), [base, prices]);
+  const data = useMemo(() => (base && prices ? applyLivePrices(base, prices, pricesFetchedAt) : base), [base, prices, pricesFetchedAt]);
   return { data, error, loading };
 }

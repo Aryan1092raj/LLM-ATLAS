@@ -1,7 +1,7 @@
 import React, { useContext, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
-import { blendedCost, fmtPrice, pickHeadlineBenchmark } from "../lib/format";
+import { BLEND_LABEL, blendedCost, fmtPrice, pickHeadlineBenchmark } from "../lib/format";
 import CountUp from "../components/CountUp";
 import ModelBrowser from "../components/ModelBrowser";
 import ModelCard from "../components/ModelCard";
@@ -25,7 +25,7 @@ function buildShortlists(models) {
     { title: "Top rated", hint: "Arena ELO", rows: rated, show: showScore },
     {
       title: "Best value",
-      hint: `Blended $/M, within ${VALUE_SCORE_RANGE} ELO of the top`,
+      hint: `Blended $/M (${BLEND_LABEL}), within ${VALUE_SCORE_RANGE} ELO of the top. Prices come from OpenRouter.`,
       rows: rated
         .filter((r) => r.cost != null && r.score >= rated[0].score - VALUE_SCORE_RANGE)
         .sort((a, b) => a.cost - b.cost),
@@ -59,18 +59,20 @@ export default function HomePage() {
     <div className="fx-fade">
       <section className="hero">
         <div className="hero__inner">
-          <h1>Every LLM, explained honestly.</h1>
+          <h1>Find the right LLM for your workload</h1>
           <p className="lead">
-            Prices, Arena scores and context windows for {allModels.length} models.
-            Every number has a source.
+            Compare prices, Arena scores and context windows for {allModels.length} models.
           </p>
+          <div className="hero__cta">
+            <Link to="/compare" className="btn btn--accent">Compare models</Link>
+            <Link to="/calculator" className="btn">Estimate my cost</Link>
+          </div>
           <form className="hero__search" role="search" onSubmit={search}>
             <input className="field" type="search" name="q" placeholder="Model or company" aria-label="Search models" />
-            <button type="submit" className="btn btn--accent">Search</button>
+            <button type="submit" className="btn">Search</button>
           </form>
           <div className="hero__cta">
             <Link to="/finder" className="link-btn">Find one for my budget</Link>
-            <Link to="/compare" className="link-btn">Compare models</Link>
             <Link to="/explore" className="link-btn">Explore in 3D</Link>
           </div>
         </div>

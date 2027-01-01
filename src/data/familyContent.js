@@ -43,7 +43,7 @@ export const FAMILY_CONTENT = {
     summary:
       "An MoE model replaces the dense MLP block with N parallel expert MLPs and a learned router that picks the top-k (typically 2 or 8 out of 8 to 256) per token. Total parameter count can be huge, but active parameters per token stays small, so per-token FLOPs scale with active params, not total. The result: a 671B-total / 37B-active model can match a much larger dense model on benchmarks while costing roughly like a 37B.",
     whyItMatters:
-      "Sparse activation is the single biggest lever in modern LLM cost. The active-params denominator in our Efficiency Score is what makes MoE models dominate that metric — Mixtral 8x7B famously beat Llama 2 70B on most benchmarks at a fraction of the active compute, and DeepSeek-V3 (671B total / 37B active) extended this to the frontier tier. The trade-off is VRAM: all experts must be resident in memory even though only a few fire per token, so MoE shines for hosted inference and is painful for local self-hosting unless you have multiple high-VRAM accelerators.",
+      "Sparse activation is the single biggest lever in modern LLM cost. Mixtral 8x7B famously beat Llama 2 70B on most benchmarks at a fraction of the active compute, and DeepSeek-V3 (671B total / 37B active) extended this to the frontier tier. The trade-off is VRAM: all experts must be resident in memory even though only a few fire per token, so MoE shines for hosted inference and is painful for local self-hosting unless you have multiple high-VRAM accelerators.",
     pros: [
       "Best active-params-per-quality ratio on the value frontier",
       "Capacity scales with total params, cost scales with active params — decoupled",

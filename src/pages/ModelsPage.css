@@ -1,0 +1,14 @@
+.models__message { margin-top: var(--s-4); }
+.models__message .btn { margin-top: var(--s-3); }
+
+.models-table td:first-child { min-width: 200px; overflow-wrap: anywhere; }
+.models-table :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { text-align: left; }
+.models-table__plain { font-weight: 700; }
+
+.models-pages { display: flex; align-items: center; justify-content: center; gap: var(--s-4); margin: var(--s-5) 0; }
+
+.hub-search { margin-top: var(--s-4); }
+.hub-search__list { margin: var(--s-2) 0 0; padding: 0 var(--s-4); list-style: none; }
+.hub-search__list li { padding: 10px 0; overflow-wrap: anywhere; }
+.hub-search__list li + li { border-top: 1px solid var(--clay-line); }
+.hub-search__list small { display: block; color: var(--clay-ink-soft); }

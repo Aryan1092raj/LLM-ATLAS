@@ -1,0 +1,19 @@
+.rank-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--s-4);
+  margin: var(--s-5) 0;
+  padding: 0;
+  list-style: none;
+}
+.rank-index__card { display: grid; gap: 6px; height: 100%; align-content: start; padding: var(--s-5); }
+.rank-index__card span { color: var(--clay-ink-soft); font-size: 0.9rem; }
+
+.rank-explain { max-width: 75ch; margin: var(--s-4) 0 0; }
+.rank-empty { margin-top: var(--s-4); }
+
+.rank-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); }
+.rank-bar__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.rank-table th:nth-child(2), .rank-table td:nth-child(2) { text-align: left; }
+.rank-chip { margin-top: 4px; padding: 2px 8px; font-size: 0.72rem; white-space: nowrap; }
