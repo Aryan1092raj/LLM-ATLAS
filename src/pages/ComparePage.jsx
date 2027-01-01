@@ -30,21 +30,25 @@ import "./ComparePage.css";
 const MAX_SLOTS = 4;
 
 export default function ComparePage() {
-  const { allModels } = useContext(DataContext);
+  const { allModels, findModel } = useContext(DataContext);
   const [params] = useSearchParams();
   const { pair: pairText } = useParams();
   const navigate = useNavigate();
   const pair = useMemo(() => pairText && findPair(pairText, allModels), [pairText, allModels]);
   const ids = useMemo(
-    () => (pair ? pair.map((m) => m.id) : params.get("ids")?.split(",").filter(Boolean) ?? []),
-    [pair, params]
+    () => {
+      // An old link can hold an id that is now an alias.
+      const models = pair || (params.get("ids")?.split(",") ?? []).map(findModel).filter(Boolean);
+      return [...new Set(models.map((m) => m.id))];
+    },
+    [pair, params, findModel]
   );
 
   useRevealLive([ids.join(",")]);
 
   const selected = useMemo(
-    () => ids.map((id) => allModels.find((m) => m.id === id)).filter(Boolean),
-    [ids, allModels]
+    () => ids.map(findModel),
+    [ids, findModel]
   );
 
   const frontier = useMemo(() => valueFrontier(allModels), [allModels]);
@@ -113,7 +117,7 @@ export default function ComparePage() {
                 );
               })}
             </div>
-            <CopyLink key={ids.join(",")} path={pair ? pairPath(...pair) : `/compare?ids=${selected.map((m) => encodeURIComponent(m.id)).join(",")}`} />
+            <CopyLink key={ids.join(",")} path={pair ? pairPath(...pair, allModels) : `/compare?ids=${selected.map((m) => encodeURIComponent(m.id)).join(",")}`} />
           </div>
 
           {selected.some((m) => m.disclosure === "open_weight") && (
@@ -201,7 +205,7 @@ export default function ComparePage() {
         <h2 style={{ marginBottom: 12 }}>Top models head to head</h2>
         <div className="compare-pairs">
           {topPairs(allModels).slice(0, 12).map(([a, b]) => (
-            <Link key={pairPath(a, b)} className="chip" to={pairPath(a, b)}>{a.name} vs {b.name}</Link>
+            <Link key={pairPath(a, b, allModels)} className="chip" to={pairPath(a, b, allModels)}>{a.name} vs {b.name}</Link>
           ))}
         </div>
       </section>

@@ -16,7 +16,7 @@ const context = (m) => m.architecture_specs?.context_window || 0;
 /** Current price, Arena score and context window are all known. */
 const isComparable = (m) => blendedCost(m) != null && pickHeadlineBenchmark(m.benchmarks) != null && context(m) > 0;
 
-export function pairPath(a, b, models = null) {
+export function pairPath(a, b, models) {
   return `/compare/${[modelSlug(a, models), modelSlug(b, models)].sort().map(encodeURIComponent).join("-vs-")}`;
 }
 

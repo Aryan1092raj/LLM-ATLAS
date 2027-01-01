@@ -14,8 +14,8 @@ const attr = (selector, name) => document.head.querySelector(selector)?.getAttri
 
 beforeEach(() => {
   describePage.mockImplementation((path) => PAGES[path]);
-  document.title = "Start";
   document.head.innerHTML = '<meta name="description" content="old"><link rel="canonical" href="https://old.dev/">';
+  document.title = "Start";
 });
 
 test("sets every tag and updates them on navigation", () => {

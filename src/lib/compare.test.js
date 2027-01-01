@@ -27,7 +27,7 @@ const { allModels } = catalog;
 const [big, small, gone] = allModels;
 
 test("a pair has one address in either order", () => {
-  expect(pairPath(big, small)).toBe(pairPath(small, big));
+  expect(pairPath(big, small, [big, small])).toBe(pairPath(small, big, [big, small]));
   for (const path of ["/compare/big-vs-small", "/compare/small-vs-big"]) {
     expect(describePage(path, catalog)).toMatchObject({ status: 200, canonical: "/compare/big-vs-small" });
   }

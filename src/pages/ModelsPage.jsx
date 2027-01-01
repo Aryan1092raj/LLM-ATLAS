@@ -14,7 +14,7 @@ const TIERS = {
   community: "Community version",
   other: "Other"
 };
-const SOURCES = { huggingface: "Hugging Face", openrouter: "OpenRouter" };
+const SOURCES = { huggingface: "Hugging Face", openrouter: "OpenRouter", ollama: "Ollama" };
 const RELATIONS = { finetune: "Fine-tune of", quantized: "Quantized from", adapter: "Adapter for", merge: "Merge of" };
 const SORTS = {
   downloads: ["Most downloads", (m) => m.downloads],

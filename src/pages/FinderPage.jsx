@@ -79,7 +79,7 @@ export default function FinderPage() {
       <p className="calc__note" aria-live="polite">
         {rows.length ? `${rows.length} models fit. Best Arena score first.` : "Nothing fits. Raise the budget or lower the token volume."}
         {rows.length > 1 && (
-          <> <Link className="link-btn" to={pairPath(rows[0].model, rows[1].model)}>Compare the top two</Link></>
+          <> <Link className="link-btn" to={pairPath(rows[0].model, rows[1].model, allModels)}>Compare the top two</Link></>
         )}
       </p>
 
