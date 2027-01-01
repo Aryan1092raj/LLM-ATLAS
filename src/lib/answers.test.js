@@ -40,6 +40,13 @@ test("says when intervals leave no clear winner", () => {
   expect(overlapSentence(ranked)).toBe("The intervals of B overlap it, so there is no clear winner.");
 });
 
+test("ignores hand-entered Arena scores, as the rankings do", () => {
+  const manual = model("Manual", 1300, [0.01, 0.01], { context_window: 3000000 });
+  manual.benchmarks[0].source = "seed/manual";
+  expect(answerFor("/cheapest-llm-api", [...models, manual]).rows.map((r) => r.model.name)).not.toContain("Manual");
+  expect(answerFor("/largest-context-window", [...models, manual]).rows[0].cells[1]).toBe("—");
+});
+
 test("every page copes with no data", () => {
   for (const path of Object.keys(ANSWER_PAGES)) expect(answerFor(path, [])).toBeNull();
 });

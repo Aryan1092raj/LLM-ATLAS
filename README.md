@@ -1,6 +1,6 @@
 # LLM Atlas
 
-[![CI](https://github.com/Google-Developers-Group-IIT-MANDI/LLM-ATLAS/actions/workflows/ci.yml/badge.svg)](https://github.com/Google-Developers-Group-IIT-MANDI/LLM-ATLAS/actions/workflows/ci.yml)
+[![CI](https://github.com/Aryan1092raj/LLM-ATLAS/actions/workflows/ci.yml/badge.svg)](https://github.com/Aryan1092raj/LLM-ATLAS/actions/workflows/ci.yml)
 
 Compare large language models by architecture, benchmark score and price. Every number links to its source, and scores are never blended.
 
