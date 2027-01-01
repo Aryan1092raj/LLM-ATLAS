@@ -1,6 +1,7 @@
 import React, { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { fmtDate } from "../lib/format";
+import HubSearch from "../components/HubSearch";
 import { useQueryState } from "../components/queryState";
 import "./CalculatorPage.css";
 import "./ModelsPage.css";
@@ -111,6 +112,8 @@ function Registry({ models, updated }) {
       .sort((a, b) => (key(b) ?? -1) - (key(a) ?? -1));
   }, [models, task, tier, source, publisher, query, sort]);
 
+  const knownIds = useMemo(() => new Set(models.map((m) => m.id.toLowerCase())), [models]);
+
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, Math.floor(Number(value.page)) || 1));
   const start = (page - 1) * PAGE_SIZE;
@@ -205,6 +208,7 @@ function Registry({ models, updated }) {
           <button type="button" className="btn" disabled={page === pages} onClick={() => goTo(page + 1)}>Next</button>
         </nav>
       )}
+      {query.length > 1 && <HubSearch query={query} knownIds={knownIds} />}
       {updated && <p className="calc__note">List updated {fmtDate(updated)}.</p>}
     </>
   );

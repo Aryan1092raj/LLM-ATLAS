@@ -19,7 +19,7 @@ export default function CalculatorPage() {
   const [requests, setRequests] = useState("");
   const workload = useMemo(() => toWorkload(usage), [usage]);
   const requestCount = toAmount(requests);
-  const [floor, setFloor] = useState(1150);
+  const [floor, setFloor] = useState(0);
   const [search, setSearch] = useState("");
   const [pickedIds, setPickedIds] = useState([]);
   const [shown, setShown] = useState(PAGE_SIZE);
@@ -29,6 +29,8 @@ export default function CalculatorPage() {
       allModels
         .filter((m) => m.pricing?.[0]?.input_price_per_m != null && m.pricing[0].output_price_per_m != null)
         .filter((m) => !m.pricing[0].delisted)
+        // Zero means free or billed another way, such as per song, so there is no token cost to compare.
+        .filter((m) => m.pricing[0].input_price_per_m > 0 || m.pricing[0].output_price_per_m > 0)
         .map((m) => ({ model: m, price: m.pricing[0], score: pickHeadlineBenchmark(m.benchmarks) })),
     [allModels]
   );
@@ -103,7 +105,7 @@ export default function CalculatorPage() {
                   + {model.name}
                 </button>
               ))}
-              {!suggestions.length && <span className="calc__note">No priced model matches “{search}”.</span>}
+              {!suggestions.length && <span className="calc__note">No model with a per-token price matches “{search}”. <Link className="text-link" to={`/models?q=${encodeURIComponent(search.trim())}`}>Search all models</Link></span>}
             </div>
           )}
           {pickedIds.length > 0 && (
@@ -126,6 +128,10 @@ export default function CalculatorPage() {
           )}
         </div>
       </section>
+
+      <p className="calc__note" aria-live="polite">
+        Showing {Math.min(shown, rows.length)} of {rows.length} models, cheapest first. Only models with a per-token price on OpenRouter can be costed.
+      </p>
 
       <div className="calc__results clay fx-rise" role="region" aria-label="Monthly cost by model" tabIndex={0}>
         <table className="calc__table calc__table--prices">
