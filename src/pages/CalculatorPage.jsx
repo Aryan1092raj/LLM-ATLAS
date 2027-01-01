@@ -4,18 +4,24 @@ import { DataContext } from "../context/DataContext";
 import { fmtCost, fmtPrice, pickHeadlineBenchmark, commonPriceSource, priceSource } from "../lib/format";
 import { workloadCost } from "../lib/rankings";
 import NumberField from "../components/NumberField";
-import WorkloadFields, { toAmount, toWorkload } from "../components/WorkloadFields";
+import WorkloadFields, { describeTokenVolume, toAmount, toWorkload } from "../components/WorkloadFields";
 import "./CalculatorPage.css";
 
 const PAGE_SIZE = 15;
 const MAX_SUGGESTIONS = 8;
 // 10M input tokens, 8M of them the same context sent again.
 const DEFAULT_USAGE = { input: "2", cached: "8", output: "2" };
+const USAGE_PRESETS = [
+  { id: "chat", label: "Chat assistant", detail: "Short conversations", value: { input: "1", cached: "0.5", output: "0.2" } },
+  { id: "coding", label: "Coding on one repo", detail: "Repeated repo context", value: DEFAULT_USAGE },
+  { id: "summaries", label: "Document summaries", detail: "Long reads, brief summaries", value: { input: "20", cached: "0", output: "1" } }
+];
 const SCORE_FLOORS = [0, 1150, 1250, 1350, 1450];
 
 export default function CalculatorPage() {
   const { allModels } = useContext(DataContext);
   const [usage, setUsage] = useState(DEFAULT_USAGE);
+  const selectedPreset = USAGE_PRESETS.find(({ value }) => Object.keys(value).every((key) => value[key] === usage[key]))?.id;
   const [requests, setRequests] = useState("");
   const workload = useMemo(() => toWorkload(usage), [usage]);
   const requestCount = toAmount(requests);
@@ -71,7 +77,22 @@ export default function CalculatorPage() {
       </header>
 
       <section className="calc__panel clay fx-rise" aria-label="Your usage">
+        <div className="calc__presets" role="group" aria-label="Example workloads">
+          {USAGE_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              className={`btn calc__preset${selectedPreset === preset.id ? " btn--accent" : ""}`}
+              aria-pressed={selectedPreset === preset.id}
+              onClick={() => setUsage(preset.value)}
+            >
+              <span>{preset.label}</span><small>{preset.detail}</small>
+            </button>
+          ))}
+        </div>
         <WorkloadFields value={usage} update={(changes) => setUsage((prev) => ({ ...prev, ...changes }))} />
+        <p className="calc__volume" aria-live="polite">{describeTokenVolume({ input: workload.input, output: workload.output })}</p>
+        <p className="calc__note calc__volume-note">Estimate uses about 0.75 English words per token and 500 words per page. Code and other languages differ.</p>
         <NumberField label="Requests a month (optional)" value={requests} onChange={setRequests} />
         <label className="calc__field">
           <span>Minimum Arena ELO</span>

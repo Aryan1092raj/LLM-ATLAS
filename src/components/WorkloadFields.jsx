@@ -29,3 +29,16 @@ export default function WorkloadFields({ value, update }) {
     </>
   );
 }
+
+const compact = (n) => n.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+/** Plain-language size of a workload given in millions of tokens, at 0.75 words per token and 500 words per page. */
+export function describeTokenVolume({ input, output }) {
+  const describe = (millions, kind) => {
+    if (!millions) return `No ${kind} tokens.`;
+    const words = millions * 750000;
+    const pages = Math.round(words / 500).toLocaleString("en-US");
+    return `${compact(millions * 1e6)} ${kind} tokens is about ${compact(words)} words, or ${pages} pages.`;
+  };
+  return `${describe(input, "input")} ${describe(output, "output")}`;
+}
