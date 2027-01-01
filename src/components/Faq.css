@@ -1,0 +1,31 @@
+.faq { margin-top: var(--s-6); }
+.faq h2 { margin: 0 0 var(--s-4); }
+.faq__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+@media (min-width: 900px) { .faq__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.faq__item { padding: 0 var(--s-5); }
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: var(--s-2) 0;
+  font-weight: 600;
+  cursor: var(--cursor-pointer);
+  list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.faq__item[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.faq__item summary:focus-visible { outline: 3px solid var(--clay-accent); outline-offset: 3px; }
+.faq__item p { margin: 0 0 var(--s-2); color: var(--clay-ink-soft); line-height: 1.6; }
+.faq__item .text-link { display: inline-block; margin-bottom: var(--s-4); }

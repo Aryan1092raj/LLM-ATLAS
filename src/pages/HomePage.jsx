@@ -6,6 +6,7 @@ import CountUp from "../components/CountUp";
 import ModelBrowser from "../components/ModelBrowser";
 import ModelCard from "../components/ModelCard";
 import { NEAR_TOP_RANGE } from "../lib/rankings";
+import Faq from "../components/Faq";
 import ModelIcon from "../components/ModelIcon";
 import "./HomePage.css";
 
@@ -121,6 +122,8 @@ export default function HomePage() {
         <h2>All models</h2>
         <ModelBrowser models={allModels} renderItem={(m) => <ModelCard model={m} />} />
       </section>
+
+      <Faq />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { FAMILY_CONTENT } from "../data/familyContent";
 import { blendedCost, fmtContext, fmtParams, fmtPrice, pickHeadlineBenchmark } from "./format";
 import { hasUsefulData } from "./catalog";
 import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare";
+import { FAQS } from "../data/faqContent";
 import { METHODOLOGY_CONTENT } from "../data/methodologyContent";
 import { API_BASE, API_ENDPOINTS, API_NOTES, API_SAMPLES } from "../data/apiContent";
 import { NEAR_TOP_RANGE, RANKINGS, rankModels, nearTop } from "./rankings";
@@ -266,6 +267,7 @@ function staticBody(path, page, catalog) {
     html += `<h2>Comparisons of top rated models</h2>${list(topPairs(catalog.allModels).map(([a, b]) => link(pairPath(a, b, catalog.allModels), `${a.name} vs ${b.name}`)))}`;
   }
   if (catalog && path === "/") html += `<h2>Companies</h2>${list(catalog.companies.map((c) => link(companyPath(c), c.name)))}`;
+  if (path === "/") html += `<h2>Frequently asked questions</h2>${FAQS.map(({ question, answer, link: [to, label] }) => `<h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)} ${link(to, label)}</p>`).join("")}`;
   if (path === "/methodology") html += methodologyBody();
   if (path === "/developers") html += developersBody();
   if (path === "/calculator" && catalog) html += calculatorBody(catalog);
