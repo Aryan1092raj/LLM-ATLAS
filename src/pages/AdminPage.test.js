@@ -27,3 +27,10 @@ test("shows the numbers and loads another period with the same password", async 
   expect(global.fetch).toHaveBeenLastCalledWith("/api/admin/stats?days=30", { headers: { Authorization: "Bearer right-password" } });
   await screen.findByText("2027-01-01");
 });
+
+test("explains what to switch on when nothing was recorded", async () => {
+  reply(200, { days: 7, total: { views: 0, visits: 0 }, byDay: [], pages: [], referrers: [], countries: [], devices: [] });
+  render(<AdminPage />);
+  signIn("right-password");
+  expect((await screen.findByRole("status")).textContent).toMatch(/Web Analytics is off/);
+});
