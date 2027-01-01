@@ -1,3 +1,4 @@
+import "reactflow/dist/style.css";
 import ParametricArchitecture from "./ParametricArchitecture";
 
 const REGISTRY = {
