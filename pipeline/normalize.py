@@ -42,7 +42,7 @@ from lib import (
     write_json,
     write_run,
 )
-from resolve.normalize import exact_match, normalize_name
+from resolve.normalize import canonical_id, exact_match, normalize_name
 
 
 # ---------------------------------------------------------------------------
@@ -93,7 +93,7 @@ class CanonicalIndex:
                 norm = normalize_name(model.get("name", ""))
                 if norm:
                     idx.by_name[norm] = {"company_key": ck, "model_idx": mi}
-                idx.ids.update(i.lower() for i in [model.get("id"), *(model.get("aliases") or [])] if i)
+                idx.ids.update(canonical_id(i) for i in [model.get("id"), *(model.get("aliases") or [])] if i)
                 for alias in (model.get("aliases") or []):
                     idx.aliases[normalize_name(alias)] = norm
                 # Also index the canonical id if present, as an alias fallback.
@@ -201,10 +201,10 @@ def process_source(
             continue
 
         hf_id = (rec.get("raw") or {}).get("hugging_face_id") or ""
-        known = raw_id.lower() in idx.ids or hf_id.lower() in idx.ids
+        known = canonical_id(raw_id) in idx.ids or canonical_id(hf_id) in idx.ids
         if not known and source == "huggingface":
             known = exact_match(normalize_name(name), idx.aliases) is not None
-        idx.ids.update(i.lower() for i in (raw_id, hf_id) if i)
+        idx.ids.update(canonical_id(i) for i in (raw_id, hf_id) if i)
         if known:
             out["matched"].append({"source": source, "raw_id": raw_id})
             stats.matched_to_existing += 1

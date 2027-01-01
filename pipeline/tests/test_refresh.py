@@ -98,6 +98,16 @@ class TestRefresh(unittest.TestCase):
         refresh_model(self.model, {"prices": {}, "leaderboard": {}, "arena": {}})
         self.assertEqual(self.model, before)
 
+    def test_arena_url_revision_count_and_date_changes_refresh(self):
+        old = {"benchmark_name": "Arena-ELO", "score": 1, "source": "lmarena-hf", "source_url": "old-url",
+               "source_revision": "old", "sample_count": 10, "published_at": "2026-01-01", "fetched_at": "old"}
+        self.model["_added_from"] = "openrouter"
+        self.model["benchmarks"] = [old]
+        fresh = dict(old, source_url="new-url", source_revision="new", sample_count=11, published_at="2026-02-01", fetched_at="new")
+        refresh_model(self.model, {"prices": {}, "leaderboard": {}, "arena": {"=one": {"Arena-ELO": fresh}}})
+        self.assertEqual(self.model["benchmarks"][0]["source_revision"], "new")
+        self.assertEqual(self.model["benchmarks"][0]["sample_count"], 11)
+
 
 if __name__ == "__main__":
     unittest.main()

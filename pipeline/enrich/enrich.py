@@ -27,6 +27,7 @@ import re
 import sys
 from dataclasses import dataclass
 from datetime import date
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -44,7 +45,7 @@ from lib import (
     write_json,
     write_run,
 )
-from resolve.normalize import normalize_name
+from resolve.normalize import canonical_id, normalize_name
 
 
 # ---------------------------------------------------------------------------
@@ -104,7 +105,7 @@ def extract_specs(config: dict, fetched_at: str) -> dict:
     if total is None:
         total = config.get("n_params")
     
-    active = total  # dense default; MoE handled below.
+    active = total
     num_experts = (config.get("num_local_experts") or config.get("num_experts") or config.get("n_routed_experts"))
     
     if num_experts:
@@ -113,8 +114,7 @@ def extract_specs(config: dict, fetched_at: str) -> dict:
         total = config.get("num_parameters")
         if total is None:
             total = config.get("n_params")
-        active_params = (config.get("num_experts_per_tok", 2)*config.get("expert_hidden_size", 0)*8)
-        active = active_params if active_params else None
+        active = config.get("params_active")
 
     n_heads = config.get("num_attention_heads") or config.get("n_head")
     n_kv_heads = config.get("num_key_value_heads") or config.get("n_kv_head")
@@ -137,7 +137,7 @@ def extract_specs(config: dict, fetched_at: str) -> dict:
         "num_loops": config.get("num_loops"),
         "context_window": config.get("max_position_embeddings") or config.get("n_positions"),
         "tokenizer_vocab_size": config.get("vocab_size"),
-        "license": config.get("license") or "Check repo",
+        "license": config.get("license") if config.get("license") not in ("Check repo", "Open Source / Check Repo", "Unknown") else None,
         "source_url": f"https://huggingface.co/{config.get('_model_id', '')}",
         "fetched_at": fetched_at,
     }
@@ -176,20 +176,6 @@ class NewModelDraft:
     specs: dict
 
 
-OPEN_WEIGHT_VENDORS = {
-    "meta", "meta-llama", "qwen", "mistral", "mistralai", "deepseek", "deepseek-ai",
-    "google-open", "falcon", "tiiuae", "nanbeige", "microsoft",
-    "01-ai", "nousresearch", "allenai", "bytedance", "bigcode", "stability", "rwkv"
-}
-
-OPEN_WEIGHT_KEYWORDS = [
-    "llama", "qwen", "mistral", "mixtral", "deepseek", "gemma", "falcon",
-    "phi-", "phi3", "phi4", "yi-", "starcoder", "hermes", "nanbeige", "rwkv", "mamba", "vicuna"
-]
-
-CLOSED_OVERRIDE_KEYWORDS = ["gpt-", "claude-", "gemini-1", "gemini-2", "o1-", "o3-", "glm-"]
-
-
 def compute_confidence(disclosure: str, specs: dict, source_url: str | None = None) -> str:
     if disclosure == "open_weight" and (specs.get("num_hidden_layers") or specs.get("params_total")):
         return "verified"
@@ -200,12 +186,7 @@ def compute_confidence(disclosure: str, specs: dict, source_url: str | None = No
 
 
 def is_open_weight_model(raw_id: str, name: str, vendor: str) -> bool:
-    rid = (raw_id or "").lower()
-    nm = (name or "").lower()
-    v = (vendor or "").lower()
-    if any(c in rid or c in nm for c in CLOSED_OVERRIDE_KEYWORDS) and not any(k in rid or k in nm for k in ("llama", "gemma", "qwen", "deepseek", "mistral")):
-        return False
-    return v in OPEN_WEIGHT_VENDORS or any(k in rid or k in nm for k in OPEN_WEIGHT_KEYWORDS)
+    return False
 
 
 def build_draft(candidate: dict, idx_data: dict) -> NewModelDraft:
@@ -221,13 +202,11 @@ def build_draft(candidate: dict, idx_data: dict) -> NewModelDraft:
         config["_model_id"] = hf_id
         specs = extract_specs(config, fetched_at)
         disclosure = "open_weight"
-    elif candidate.get("hugging_face_id") or (
-        candidate["source"] != "openrouter" and is_open_weight_model(raw_id, name, vendor)
-    ):
+    elif candidate.get("hugging_face_id") or candidate["source"] == "huggingface":
         specs = {
             "disclosure": "open_weight",
             "context_window": None,
-            "license": "Open Source / Check Repo",
+            "license": _license_for_id(hf_id if candidate.get("hugging_face_id") else raw_id),
             "fetched_at": fetched_at,
         }
         disclosure = "open_weight"
@@ -235,13 +214,16 @@ def build_draft(candidate: dict, idx_data: dict) -> NewModelDraft:
         specs = {
             "disclosure": "closed_undisclosed",
             "context_window": None,
-            "license": "Proprietary (API)" if "openrouter" in candidate["source"] else "Unknown",
+            "license": "Proprietary (API)" if "openrouter" in candidate["source"] else None,
             "fetched_at": fetched_at,
         }
         disclosure = "closed_undisclosed"
 
     family = classify_family(name, config, candidate)
 
+    hf_license = _license_for_id(hf_id if candidate.get("hugging_face_id") else raw_id)
+    if hf_license:
+        specs["license"] = hf_license
     return NewModelDraft(
         raw_id=raw_id,
         name=name,
@@ -256,6 +238,87 @@ def build_draft(candidate: dict, idx_data: dict) -> NewModelDraft:
 def _model_key(model_id: str) -> str:
     """Id without vendor, separator-agnostic: Arena writes 4-6 where ids use 4.6."""
     return model_id.split("/")[-1].lower().replace(".", "-").replace(" ", "-")
+
+
+@cache
+def _hf_licenses() -> dict[str, str]:
+    """Lowercase Hugging Face id -> license, from the latest crawl."""
+    return {
+        (record.get("id") or "").lower(): tag.split(":", 1)[1]
+        for record in load_latest_raw("huggingface")
+        for tag in record.get("tags") or []
+        if isinstance(tag, str) and tag.startswith("license:")
+    }
+
+
+def _license_for_id(model_id: str | None) -> str | None:
+    return _hf_licenses().get((model_id or "").lower()) or None
+
+
+def merge_duplicate_models(data: dict) -> None:
+    """Merge case and explicitly mapped publisher duplicates in place."""
+    companies = data.setdefault("companies", {})
+    groups: dict[str, list[tuple[str, dict]]] = {}
+    for company_key, company in list(companies.items()):
+        for model in company.get("models") or []:
+            mid = model.get("id") or ""
+            if "/" in mid:
+                groups.setdefault(canonical_id(mid), []).append((company_key, model))
+    for identity, items in groups.items():
+        if len(items) < 2:
+            continue
+        def rank(item):
+            mid = item[1].get("id") or ""
+            return (mid == identity, bool(mid) and mid == mid.lower(), item[1].get("_added_from") == "openrouter")
+        items.sort(key=rank, reverse=True)
+        keep_company, kept = items[0]
+        aliases = list(kept.get("aliases") or [])
+        for _, other in items[1:]:
+            for value in [other.get("id"), *(other.get("aliases") or [])]:
+                if value and value != kept.get("id") and value not in aliases:
+                    aliases.append(value)
+            target_specs = kept.setdefault("architecture_specs", {})
+            other_specs = other.get("architecture_specs") or {}
+            for key, value in other_specs.items():
+                if value is not None and (target_specs.get(key) in (None, "", "Check repo", "Open Source / Check Repo", "Unknown")):
+                    target_specs[key] = value
+            if kept.get("family") in (None, "unknown") and other.get("family") not in (None, "unknown"):
+                kept["family"] = other["family"]
+            benchmarks = kept.setdefault("benchmarks", [])
+            bench_by_name = {b.get("benchmark_name"): b for b in benchmarks}
+            for bench in other.get("benchmarks") or []:
+                existing = bench_by_name.get(bench.get("benchmark_name"))
+                if existing is None:
+                    benchmarks.append(bench)
+                    bench_by_name[bench.get("benchmark_name")] = bench
+                else:
+                    for key, value in bench.items():
+                        if existing.get(key) is None and value is not None:
+                            existing[key] = value
+            pricing = kept.setdefault("pricing", [])
+            price_by_provider = {p.get("provider"): p for p in pricing}
+            for price in other.get("pricing") or []:
+                existing = price_by_provider.get(price.get("provider"))
+                if existing is None:
+                    pricing.append(price)
+                    price_by_provider[price.get("provider")] = price
+                else:
+                    for key, value in price.items():
+                        if existing.get(key) is None and value is not None:
+                            existing[key] = value
+            evidence = bool(other_specs.get("num_hidden_layers") or (other_specs.get("source_url") and "openrouter.ai" not in other_specs.get("source_url", "")))
+            if evidence:
+                for key in ("disclosure", "confidence"):
+                    if other.get(key):
+                        kept[key] = other[key]
+                if other_specs.get("disclosure"):
+                    target_specs["disclosure"] = other_specs["disclosure"]
+            for ck, company in companies.items():
+                company["models"] = [m for m in (company.get("models") or []) if m is not other]
+        kept["aliases"] = aliases
+    for ck in list(companies):
+        if not companies[ck].get("models"):
+            del companies[ck]
 
 
 def index_sources() -> dict[str, dict]:
@@ -318,10 +381,10 @@ def refresh_model(model: dict, sources: dict[str, dict]) -> None:
         rows = [b for b in rows if b.get("source") != "lmarena-hf" or b["benchmark_name"] not in fetched]
         rows += found.values()
 
-    def scores(bs):
-        return sorted((b["benchmark_name"], b["score"]) for b in bs)
+    def semantic(bs):
+        return sorted((b.get("benchmark_name"), json.dumps({k: v for k, v in b.items() if k != "fetched_at"}, sort_keys=True)) for b in bs)
 
-    if scores(rows) != scores(model.get("benchmarks") or []):
+    if semantic(rows) != semantic(model.get("benchmarks") or []):
         model["benchmarks"] = rows
 
 
@@ -330,16 +393,24 @@ def _refresh_disclosure(model: dict, live: dict) -> None:
     specs = model["architecture_specs"]
     is_open = bool((live.get("raw") or {}).get("hugging_face_id") or specs.get("num_hidden_layers"))
     disclosure = "open_weight" if is_open else "closed_undisclosed"
-    if specs.get("disclosure") == disclosure:
-        return
-    specs["disclosure"] = model["disclosure"] = disclosure
-    specs["license"] = "Open Source / Check Repo" if is_open else "Proprietary (API)"
-    model["confidence"] = compute_confidence(disclosure, specs)
+    if is_open:
+        license_id = _license_for_id((live.get("raw") or {}).get("hugging_face_id") or model.get("id"))
+        if license_id:
+            specs["license"] = license_id
+        elif specs.get("license") in ("Check repo", "Open Source / Check Repo", "Unknown"):
+            specs["license"] = None
+    else:
+        specs["license"] = "Proprietary (API)"
+    if specs.get("disclosure") != disclosure:
+        specs["disclosure"] = model["disclosure"] = disclosure
+        model["confidence"] = compute_confidence(disclosure, specs)
 
 
 def _refresh_price(model: dict, live: dict) -> None:
     p_in, p_out = live.get("pricing_prompt_per_m"), live.get("pricing_completion_per_m")
-    if p_in is None and p_out is None:
+    p_read = live.get("cache_read_price_per_m")
+    p_write = live.get("cache_write_price_per_m")
+    if p_in is None and p_out is None and p_read is None and p_write is None:
         # Variable-price routers were once stored as negative prices.
         model["pricing"] = [p for p in model.get("pricing") or [] if (p.get("input_price_per_m") or 0) >= 0]
         return
@@ -348,18 +419,24 @@ def _refresh_price(model: dict, live: dict) -> None:
     if row is None:
         row = {"provider": "openrouter"}
         pricing.append(row)
-    if (row.get("input_price_per_m"), row.get("output_price_per_m")) != (p_in, p_out):
-        row.update(input_price_per_m=p_in, output_price_per_m=p_out, fetched_at=live["fetched_at"])
+    values = {"input_price_per_m": p_in, "output_price_per_m": p_out, "cache_read_price_per_m": p_read, "cache_write_price_per_m": p_write}
+    if any(row.get(k) != v for k, v in values.items()):
+        row.update(values, fetched_at=live["fetched_at"])
 
 
 def _clean_bench(b: dict) -> dict:
-    return {
+    cleaned = {
         "benchmark_name": b.get("benchmark_name"),
         "score": b.get("score"),
         "source": b.get("source"),
         "source_url": b.get("source_url"),
         "fetched_at": b.get("fetched_at") or now(),
     }
+    for key in ("score_lower", "score_upper", "sample_count", "published_at", "source_revision", "cost_per_task_p50", "output_tokens_per_task_p50"):
+        value = b.get(key)
+        if value is not None:
+            cleaned[key] = value
+    return cleaned
 
 
 def load_latest_raw(source: str) -> list[dict]:
@@ -419,6 +496,15 @@ def main() -> int:
         "families": ["dense", "moe", "hybrid_attention_ssm", "looped", "multimodal", "unknown"],
         "companies": {},
     }
+    before = copy.deepcopy(canonical["companies"])
+    merge_duplicate_models(canonical)
+    for company in canonical.get("companies", {}).values():
+        for model in company.get("models") or []:
+            specs = model.setdefault("architecture_specs", {})
+            if specs.get("license") in ("Check repo", "Open Source / Check Repo", "Unknown"):
+                specs["license"] = _license_for_id(model.get("id"))
+            if model.get("_added_from") and (model.get("family") == "moe" or specs.get("num_local_experts")):
+                specs.pop("params_active", None)
     new_candidates = load_normalized().get("new", [])
 
     log = __import__("logging").getLogger("pipeline")
@@ -426,12 +512,12 @@ def main() -> int:
 
     added = 0
     skipped_ghost = 0
-    before = copy.deepcopy(canonical["companies"])
     sources = index_sources()
     known_ids: set[str] = set()
     for company in canonical["companies"].values():
         for model in company.get("models") or []:
-            known_ids.add((model.get("id") or "").lower())
+            known_ids.add(canonical_id(model.get("id") or ""))
+            known_ids.update(canonical_id(i) for i in model.get("aliases") or [])
             refresh_model(model, sources)
 
     from concurrent.futures import ThreadPoolExecutor
@@ -455,7 +541,7 @@ def main() -> int:
 
         vendor_key = cand.get("vendor") or "unknown"
         model_id = draft.raw_id or f"{vendor_key}/{normalize_name(draft.name)}"
-        if model_id.lower() in known_ids:
+        if canonical_id(model_id) in known_ids:
             continue
         company = canonical["companies"].get(vendor_key) or {}
         vendor_label = company.get("name") or vendor_key.title()
@@ -487,7 +573,7 @@ def main() -> int:
 
         ck = _ensure_company(canonical, vendor_key, vendor_label)
         canonical["companies"][ck]["models"].append(model)
-        known_ids.add(model_id.lower())
+        known_ids.add(canonical_id(model_id))
         added += 1
 
     # Leave the file untouched when nothing changed, so a quiet run needs no commit or deploy.
