@@ -20,7 +20,7 @@ The full stored dataset, about 1 MB. It contains only text LLMs. Top-level field
 - `families`: list of architecture family ids.
 - `companies`: map of company key to `{ name, image, models }`.
 
-Each model has `id`, `name`, `family`, `confidence`, `disclosure`, `status`, `aliases`, `features`, `architecture_specs`, `benchmarks`, `pricing` and `why`, plus `_added_at` and `_added_from` on discovered models. Models with downloadable files also have `hugging_face_repo` (`owner/name`): list the files at `https://huggingface.co/<repo>/tree/main` or run `hf download <repo>`. Some repos ask you to accept a licence and sign in first.
+Each model has `id`, `name`, `family`, `confidence`, `disclosure`, `status`, `aliases`, `features`, `architecture_specs`, `benchmarks`, `pricing` and `why`, plus `_added_at` and `_added_from` on discovered models. Models with downloadable files also have `hugging_face_repo` (`owner/name`): list the files at `https://huggingface.co/<repo>/tree/main` or run `hf download <repo>`. Some repos ask you to accept a licence and sign in first. `listed_at` is the day Hugging Face or OpenRouter first listed the model, which can be later than its release.
 
 - Model ids are unique ignoring case. A merged id remains in `aliases`, so lookups by alias must ignore case.
 - Benchmark rows have `benchmark_name`, `score`, `source`, `source_url` and `fetched_at`. Arena rows may also have `score_lower`, `score_upper`, `sample_count`, `published_at` (YYYY-MM-DD) and `source_revision` (dataset commit sha). `Arena-Agent` rows may also have `cost_per_task_p50` (USD) and `output_tokens_per_task_p50`. Readers must accept rows without the newer optional fields.

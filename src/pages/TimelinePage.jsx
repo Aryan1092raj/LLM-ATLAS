@@ -80,11 +80,13 @@ export default function TimelinePage() {
 
   const showTooltip = (e, point) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const canvas = e.currentTarget.closest(".timeline-canvas").getBoundingClientRect();
+    const grid = e.currentTarget.closest(".timeline-grid").getBoundingClientRect();
+    const above = rect.top - grid.top > grid.height / 2;
     setHover({
       point,
-      x: Math.max(120, Math.min(rect.left - canvas.left + rect.width / 2, canvas.width - 120)),
-      y: rect.top - canvas.top - 8
+      above,
+      x: Math.max(130, Math.min(rect.left - grid.left + rect.width / 2, grid.width - 130)),
+      y: above ? rect.top - grid.top - 8 : rect.bottom - grid.top + 8
     });
   };
 
@@ -102,8 +104,9 @@ export default function TimelinePage() {
       <header className="fx-rise">
         <h1>Architecture evolution</h1>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
-          {points.length} of {allModels.length} models have a date we can back up. Solid dots are release dates.
-          Hollow dots show when Hugging Face or OpenRouter first listed the model, which can be later.
+          {points.length} of {allModels.length} models have a date we can back up. Without a release date, we use the day
+          Hugging Face or OpenRouter first listed the model, which can be later.
+          <span className="timeline-key"> Solid dots are release dates, hollow dots are first listings.</span>
         </p>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
           Dense models came first. MoE went mainstream in late 2023, hybrid attention and long context
@@ -235,11 +238,10 @@ function TimelineTooltip({ hover }) {
   const m = hover.point.model;
   const headline = pickHeadlineBenchmark(m.benchmarks || []);
   const headlineName = (m.benchmarks || []).find((b) => b.score === headline)?.benchmark_name || "—";
-  const y = Math.max(0, hover.y - 90);
   return (
     <div
       className="timeline-tooltip"
-      style={{ left: hover.x, top: y, transform: "translate(-50%, 0)" }}
+      style={{ left: hover.x, top: hover.y, transform: `translate(-50%, ${hover.above ? "-100%" : "0"})` }}
       role="tooltip"
     >
       <div className="timeline-tooltip__name">{m.name}</div>

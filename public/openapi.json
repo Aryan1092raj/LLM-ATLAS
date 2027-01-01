@@ -724,6 +724,11 @@
             "type": "string",
             "description": "Hugging Face repo (owner/name) with the model files. Omitted when no repo is known."
           },
+          "listed_at": {
+            "type": "string",
+            "format": "date",
+            "description": "Day Hugging Face or OpenRouter first listed the model, which can be later than its release. Omitted when unknown."
+          },
           "name": {
             "type": "string"
           },
