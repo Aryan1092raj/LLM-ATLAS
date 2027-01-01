@@ -1,6 +1,6 @@
 import { fmtContext, fmtDate, fmtPrice, fmtScore } from "./format";
 import { energyRows, priceEvents } from "./measurements";
-import { benchmarkRow, compareIntervals, rankModels, workloadCost } from "./rankings";
+import { compareIntervals, rankModels, workloadCost } from "./rankings";
 
 /** Pages that answer one question, straight from the data. The browser and the server both render these. */
 export const ANSWER_PAGES = {

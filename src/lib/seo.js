@@ -5,6 +5,7 @@ import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare
 import { METHODOLOGY_CONTENT } from "../data/methodologyContent";
 import { RANKINGS, rankModels, bestValue } from "./rankings";
 import { describeArchitecture } from "./architecture";
+import { huggingFaceFilesUrl } from "./huggingFace";
 import { measurementsFor, measurementRows } from "./measurements";
 import { ANSWER_PAGES, answerFor, leaderSentence, overlapSentence } from "./answers";
 
@@ -341,10 +342,11 @@ function modelBody(model, catalog) {
     a.num_hidden_layers && ["Layers", a.num_hidden_layers],
     a.num_attention_heads && ["Attention heads", a.num_attention_heads],
     a.attention_type && ["Attention", a.attention_type],
+    model.hugging_face_repo && ["Download", link(huggingFaceFilesUrl(model.hugging_face_repo), `${model.hugging_face_repo} on Hugging Face`)],
     ["License", a.license == null ? "Not stated" : a.license]
   ]
     .filter(Boolean)
-    .map(([k, v]) => [k, ["Company", "Architecture family"].includes(k) ? v : escapeHtml(v)]);
+    .map(([k, v]) => [k, ["Company", "Architecture family", "Download"].includes(k) ? v : escapeHtml(v)]);
   const siblings = catalog.allModels.filter((m) => m.companyKey === model.companyKey && m.id !== model.id && hasUsefulData(m));
 
   let html = `<h1>${escapeHtml(model.name)}</h1><p>${escapeHtml(modelSummary(model))}</p><h2>Specs</h2>${table(["Spec", "Value"], specs)}`;

@@ -1,6 +1,7 @@
 import { buildCatalog } from '../src/lib/catalog';
 import { breadcrumbJson, canonicalUrlTag, dataNote, describePage, escapeHtml } from '../src/lib/seo';
 import { applyLivePrices } from '../src/lib/livePrices';
+import { registryRows } from '../src/lib/registryRows';
 import { getLivePrices } from './lib/livePrices';
 
 /**
@@ -49,7 +50,8 @@ export async function onRequest(context) {
   }
   const page = describePage(url.pathname, catalog);
   const text = page.body();
-  const body = text && text + dataNote(page, catalog, pricesFetchedAt);
+  const rows = page.canonical === '/models' ? registryRows(await loadJson(env, url, '/registry-snapshot.json')) : '';
+  const body = text && text + rows + dataNote(page, catalog, pricesFetchedAt);
   const content = (value) => ({ element: (el) => { el.setAttribute('content', value); } });
 
   const html = new HTMLRewriter()
@@ -90,13 +92,13 @@ let cached = null;
 
 export async function loadCatalog(env, url) {
   if (cached) {
-    if (cached.measurements == null) cached.measurements = await loadMeasurements(env, url);
+    if (cached.measurements == null) cached.measurements = await loadJson(env, url, '/measurements.json');
     return cached;
   }
   try {
     const [resp, measurements] = await Promise.all([
       env.ASSETS.fetch(new URL('/data.json', url)),
-      loadMeasurements(env, url)
+      loadJson(env, url, '/measurements.json')
     ]);
     if (resp.ok) cached = { ...buildCatalog(await resp.json()), measurements };
   } catch (err) {
@@ -105,9 +107,9 @@ export async function loadCatalog(env, url) {
   return cached;
 }
 
-async function loadMeasurements(env, url) {
+async function loadJson(env, url, path) {
   try {
-    const response = await env.ASSETS.fetch(new URL('/measurements.json', url));
+    const response = await env.ASSETS.fetch(new URL(path, url));
     return response.ok ? await response.json() : null;
   } catch {
     return null;
