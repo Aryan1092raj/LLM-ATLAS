@@ -102,6 +102,8 @@ def main() -> int:
     stats = RunStats(source="openrouter")
     try:
         records = fetch()
+        if not records:
+            raise RuntimeError("OpenRouter returned no text models")
         path = raw_snapshot_path("openrouter")
         from lib import write_json
         write_json(path, records)

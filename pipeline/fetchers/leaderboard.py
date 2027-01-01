@@ -164,6 +164,8 @@ def main() -> int:
                 flat.extend(r["_bundle"])
             else:
                 flat.append(r)
+        if not flat:
+            raise RuntimeError("the leaderboard returned no rows")
         path = raw_snapshot_path("leaderboard")
         write_json(path, flat)
         log = __import__("logging").getLogger("pipeline")
