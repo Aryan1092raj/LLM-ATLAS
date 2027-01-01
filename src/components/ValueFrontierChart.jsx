@@ -66,7 +66,7 @@ export default function ValueFrontierChart({ models, frontier }) {
       <header className="vf__head">
         <h3>Value frontier</h3>
         <p className="vf__sub">
-          Quality (Arena ELO when available, else max benchmark) vs. blended cost. Circled = Pareto-optimal.
+          Arena ELO against blended price (25% input, 75% output). Circled = no other model is both cheaper and higher rated.
         </p>
       </header>
 
@@ -82,7 +82,7 @@ export default function ValueFrontierChart({ models, frontier }) {
               domain={["auto", "auto"]}
               tickFormatter={(v) => fmtPrice(v)}
               tick={{ fill: "var(--clay-ink-soft)", fontSize: 11 }}
-              label={{ value: "Blended cost (USD / 1M tok)", position: "insideBottom", offset: -2, fill: "var(--clay-ink-faint)", fontSize: 11 }}
+              label={{ value: "Blended price (USD / 1M tok)", position: "insideBottom", offset: -2, fill: "var(--clay-ink-faint)", fontSize: 11 }}
               stroke="rgba(140, 120, 180, 0.2)"
             />
             <YAxis

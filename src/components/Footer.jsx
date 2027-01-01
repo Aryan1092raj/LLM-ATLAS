@@ -1,7 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import ArenaCredit from "./ArenaCredit";
 import Logo from "./Logo";
 import "./Footer.css";
+
+const PAGES = [
+  ["/rankings", "Rankings"],
+  ["/rankings/value", "Best value"],
+  ["/models", "All models"],
+  ["/compare", "Compare"],
+  ["/calculator", "Cost calculator"]
+];
 
 export default function Footer() {
   return (
@@ -22,6 +31,13 @@ export default function Footer() {
                 shown as published, never blended into one number.
               </p>
             </div>
+
+            <nav className="footer-connect" aria-label="Footer">
+              <h3 className="footer-connect__title">Pages</h3>
+              <ul className="footer-pages">
+                {PAGES.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+              </ul>
+            </nav>
 
             {/* Social / Connect Section */}
             <div className="footer-connect">
@@ -59,7 +75,9 @@ export default function Footer() {
           </div>
 
           <div className="footer-bottom">
-            <span>LLM Atlas · Open Source (MIT)</span>          </div>
+            <span>LLM Atlas · Open Source (MIT)</span>
+            <ArenaCredit />
+          </div>
         </div>
       </div>
     </footer>

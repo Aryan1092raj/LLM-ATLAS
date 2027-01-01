@@ -113,7 +113,7 @@ export default function CostBarChart({ models }) {
             <Legend iconType="square" iconSize={10} wrapperStyle={{ fontSize: 12, paddingTop: 6 }} />
             <Bar dataKey="input" name="Input" fill={COLOR_INPUT} radius={[0, 6, 6, 0]} isAnimationActive={false} />
             <Bar dataKey="output" name="Output" fill={COLOR_OUTPUT} radius={[0, 6, 6, 0]} isAnimationActive={false} />
-            <Bar dataKey="blended" name="Blended 25/75" fill={COLOR_BLENDED} radius={[0, 6, 6, 0]} isAnimationActive={false} />
+            <Bar dataKey="blended" name="Blended (25% input, 75% output)" fill={COLOR_BLENDED} radius={[0, 6, 6, 0]} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
       </div>}
@@ -148,7 +148,7 @@ function CostTooltip({ active, payload }) {
       </div>
       <div className="costbar__tooltipRow">
         <span className="costbar__tooltipDot" style={{ background: COLOR_BLENDED }} />
-        <span>Blended</span>
+        <span>Blended (25% input, 75% output)</span>
         <span className="costbar__tooltipVal">{row?._hasBlended ? `$${row.blended.toFixed(3)}` : "—"}</span>
       </div>
     </div>

@@ -25,7 +25,7 @@ const byScore = (a, b) => compare(score(b), score(a));
 const SORTS = {
   newest: { label: "Recently added", fn: (a, b) => compare(b._added_at || "", a._added_at || "") || byScore(a, b) },
   score: { label: "Highest Arena score", fn: byScore },
-  price: { label: "Lowest price", fn: (a, b) => compare(cost(a), cost(b)) || byScore(a, b) },
+  price: { label: "Lowest price (25% in, 75% out)", fn: (a, b) => compare(cost(a), cost(b)) || byScore(a, b) },
   context: { label: "Largest context", fn: (a, b) => compare(context(b), context(a)) || byScore(a, b) },
   name: { label: "Name A–Z", fn: (a, b) => a.name.localeCompare(b.name) }
 };

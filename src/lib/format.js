@@ -27,21 +27,25 @@ export function fmtContext(n) {
 export function fmtDate(s) {
   if (!s) return "";
   const d = new Date(s);
-  return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  // Dates without a time are UTC; local time would show the day before in the Americas.
+  return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
-/**
- * Efficiency Score per TRD §5:
- *   benchmark ÷ active params (in billions)
- * Returns null if missing inputs or benchmark family can't be normalized.
- */
-export function efficiencyScore(model) {
-  const a = model?.architecture_specs?.params_active;
-  if (!a) return null;
-  const b = pickHeadlineBenchmark(model.benchmarks || []);
-  if (b == null) return null;
-  return b / (a / 1e9);
+/** A bill, not a unit price: zero is an amount, and small costs keep four decimals. */
+export function fmtCost(n) {
+  if (n == null) return "—";
+  if (n > 0 && n < 0.0001) return "<$0.0001";
+  return `$${n.toFixed(n > 0 && n < 0.01 ? 4 : 2)}`;
 }
+
+/** "OpenRouter, checked Jan 1, 2027" for a pricing row. */
+export function priceSource(price) {
+  if (!price) return "—";
+  const name = price.provider === "openrouter" ? "OpenRouter" : price.provider;
+  return price.fetched_at ? `${name}, checked ${fmtDate(price.fetched_at)}` : name;
+}
+
+export const BLEND_LABEL = "25% input, 75% output";
 
 /**
  * Pick a headline benchmark for value-frontier comparisons:
@@ -68,7 +72,7 @@ export function pickHeadlineBenchmark(benchmarks) {
  */
 export function blendedCost(model) {
   const p = model?.pricing?.[0];
-  if (!p || p.delisted) return null;
+  if (!p || p.delisted || p.input_price_per_m == null || p.output_price_per_m == null) return null;
   return (p.input_price_per_m * 0.25) + (p.output_price_per_m * 0.75);
 }
 
@@ -118,7 +122,24 @@ export function disclosureLabel(d) {
 export function fmtScore(score, name = "") {
   if (score == null || Number.isNaN(score)) return "—";
   if (/arena[-_ ]?elo/i.test(name)) return String(Math.round(score));
+  // The agent board has its own scale around zero, so it is shown as published.
+  if (/^arena-agent$/i.test(name)) return String(+score.toFixed(3));
   if (score <= 1) return (score * 100).toFixed(2);
   if (score < 10) return score.toFixed(2);
   return score.toFixed(1);
+}
+
+// These boards have scales of their own, and "Arena-ELO-Math" is not the MATH test.
+const NOT_ON_RADAR = /^arena-(agent|elo-(coding|math|creative-writing|instruction-following))$/i;
+
+/** Names of the benchmarks the radar chart draws for these models. */
+export function radarBenchmarks(models) {
+  const names = models.flatMap((m) => (m.benchmarks || []).map((b) => b.benchmark_name));
+  return [...new Set(names)].filter((name) => !NOT_ON_RADAR.test(name)).sort();
+}
+
+/** The published interval of a benchmark row, or null when there is none. */
+export function fmtInterval(row) {
+  if (row?.score_lower == null || row.score_upper == null) return null;
+  return `${fmtScore(row.score_lower, row.benchmark_name)} to ${fmtScore(row.score_upper, row.benchmark_name)}`;
 }

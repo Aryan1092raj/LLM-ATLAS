@@ -31,7 +31,7 @@
 @media (max-width: 640px) {
   .calc__panel { grid-template-columns: minmax(0, 1fr); padding: var(--s-4); }
   /* Unit prices are on each model's page. */
-  .calc__table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+  .calc__table--prices :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
   .calc__table th, .calc__table td { padding: 10px var(--s-2); font-size: 0.85rem; }
 }
 

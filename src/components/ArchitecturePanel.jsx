@@ -39,7 +39,7 @@ export default function ArchitecturePanel({ model }) {
           {a.tokenizer_vocab_size != null && (
             <Stat label="Vocab" value={a.tokenizer_vocab_size.toLocaleString()} />
           )}
-          <Stat label="License" value={a.license || "—"} small />
+          <Stat label="License" value={a.license || "Not stated"} small />
         </div>
       )}
 

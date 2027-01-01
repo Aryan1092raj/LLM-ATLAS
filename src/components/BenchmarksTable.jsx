@@ -1,11 +1,10 @@
 import React from "react";
-import { fmtDate } from "../lib/format";
+import { fmtDate, fmtInterval, fmtScore } from "../lib/format";
 
 function pct(score, name) {
   // Normalize to 0-1 for bar width
   if (/arena[-_ ]?elo/i.test(name)) return Math.max(0, Math.min(1, (score - 1000) / 400));
-  if (score > 100) return Math.max(0, Math.min(1, score / 100));
-  return Math.max(0, Math.min(1, score));
+  return Math.max(0, Math.min(1, score > 1 ? score / 100 : score));
 }
 
 export default function BenchmarksTable({ benchmarks }) {
@@ -23,14 +22,16 @@ export default function BenchmarksTable({ benchmarks }) {
   const sorted = [...benchmarks].sort((a, b) => b.score - a.score);
 
   return (
-    <div className="clay clay--sm" style={{ padding: 8, overflow: "hidden" }}>
+    <div className="clay clay--sm" style={{ padding: 8, overflowX: "auto" }} role="region" aria-label="Benchmark scores" tabIndex={0}>
       <table className="bench-table">
         <thead>
           <tr>
-            <th>Benchmark</th>
-            <th>Score</th>
-            <th>Source</th>
-            <th>Fetched</th>
+            <th scope="col">Benchmark</th>
+            <th scope="col">Score</th>
+            <th scope="col">Interval</th>
+            <th scope="col">Votes</th>
+            <th scope="col">Published</th>
+            <th scope="col">Source</th>
           </tr>
         </thead>
         <tbody>
@@ -38,30 +39,31 @@ export default function BenchmarksTable({ benchmarks }) {
             <tr key={b.benchmark_name}>
               <td><strong>{b.benchmark_name}</strong></td>
               <td>
-                <span className="bench-table__score">{formatScore(b.score, b.benchmark_name)}</span>
-                <span
-                  className="bench-table__score-bar"
-                  style={{ width: `${pct(b.score, b.benchmark_name) * 100}%` }}
-                  aria-hidden="true"
-                />
+                <span className="bench-table__score">{fmtScore(b.score, b.benchmark_name)}</span>
+                {b.benchmark_name !== "Arena-Agent" && (
+                  <span
+                    className="bench-table__score-bar"
+                    style={{ width: `${pct(b.score, b.benchmark_name) * 100}%` }}
+                    aria-hidden="true"
+                  />
+                )}
               </td>
+              <td className="bench-table__note">{fmtInterval(b) || "—"}</td>
+              <td className="bench-table__note">
+                {b.sample_count == null ? "—" : b.sample_count.toLocaleString()}
+                {b.sample_count != null && b.benchmark_name === "Arena-Agent" && " sessions"}
+              </td>
+              <td className="bench-table__note">{fmtDate(b.published_at) || "—"}</td>
               <td>
                 <a href={b.source_url} target="_blank" rel="noreferrer" style={{ color: "var(--clay-accent)", textDecoration: "underline" }}>
                   {b.source}
                 </a>
+                <small className="bench-table__fetched">fetched {fmtDate(b.fetched_at)}</small>
               </td>
-              <td style={{ color: "var(--clay-ink-faint)", fontSize: "0.85rem" }}>{fmtDate(b.fetched_at)}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   );
-}
-
-function formatScore(score, name) {
-  if (/arena[-_ ]?elo/i.test(name)) return String(Math.round(score));
-  if (score <= 1) return (score * 100).toFixed(2);
-  if (score < 10) return score.toFixed(2);
-  return score.toFixed(1);
 }
