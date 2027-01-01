@@ -56,7 +56,7 @@
   line-height: 1.45;
 }
 
-.changelog__lead { max-width: 75ch; margin: 6px 0 0; color: var(--clay-ink-soft); }
+.changelog__lead { margin: 6px 0 0; color: var(--clay-ink-soft); }
 .changelog-days { display: grid; gap: var(--s-4); margin: var(--s-5) 0; }
 .changelog-day { padding: 0 var(--s-5); }
 .changelog-page summary {

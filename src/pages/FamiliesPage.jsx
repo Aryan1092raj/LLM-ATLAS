@@ -23,7 +23,7 @@ export default function FamiliesPage() {
     <div className="section fx-fade families-page">
       <header className="fx-rise" style={{ marginBottom: 32 }}>
         <h1>Architecture families</h1>
-        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
+        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6 }}>
           Five ways to build an LLM, what each one costs you, and real models that use it.
           {" "}{counts.get("unknown") || 0} more models are not listed here because their architecture is unconfirmed.
         </p>

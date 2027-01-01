@@ -103,12 +103,12 @@ export default function TimelinePage() {
     <div className="section fx-fade timeline-page">
       <header className="fx-rise">
         <h1>Architecture evolution</h1>
-        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
+        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6 }}>
           {points.length} of {allModels.length} models have a date we can back up. Without a release date, we use the day
           Hugging Face or OpenRouter first listed the model, which can be later.
           <span className="timeline-key"> Solid dots are release dates, hollow dots are first listings.</span>
         </p>
-        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
+        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6 }}>
           Dense models came first. MoE went mainstream in late 2023, hybrid attention and long context
           followed in 2024, and small looped models in 2025.
         </p>

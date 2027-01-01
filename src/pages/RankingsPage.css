@@ -6,6 +6,11 @@
   padding: 0;
   list-style: none;
 }
+@media (min-width: 1200px) {
+  .rank-index { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .rank-index > li { grid-column: span 3; }
+  .rank-index > li:nth-last-child(-n + 3) { grid-column: span 4; }
+}
 .rank-index__card { display: grid; gap: 6px; height: 100%; align-content: start; padding: var(--s-5); }
 .rank-index__card { gap: var(--s-3); }
 .rank-index__card h2 { margin: 0; font-size: 1.05rem; }

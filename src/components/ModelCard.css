@@ -67,17 +67,13 @@
   margin-top: auto;
   margin-top: auto;
   padding-top: var(--s-3);
-  display: flex; align-items: baseline; gap: 4px;
+  display: flex; flex-direction: column; gap: 3px;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   color: var(--clay-ink-soft);
 }
 .model-card__price strong { color: var(--clay-ink); font-weight: 700; font-size: 1rem; }
 .model-card__price-date { color: var(--clay-ink-faint); font-family: var(--font-sans); font-size: 0.72rem; line-height: 1.2; }
-@media (max-width: 420px) {
-  .model-card__price { flex-wrap: wrap; row-gap: 3px; }
-  .model-card__price-date { flex-basis: 100%; }
-}
 
 /* --- StatusChip --------------------------------------------------- */
 
