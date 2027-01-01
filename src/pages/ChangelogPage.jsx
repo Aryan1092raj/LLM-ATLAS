@@ -1,7 +1,11 @@
 import React, { useContext, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
-import { fmtDate } from "../lib/format";
+import useMeasurements from "../hooks/useMeasurements";
+import { fmtDate, fmtPrice } from "../lib/format";
+import { priceEvents } from "../lib/measurements";
+import "./CalculatorPage.css";
 import "./ChangelogPage.css";
 
 const SOURCE_LABELS = {
@@ -10,11 +14,13 @@ const SOURCE_LABELS = {
   leaderboard: "HF Open LLM Leaderboard",
   arena: "LMArena mirror",
   normalize: "Normalize + resolve",
-  enrich: "Enrich (config.json, pricing)"
+  enrich: "Enrich (config.json, pricing)",
+  registry: "Model registry"
 };
 
 export default function ChangelogPage() {
-  const { data } = useContext(DataContext);
+  const { data, companies, allModels } = useContext(DataContext);
+  const measurements = useMeasurements();
   const [runs, setRuns] = useState(null);
   const [error, setError] = useState(null);
 
@@ -45,128 +51,91 @@ export default function ChangelogPage() {
     return () => { cancelled = true; };
   }, []);
 
-  const stats = useMemo(() => {
-    if (!data) return null;
-    const companies = data.companies || {};
-    const totalModels = Object.values(companies).reduce((acc, c) => acc + (c.models || []).length, 0);
-    const families = {};
-    for (const c of Object.values(companies)) {
-      for (const m of c.models || []) {
-        families[m.family] = (families[m.family] || 0) + 1;
-      }
-    }
-    return { totalModels, families, companyCount: Object.keys(companies).length };
-  }, [data]);
-
-  const additionsByDay = useMemo(() => {
-    if (!data) return [];
+  const days = useMemo(() => {
     const map = new Map();
-    for (const c of Object.values(data.companies || {})) {
-      for (const m of c.models || []) {
-        const day = (m.architecture_specs?.fetched_at || "").slice(0, 10);
-        if (!day) continue;
-        if (!map.has(day)) map.set(day, []);
-        map.get(day).push({ id: m.id, name: m.name, family: m.family, company: c.name });
-      }
-    }
-    return Array.from(map.entries())
-      .sort((a, b) => b[0].localeCompare(a[0]))
-      .slice(0, 14);
-  }, [data]);
+    const at = (date) => {
+      const day = date.slice(0, 10);
+      if (!map.has(day)) map.set(day, { added: [], prices: [] });
+      return map.get(day);
+    };
+    for (const m of allModels) if (m._added_at) at(m._added_at).added.push(m);
+    for (const e of priceEvents(allModels, measurements).events) at(e.date).prices.push(e);
+    return [...map].sort((a, b) => b[0].localeCompare(a[0]));
+  }, [allModels, measurements]);
 
   return (
     <div className="section fx-fade changelog-page">
-      <header className="fx-rise" style={{ marginBottom: 32 }}>
+      <header className="fx-rise">
         <h1>Changelog</h1>
-        <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
-          Recent ingestion runs and the models they added. The pipeline runs weekly
-          via GitHub Actions; this page is regenerated from the latest <code>pipeline_runs.jsonl</code>.
+        <p className="changelog__lead">
+          New models and price changes, by the day we recorded them. We track {allModels.length} models from {companies.length} companies.
+          {data?.last_updated && ` Last updated ${fmtDate(data.last_updated)}.`}{" "}
+          <a className="text-link" href="/feed.xml">RSS feed</a>
         </p>
       </header>
 
-      <section className="clay fx-rise" style={{ padding: 24, marginBottom: 20 }}>
-        <h2 style={{ marginTop: 0, marginBottom: 12, fontSize: "1.05rem" }}>Catalog snapshot</h2>
-        {stats ? (
-          <div className="changelog-stats">
-            <Stat label="Total models" value={stats.totalModels} />
-            <Stat label="Companies" value={stats.companyCount} />
-            <Stat label="Dense" value={stats.families.dense || 0} />
-            <Stat label="MoE" value={stats.families.moe || 0} />
-            <Stat label="Hybrid SSM" value={stats.families.hybrid_attention_ssm || 0} />
-            <Stat label="Looped" value={stats.families.looped || 0} />
-            <Stat label="Multimodal" value={stats.families.multimodal || 0} />
-            <Stat label="Last update" value={data.last_updated ? fmtDate(data.last_updated) : "—"} />
-          </div>
-        ) : (
-          <p style={{ color: "var(--clay-ink-faint)" }}>Loading…</p>
-        )}
-      </section>
-
-      <section className="fx-rise" style={{ marginBottom: 28 }}>
-        <h2 style={{ marginBottom: 12 }}>Recent ingestion runs</h2>
-        {error && (
-          <div className="clay" style={{ padding: 16, color: "var(--clay-ink-soft)" }}>
-            Couldn't load <code>pipeline_runs.jsonl</code>: {error}
-          </div>
-        )}
-        {!runs && !error && (
-          <p style={{ color: "var(--clay-ink-faint)" }}>Loading runs…</p>
-        )}
-        {runs && runs.length === 0 && (
-          <p style={{ color: "var(--clay-ink-soft)" }}>No pipeline runs recorded yet.</p>
-        )}
-        {runs && runs.length > 0 && (
-          <div className="changelog-runs">
-            {runs.map((r, i) => (
-              <RunRow key={i} run={r} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="fx-rise">
-        <h2 style={{ marginBottom: 12 }}>Models added per day</h2>
-        <p style={{ color: "var(--clay-ink-soft)", marginTop: 0, fontSize: "0.9rem" }}>
-          Grouped by <code>fetched_at</code> from the canonical dataset. Most recent 14 days shown.
-        </p>
-        {additionsByDay.length === 0 && (
-          <p style={{ color: "var(--clay-ink-faint)" }}>No <code>fetched_at</code> timestamps recorded.</p>
-        )}
-        <div className="changelog-additions">
-          {additionsByDay.map(([day, models]) => (
-            <details key={day} className="changelog-day" open={day === additionsByDay[0]?.[0]}>
-              <summary>
-                <span className="changelog-day__date">{fmtDate(day)}</span>
-                <span className="changelog-day__count">{models.length} model{models.length === 1 ? "" : "s"}</span>
-              </summary>
-              <ul className="changelog-day__list">
-                {models.slice(0, 50).map((m) => (
-                  <li key={m.id}>
-                    <span className="changelog-day__name">{m.name}</span>
-                    <span className="changelog-day__company">{m.company}</span>
-                    <span className="chip">{m.family.replace(/_/g, " ")}</span>
+      <div className="changelog-days">
+        {days.map(([day, { added, prices }], i) => (
+          <details key={day} className="changelog-day clay" open={i === 0}>
+            <summary>
+              <h2>{fmtDate(day)}</h2>
+              <span className="changelog-day__count">
+                {[added.length && plural(added.length, "new model"), prices.length && plural(prices.length, "price change")].filter(Boolean).join(", ")}
+              </span>
+            </summary>
+            {prices.length > 0 && (
+              <section>
+                <h3>Price changes</h3>
+                <p className="calc__note">Input / output, USD per 1M tokens on OpenRouter. The percentage is the change in cost for 10M input and 2M output tokens.</p>
+                <List items={prices} renderItem={({ model, before, after, percent }) => (
+                  <li key={model.id}>
+                    <ModelLink model={model} />
+                    <span>{pricePair(before)} to {pricePair(after)}</span>
+                    <strong className={percent < 0 ? "changelog__cut" : undefined}>{percent > 0 ? "+" : ""}{Math.round(percent)}%</strong>
                   </li>
-                ))}
-                {models.length > 50 && (
-                  <li style={{ color: "var(--clay-ink-faint)", fontStyle: "italic" }}>
-                    + {models.length - 50} more…
-                  </li>
-                )}
-              </ul>
-            </details>
-          ))}
-        </div>
-      </section>
+                )} />
+              </section>
+            )}
+            {added.length > 0 && (
+              <section>
+                <h3>New models</h3>
+                <List items={added} renderItem={(m) => (
+                  <li key={m.id}><ModelLink model={m} /><span>{m.companyName}</span></li>
+                )} />
+              </section>
+            )}
+          </details>
+        ))}
+      </div>
+
+      <details className="changelog-logs">
+        <summary><h2>Data pipeline logs</h2></summary>
+        {error && <p className="calc__note">The logs could not be loaded: {error}</p>}
+        {!runs && !error && <p className="calc__note">Loading logs…</p>}
+        {runs?.length === 0 && <p className="calc__note">No pipeline runs recorded yet.</p>}
+        {runs?.length > 0 && <div className="changelog-runs">{runs.map((r, i) => <RunRow key={i} run={r} />)}</div>}
+      </details>
     </div>
   );
 }
 
-function Stat({ label, value }) {
+const LIST_SIZE = 10;
+const plural = (n, noun) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+const pricePair = ([input, output]) => `${fmtPrice(input)} / ${fmtPrice(output)}`;
+
+function ModelLink({ model }) {
+  return <Link className="calc__model" to={`/model/${encodeURIComponent(model.id)}`}>{model.name}</Link>;
+}
+
+function List({ items, renderItem }) {
+  const [all, setAll] = useState(false);
   return (
-    <div className="changelog-stat">
-      <div className="changelog-stat__value">{value}</div>
-      <div className="changelog-stat__label">{label}</div>
-    </div>
+    <>
+      <ul className="changelog-list">{(all ? items : items.slice(0, LIST_SIZE)).map(renderItem)}</ul>
+      {!all && items.length > LIST_SIZE && (
+        <button type="button" className="btn" onClick={() => setAll(true)}>Show all {items.length}</button>
+      )}
+    </>
   );
 }
 
@@ -181,7 +150,7 @@ function RunRow({ run }) {
       <div className="changelog-run__meta">
         <span><strong>{run.new_models_found || 0}</strong> new</span>
         <span><strong>{run.matched_to_existing || 0}</strong> matched to existing</span>
-        <span>{ms(run.started_at, run.finished_at)} ms</span>
+        <span>{seconds(run.started_at, run.finished_at)}</span>
       </div>
       {hasErrors && (
         <ul className="changelog-run__errors">
@@ -192,9 +161,7 @@ function RunRow({ run }) {
   );
 }
 
-function ms(start, end) {
-  try {
-    const a = Date.parse(start), b = Date.parse(end);
-    return Math.max(0, b - a);
-  } catch { return "—"; }
+function seconds(start, end) {
+  const s = Math.round((Date.parse(end) - Date.parse(start)) / 1000);
+  return s > 0 ? `${s} s` : "under 1 s";
 }
