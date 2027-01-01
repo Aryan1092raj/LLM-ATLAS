@@ -290,13 +290,16 @@ def main(path: Path = REGISTRY_PATH) -> int:
         previous = read_json(path)["models"] if path.exists() else []
         records = {}
         for source, fetch in SOURCES.items():
+            earlier = earlier_records(source, previous, index_pages(canonical))
             try:
                 records[source] = fetch()
                 if not records[source]:
                     raise RuntimeError("no models returned")
+                if len(records[source]) < len(earlier) / 2:
+                    raise RuntimeError(f"only {len(records[source])} models returned, {len(earlier)} last time")
             except Exception as e:
                 stats.add_error(f"{source}: {type(e).__name__}: {e}")
-                records[source] = earlier_records(source, previous, index_pages(canonical))
+                records[source] = earlier
 
         models = build(records, canonical, date.today())
         if models == previous:

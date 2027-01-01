@@ -177,6 +177,14 @@ class TestMain(unittest.TestCase):
                 self.assertEqual(self.models(), before)
                 self.assertEqual(self.write_run.call_args.args[0].errors, [f"{name}: RuntimeError: down"])
 
+    def test_source_that_lost_most_models_counts_as_failed(self):
+        self.sources["huggingface"].return_value = [hf(f"acme/m{i}", 50) for i in range(5)]
+        registry.main(self.path)
+        before = self.models()
+        self.sources["huggingface"].return_value = [hf("acme/m0", 50), hf("acme/m1", 50)]
+        self.assertEqual(registry.main(self.path), 1)
+        self.assertEqual(self.models(), before)
+
     def test_empty_source_counts_as_failed(self):
         registry.main(self.path)
         before = self.models()

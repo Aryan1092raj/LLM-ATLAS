@@ -127,7 +127,7 @@ const BUILD = {
     const extreme = (list, label) => list.length ? ` Biggest ${label}: ${list[0].model.name} (${signed(list[0].percent)}).` : "";
     return {
       lead: `On ${fmtDate(latest[0].date)} we recorded ${cuts.length} price ${cuts.length === 1 ? "cut" : "cuts"} and ${rises.length} ${rises.length === 1 ? "increase" : "increases"} on OpenRouter.${extreme(cuts, "cut")}${extreme([...rises].reverse(), "increase")} Since ${fmtDate(since)}, ${new Set(events.map((e) => e.model.id)).size} of ${tracked} tracked models changed price.`,
-      head: ["Model", "First seen", "Old price", "New price", "Monthly bill"],
+      head: ["Model", "First seen", "Old price", "New price", "Bill change"],
       rows: events.map((e) => ({ model: e.model, cells: [fmtDate(e.date), inOut(e.before), inOut(e.after), signed(e.percent)] })),
       notes: [
         "Prices are input / output per 1M tokens. The bill change is for 10M input and 2M output tokens a month.",

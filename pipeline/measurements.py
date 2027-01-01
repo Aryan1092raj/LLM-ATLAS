@@ -121,6 +121,9 @@ def main() -> int:
             found = parse(fetch_json(url, use_cache=False, user_agent=CLIENT), models)
             if not found:
                 raise ValueError("no models matched")
+            earlier = len(out.get(key, {}).get("models", {}))
+            if len(found) < earlier / 2:
+                raise ValueError(f"only {len(found)} models matched, {earlier} last time")
             out[key] = {**info, "fetched_at": now(), "models": found}
             log.info("%s: %d models", key, len(found))
         except Exception as e:
