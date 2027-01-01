@@ -75,6 +75,7 @@ function Shell() {
   }, [data]);
 
   const navItems = [
+    { id: "home", label: "Home", to: "/" },
     { id: "rankings", label: "Rankings", to: "/rankings" },
     { id: "models", label: "Models", to: "/models" },
     { id: "compare", label: "Compare", to: "/compare" },
