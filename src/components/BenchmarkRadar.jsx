@@ -9,7 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer
 } from "recharts";
-import { fmtScore } from "../lib/format";
+import { fmtScore, radarBenchmarks } from "../lib/format";
 import { seriesColors } from "../lib/palette";
 import Bars3D, { ViewToggle } from "./Bars3D";
 import "./BenchmarkRadar.css";
@@ -67,9 +67,7 @@ function getScore(model, name) {
 export default function BenchmarkRadar({ models }) {
   const [flat, setFlat] = useState(true);
   const { data, axes, legendLabels, groups, series } = useMemo(() => {
-    const allBn = new Set();
-    models.forEach((m) => (m.benchmarks || []).forEach((b) => allBn.add(b.benchmark_name)));
-    const axes = Array.from(allBn).sort();
+    const axes = radarBenchmarks(models);
 
     const maxPerAxis = axes.map((axis) => {
       let max = 0;
@@ -121,7 +119,7 @@ export default function BenchmarkRadar({ models }) {
     );
   }
 
-  const noDataModels = models.filter((m) => (m.benchmarks || []).length === 0);
+  const noDataModels = models.filter((m) => radarBenchmarks([m]).length === 0);
 
   return (
     <div className="radar clay clay--md">

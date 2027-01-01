@@ -1,19 +1,22 @@
 import React, { useContext, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
-import { fmtPrice, pickHeadlineBenchmark } from "../lib/format";
+import { fmtCost, fmtPrice, pickHeadlineBenchmark, priceSource } from "../lib/format";
+import { workloadCost } from "../lib/rankings";
+import NumberField from "../components/NumberField";
+import WorkloadFields, { WORKLOAD_DEFAULTS, toAmount, toWorkload } from "../components/WorkloadFields";
 import "./CalculatorPage.css";
 
 const PAGE_SIZE = 15;
 const MAX_SUGGESTIONS = 8;
 const SCORE_FLOORS = [0, 1150, 1250, 1350, 1450];
 
-const toMillions = (text) => Math.max(0, Number(text) || 0);
-
 export default function CalculatorPage() {
   const { allModels } = useContext(DataContext);
-  const [input, setInput] = useState("10");
-  const [output, setOutput] = useState("2");
+  const [usage, setUsage] = useState(WORKLOAD_DEFAULTS);
+  const [requests, setRequests] = useState("");
+  const workload = useMemo(() => toWorkload(usage), [usage]);
+  const requestCount = toAmount(requests);
   const [floor, setFloor] = useState(1150);
   const [search, setSearch] = useState("");
   const [pickedIds, setPickedIds] = useState([]);
@@ -28,15 +31,15 @@ export default function CalculatorPage() {
     [allModels]
   );
 
-  const rows = useMemo(() => {
-    const cost = ({ price }) =>
-      toMillions(input) * price.input_price_per_m + toMillions(output) * price.output_price_per_m;
-    return priced
-      // A model the user picked by hand is shown whatever its score.
-      .filter((r) => (pickedIds.length ? pickedIds.includes(r.model.id) : !floor || r.score >= floor))
-      .map((r) => ({ ...r, cost: cost(r) }))
-      .sort((a, b) => a.cost - b.cost);
-  }, [priced, input, output, floor, pickedIds]);
+  const rows = useMemo(
+    () =>
+      priced
+        // A model the user picked by hand is shown whatever its score.
+        .filter((r) => (pickedIds.length ? pickedIds.includes(r.model.id) : !floor || r.score >= floor))
+        .map((r) => ({ ...r, cost: workloadCost(r.model, workload) }))
+        .sort((a, b) => a.cost - b.cost),
+    [priced, workload, floor, pickedIds]
+  );
 
   const query = search.trim().toLowerCase();
   const suggestions = query
@@ -62,18 +65,8 @@ export default function CalculatorPage() {
       </header>
 
       <section className="calc__panel clay fx-rise" aria-label="Your usage">
-        <label className="calc__field">
-          <span>Input tokens (millions / month)</span>
-          <span className="field">
-            <input type="number" min="0" inputMode="decimal" value={input} onChange={(e) => setInput(e.target.value)} />
-          </span>
-        </label>
-        <label className="calc__field">
-          <span>Output tokens (millions / month)</span>
-          <span className="field">
-            <input type="number" min="0" inputMode="decimal" value={output} onChange={(e) => setOutput(e.target.value)} />
-          </span>
-        </label>
+        <WorkloadFields value={usage} update={(changes) => setUsage((prev) => ({ ...prev, ...changes }))} />
+        <NumberField label="Requests a month (optional)" value={requests} onChange={setRequests} />
         <label className="calc__field">
           <span>Minimum Arena ELO</span>
           <select
@@ -132,8 +125,8 @@ export default function CalculatorPage() {
         </div>
       </section>
 
-      <div className="calc__results clay fx-rise">
-        <table className="calc__table">
+      <div className="calc__results clay fx-rise" role="region" aria-label="Monthly cost by model" tabIndex={0}>
+        <table className="calc__table calc__table--prices">
           <thead>
             <tr>
               <th scope="col">Model</th>
@@ -153,7 +146,14 @@ export default function CalculatorPage() {
                 <td>{score == null ? "—" : Math.round(score)}</td>
                 <td>{fmtPrice(price.input_price_per_m)}</td>
                 <td>{fmtPrice(price.output_price_per_m)}</td>
-                <td className="calc__cost">${cost.toFixed(2)}</td>
+                <td>
+                  <span className="calc__cost">{fmtCost(cost)}</span>
+                  {requestCount > 0 && <small>{fmtCost(cost / requestCount)} per request</small>}
+                  {workload.cached > 0 && price.cache_read_price_per_m == null && (
+                    <small>No published cache price, full input price used</small>
+                  )}
+                  <small>{priceSource(price)}</small>
+                </td>
               </tr>
             ))}
             {!rows.length && (

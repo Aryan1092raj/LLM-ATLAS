@@ -6,7 +6,7 @@ import "./App.css";
 
 import { useLiveData } from "./hooks/useLiveData";
 import { buildCatalog } from "./lib/catalog";
-import { describePage } from "./lib/seo";
+import { usePageMetadata } from "./hooks/usePageMetadata";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import LoadingScreen from "./components/LoadingScreen";
@@ -31,6 +31,8 @@ const ChangelogPage = lazyPage("/changelog", () => import("./pages/ChangelogPage
 const CalculatorPage = lazyPage("/calculator", () => import("./pages/CalculatorPage"));
 const FinderPage = lazyPage("/finder", () => import("./pages/FinderPage"));
 const ExplorePage = lazyPage("/explore", () => import("./pages/ExplorePage"));
+const RankingsPage = lazyPage("/rankings", () => import("./pages/RankingsPage"));
+const ModelsPage = lazyPage("/models", () => import("./pages/ModelsPage"));
 const AdminPage = lazyPage("/admin", () => import("./pages/AdminPage"));
 
 function LoadError({ message }) {
@@ -72,6 +74,8 @@ function Shell() {
 
   const navItems = [
     { id: "home", label: "Home", to: "/" },
+    { id: "rankings", label: "Rankings", to: "/rankings" },
+    { id: "models", label: "Models", to: "/models" },
     { id: "compare", label: "Compare", to: "/compare" },
     { id: "calculator", label: "Calculator", to: "/calculator" },
     { id: "explore", label: "3D Map", to: "/explore" },
@@ -82,6 +86,8 @@ function Shell() {
 
   const activeId = (() => {
     const p = location.pathname;
+    if (p.startsWith("/rankings")) return "rankings";
+    if (p.startsWith("/models")) return "models";
     if (p.startsWith("/compare")) return "compare";
     if (p.startsWith("/calculator")) return "calculator";
     if (p.startsWith("/explore")) return "explore";
@@ -101,9 +107,7 @@ function Shell() {
     if (navigationType !== "POP") window.scrollTo(0, 0);
   }, [location.pathname, navigationType]);
 
-  useEffect(() => {
-    if (data) document.title = describePage(location.pathname, ctxValue).title;
-  }, [location.pathname, data, ctxValue]);
+  usePageMetadata(location.pathname, ctxValue);
 
   if (error) return <LoadError message={error} />;
 
@@ -129,6 +133,9 @@ function Shell() {
                 <Route path="/finder" element={<FinderPage />} />
                 <Route path="/calculator" element={<CalculatorPage />} />
                 <Route path="/explore" element={<ExplorePage />} />
+                <Route path="/rankings" element={<RankingsPage />} />
+                <Route path="/rankings/:slug" element={<RankingsPage />} />
+                <Route path="/models" element={<ModelsPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/families" element={<FamiliesPage />} />
                 <Route path="/family/:familyId" element={<FamilyExplainerPage />} />
