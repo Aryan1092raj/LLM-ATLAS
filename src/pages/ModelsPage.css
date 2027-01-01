@@ -1,0 +1,8 @@
+.models__message { margin-top: var(--s-4); }
+.models__message .btn { margin-top: var(--s-3); }
+
+.models-table td:first-child { min-width: 200px; overflow-wrap: anywhere; }
+.models-table :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) { text-align: left; }
+.models-table__plain { font-weight: 700; }
+
+.models-pages { display: flex; align-items: center; justify-content: center; gap: var(--s-4); margin: var(--s-5) 0; }
