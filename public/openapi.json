@@ -639,6 +639,14 @@
             "type": "string",
             "description": "Defaults to undisclosed. Other stored values include verified and reported."
           },
+          "hugging_face_repo": {
+            "type": ["string", "null"],
+            "description": "Hugging Face repo (owner/name) with the model files, or null when no repo is known."
+          },
+          "download_url": {
+            "type": ["string", "null"],
+            "description": "Hugging Face page listing the model files, or null when no repo is known."
+          },
           "architecture_specs": {
             "$ref": "#/components/schemas/ArchitectureSpecs"
           },
@@ -711,6 +719,10 @@
           "id": {
             "type": "string",
             "description": "Unique model id, matched ignoring case. Merged ids remain in aliases."
+          },
+          "hugging_face_repo": {
+            "type": "string",
+            "description": "Hugging Face repo (owner/name) with the model files. Omitted when no repo is known."
           },
           "name": {
             "type": "string"
