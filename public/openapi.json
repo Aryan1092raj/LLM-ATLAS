@@ -315,6 +315,31 @@
         }
       }
     },
+    "/measurements.json": {
+      "get": {
+        "operationId": "getMeasurements",
+        "summary": "Price history, Amazon Bedrock prices and energy results",
+        "description": "Keys are model ids from /data.json. price_history points are [date, input, output] in USD per 1M tokens and are added only when a price changes.",
+        "responses": {
+          "200": {
+            "description": "The measurements.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["price_history"],
+                  "properties": {
+                    "price_history": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "array" } } },
+                    "bedrock": { "type": "object" },
+                    "energy": { "type": "object" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/registry.json": {
       "get": {
         "operationId": "getRegistry",

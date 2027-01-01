@@ -37,7 +37,8 @@ export default function CompanyPage() {
         <div>
           <h1 style={{ margin: 0 }}>{company.name}</h1>
           <p style={{ color: "var(--clay-ink-soft)", marginTop: 4 }}>
-            {company.models.length} model{company.models.length === 1 ? "" : "s"} tracked.
+            {company.models.length} model{company.models.length === 1 ? "" : "s"} tracked.{" "}
+            <a className="text-link" href={`/feed.xml?company=${encodeURIComponent(company.key)}`}>RSS alerts for new models and prices</a>
           </p>
         </div>
       </header>

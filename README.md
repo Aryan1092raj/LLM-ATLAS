@@ -57,9 +57,10 @@ python3 pipeline/run.py
 | [`/api/v1/benchmarks`](https://llm-atlas.pages.dev/api/v1/benchmarks) | Results for one benchmark or benchmark names with counts |
 | [`/data.json`](https://llm-atlas.pages.dev/data.json) | The full dataset |
 | [`/registry.json`](https://llm-atlas.pages.dev/registry.json) | Model registry with sources, tiers and metadata |
+| [`/measurements.json`](https://llm-atlas.pages.dev/measurements.json) | Price history, Amazon Bedrock prices and ML.ENERGY results |
 | [`/openapi.json`](https://llm-atlas.pages.dev/openapi.json) | OpenAPI 3.1 description |
 | [`/llms-full.txt`](https://llm-atlas.pages.dev/llms-full.txt) | Full reference for agents |
-| [`/feed.xml`](https://llm-atlas.pages.dev/feed.xml) | RSS feed of new models |
+| [`/feed.xml`](https://llm-atlas.pages.dev/feed.xml) | RSS feed of new models and price changes. `?company=openai` limits it to one company |
 
 ## Project layout
 

@@ -38,6 +38,14 @@ Always present on each entry: `id`, `publisher`, `task`, `sources`, `tier`. Keys
 - `relation`: Hugging Face's value: `finetune`, `quantized`, `adapter`, `merge`.
 - `page`: the data.json model id, only when the model has a page on this site.
 
+### /measurements.json
+
+Shape: `{ price_history, bedrock, energy }`. Model keys are data.json ids.
+
+- `price_history[id]`: `[date, input, output]` points, USD per 1M tokens on OpenRouter. A point is added only when the price changed. Starts 2026-12-23, checked about weekly.
+- `bedrock.models[id]`: standard on-demand Amazon Bedrock price in `bedrock.region`, USD per 1M tokens.
+- `energy.models[id]`: ML.ENERGY benchmark result (Apache 2.0) for the chat task: GPU joules per output token, median gap between tokens in ms, GPUs, load and precision. It is the lowest-energy run with a gap of 50 ms or less.
+
 ## APIs
 
 Base URL: https://llm-atlas.pages.dev
@@ -238,6 +246,8 @@ The value frontier keeps models for which no cheaper model has an equal or highe
 - Hugging Face Hub: model metadata, config files, downloads, likes, base models and licences.
 - Hugging Face Open LLM Leaderboard: IFEval, BBH, MATH, GPQA, MUSR and MMLU-Pro scores.
 - Epoch AI Notable Models: historical compute and release dates as a cross-check.
+- Amazon Bedrock public price list: on-demand prices.
+- ML.ENERGY benchmark, Apache 2.0: GPU energy and speed of open-weight models.
 - Ollama library: additional registry entries.
 - Model cards and arXiv papers: architecture details not present in a config file, added manually as needed.
 
@@ -249,7 +259,7 @@ The weekly data job on GitHub Actions fetches new models, benchmark scores and m
 
 ## Known gaps
 
-- Latency and throughput are not measured.
+- Latency and throughput of hosted APIs are not measured. Energy and speed exist only for some open-weight models, on the hardware named in /measurements.json.
 - Models released before 2023 are not tracked.
 - Fine-tunes and quantizations are filtered from the primary list; they are recorded as aliases or base-model links where possible.
 - Looped and hybrid attention/SSM families are sparse in the dataset.
@@ -275,6 +285,8 @@ The weekly data job on GitHub Actions fetches new models, benchmark scores and m
 - https://llm-atlas.pages.dev/cheapest-llm-for-repeated-context — cheapest API when most input is cached
 - https://llm-atlas.pages.dev/largest-context-window — models by advertised context window
 - https://llm-atlas.pages.dev/best-open-weight-llm — open-weight models by Arena score
+- https://llm-atlas.pages.dev/llm-price-changes — dated log of API price changes
+- https://llm-atlas.pages.dev/llm-energy-use — measured energy per token of open-weight models
 - https://llm-atlas.pages.dev/families — architecture families
 - https://llm-atlas.pages.dev/methodology — sources and formulas
 - https://llm-atlas.pages.dev/compare — side-by-side comparisons
@@ -284,4 +296,4 @@ The weekly data job on GitHub Actions fetches new models, benchmark scores and m
 - https://llm-atlas.pages.dev/timeline — release timeline
 - https://llm-atlas.pages.dev/changelog — data changes
 - https://llm-atlas.pages.dev/sitemap.xml — sitemap
-- https://llm-atlas.pages.dev/feed.xml — RSS feed of new models
+- https://llm-atlas.pages.dev/feed.xml — RSS feed of new models and price changes; add `?company=<key>` for one company

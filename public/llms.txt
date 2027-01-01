@@ -27,6 +27,9 @@ Each page answers one question in its first paragraph, from the current data.
 - [Which LLM is cheapest when you resend the same context?](https://llm-atlas.pages.dev/cheapest-llm-for-repeated-context)
 - [Which LLM has the largest context window?](https://llm-atlas.pages.dev/largest-context-window)
 - [What is the best open-weight LLM?](https://llm-atlas.pages.dev/best-open-weight-llm)
+- [Which LLM API prices changed?](https://llm-atlas.pages.dev/llm-price-changes)
+- [Which LLM uses the least energy?](https://llm-atlas.pages.dev/llm-energy-use)
+- [Price history, Amazon Bedrock prices and energy data as JSON](https://llm-atlas.pages.dev/measurements.json)
 
 ## Pages
 
