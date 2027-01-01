@@ -48,105 +48,29 @@ const REGISTRY = {
 
 const cache = new Map();
 
+// Only models whose published design the drawing was made for. A similar name is not evidence of the same internals.
+const DIAGRAMS = {
+  "gpt2-xl": "GPT-2",
+  "deepseek-v3": "DeepSeek-V3",
+  "deepseek-chat-v3-0324": "DeepSeek-V3",
+  "deepseek-r1": "DeepSeek-R1",
+  "deepseek-r1-0528": "DeepSeek-R1",
+  "falcon-7b": "Falcon7BArchitecture",
+  "falcon-7b-instruct": "Falcon7BArchitecture",
+  "falcon-40b": "Falcon40BArchitecture",
+  "falcon-40b-instruct": "Falcon40BArchitecture",
+  "falcon-180b": "Falcon180BArchitecture",
+  "falcon3-1b-base": "Falcon3_1B_BaseArchitecture",
+  "falcon3-3b-base": "Falcon3_3B_BaseArchitecture",
+  "falcon3-7b-base": "Falcon3_7B_BaseArchitecture",
+  "falcon3-10b-base": "Falcon3_10B_BaseArchitecture",
+  "falcon3-mamba-7b-base": "Falcon3_Mamba_7BArchitecture",
+};
+
 export function resolveDiagramKey(modelOrName) {
-  let name = "";
-  let mId = "";
-
-  if (typeof modelOrName === "string") {
-    name = modelOrName.toLowerCase();
-    mId = modelOrName.toLowerCase();
-  } else if (modelOrName && typeof modelOrName === "object") {
-    name = (modelOrName.name || "").toLowerCase();
-    mId = (modelOrName.id || "").toLowerCase();
-  }
-
-  // Exact & pattern heuristics for flagship models
-  if (name.includes("gpt-4o") || mId.includes("gpt-4o")) return "GPT-4o";
-  if (name.includes("o1-mini") || mId.includes("o1-mini")) return "GPT-o1-mini";
-  if (
-    name.includes("o1") ||
-    mId.includes("o1") ||
-    name.includes("o3") ||
-    mId.includes("o3") ||
-    name.includes("gpt-5") ||
-    mId.includes("gpt-5")
-  )
-    return "GPT-o1-preview";
-  if (name.includes("gpt-4") || mId.includes("gpt-4")) return "GPT-4Architecture";
-  if (name.includes("gpt-3.5") || mId.includes("gpt-3.5")) return "GPT-3.5";
-  if (name.includes("gpt-3") || mId.includes("gpt-3")) return "GPT-3";
-  if (name.includes("gpt-2") || mId.includes("gpt-2")) return "GPT-2";
-  if (name.includes("gpt-1") || mId.includes("gpt-1")) return "GPT-1";
-
-  if (name.includes("opus") || mId.includes("opus")) return "Claude3Opus";
-  if (name.includes("haiku") || mId.includes("haiku"))
-    return name.includes("3.5") || mId.includes("3.5") || name.includes("4")
-      ? "Claude35Haiku"
-      : "Claude3Haiku";
-  if (
-    name.includes("sonnet") ||
-    mId.includes("sonnet") ||
-    name.includes("claude") ||
-    mId.includes("claude")
-  )
-    return "Claude3Sonnet";
-  if (name.includes("claude-2") || mId.includes("claude-2")) return "Claude2";
-
-  if (name.includes("deepseek") || mId.includes("deepseek")) {
-    if (name.includes("r1") || mId.includes("r1")) return "DeepSeek-R1";
-    if (name.includes("coder") || mId.includes("coder"))
-      return "DeepSeekCoderV2Architecture";
-    return "DeepSeek-V3";
-  }
-
-  if (name.includes("gemini") || mId.includes("gemini")) {
-    if (name.includes("nano") || mId.includes("nano")) return "GeminiNano1Architecture";
-    if (name.includes("ultra") || mId.includes("ultra")) return "GeminiUltraArchitecture";
-    if (
-      name.includes("1.5") ||
-      mId.includes("1.5") ||
-      name.includes("2.5") ||
-      mId.includes("2.5")
-    )
-      return "Gemini15Architecture";
-    return "Gemini";
-  }
-
-  if (name.includes("gemma") || mId.includes("gemma")) return "GeminiBaseArchitecture";
-
-  if (name.includes("llama") || mId.includes("llama")) {
-    if (name.includes("guard") || mId.includes("guard") || name.includes("instruct"))
-      return "LlamaInstructArchitecture";
-    if (name.includes("2") || mId.includes("2")) return "Llama2";
-    return "Llama";
-  }
-
-  if (name.includes("qwen") || mId.includes("qwen")) {
-    if (name.includes("coder") || mId.includes("coder")) return "CodeQwenArchitecture";
-    if (name.includes("math") || mId.includes("math")) return "MathQwenArchitecture";
-    if (name.includes("chat") || mId.includes("chat")) return "QwenChatArchitecture";
-    return "Qwen";
-  }
-
-  if (name.includes("falcon") || mId.includes("falcon")) {
-    if (name.includes("mamba") || mId.includes("mamba")) return "Falcon3_Mamba_7BArchitecture";
-    if (name.includes("10b") || mId.includes("10b")) return "Falcon3_10B_BaseArchitecture";
-    if (name.includes("1b") || mId.includes("1b")) return "Falcon3_1B_BaseArchitecture";
-    if (name.includes("3b") || mId.includes("3b")) return "Falcon3_3B_BaseArchitecture";
-    if (name.includes("7b") || mId.includes("7b")) return "Falcon3_7B_BaseArchitecture";
-    if (name.includes("180b") || mId.includes("180b")) return "Falcon180BArchitecture";
-    if (name.includes("40b") || mId.includes("40b")) return "Falcon40BArchitecture";
-    return "Falcon7BArchitecture";
-  }
-
-  if (name.includes("janus") || mId.includes("janus")) return "JanusProArchitecture";
-  if (name.includes("dall") || mId.includes("dall")) return "Dalle3Architecture";
-  if (name.includes("sora") || mId.includes("sora")) return "SoraArchitecture";
-  if (name.includes("whisper") || mId.includes("whisper")) return "WhisperArchitecture";
-  if (name.includes("embed") || mId.includes("embed")) return "EmbeddingModelsArchitecture";
-
-  // Fallback to ParametricArchitecture for any other model
-  return "ParametricArchitecture";
+  const id = typeof modelOrName === "string" ? modelOrName : modelOrName?.id || "";
+  const key = id.toLowerCase().split("/").pop();
+  return Object.hasOwn(DIAGRAMS, key) ? DIAGRAMS[key] : "ParametricArchitecture";
 }
 
 /** Closed designs are not public, and the parametric drawing is the same for every model. */
