@@ -9,6 +9,7 @@ import { buildCatalog } from "./lib/catalog";
 import { usePageMetadata } from "./hooks/usePageMetadata";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import LearnLayout from "./components/LearnLayout";
 import LoadingScreen from "./components/LoadingScreen";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -81,12 +82,7 @@ function Shell() {
     { id: "models", label: "Models", to: "/models" },
     { id: "compare", label: "Compare", to: "/compare" },
     { id: "calculator", label: "Calculator", to: "/calculator" },
-    { id: "more", label: "More", items: [
-      { id: "explore", label: "3D Map", to: "/explore" },
-      { id: "families", label: "Families", to: "/families" },
-      { id: "timeline", label: "Timeline", to: "/timeline" },
-      { id: "methodology", label: "Methodology", to: "/methodology" }
-    ] }
+    { id: "learn", label: "Learn", to: "/families" }
   ];
 
   const activeId = (() => {
@@ -95,10 +91,7 @@ function Shell() {
     if (p.startsWith("/models")) return "models";
     if (p.startsWith("/compare")) return "compare";
     if (p.startsWith("/calculator")) return "calculator";
-    if (p.startsWith("/explore")) return "explore";
-    if (p.startsWith("/families") || p.startsWith("/family/")) return "families";
-    if (p.startsWith("/timeline")) return "timeline";
-    if (p.startsWith("/methodology")) return "methodology";
+    if (/^\/(families|family|timeline|explore|methodology)(\/|$)/.test(p)) return "learn";
     if (p.startsWith("/developers")) return "developers";
     if (p.startsWith("/changelog")) return "changelog";
     if (p === "/" || p === "") return "home";
@@ -138,16 +131,18 @@ function Shell() {
                 <Route path="/compare/:pair" element={<ComparePage />} />
                 <Route path="/finder" element={<FinderPage />} />
                 <Route path="/calculator" element={<CalculatorPage />} />
-                <Route path="/explore" element={<ExplorePage />} />
                 <Route path="/rankings" element={<RankingsPage />} />
                 <Route path="/rankings/:slug" element={<RankingsPage />} />
                 {Object.keys(ANSWER_PAGES).map((path) => <Route key={path} path={path} element={<AnswerPage path={path} />} />)}
                 <Route path="/models" element={<ModelsPage />} />
                 <Route path="/admin" element={<AdminPage />} />
-                <Route path="/families" element={<FamiliesPage />} />
+                <Route element={<LearnLayout />}>
+                  <Route path="/families" element={<FamiliesPage />} />
+                  <Route path="/timeline" element={<TimelinePage />} />
+                  <Route path="/explore" element={<ExplorePage />} />
+                  <Route path="/methodology" element={<MethodologyPage />} />
+                </Route>
                 <Route path="/family/:familyId" element={<FamilyExplainerPage />} />
-                <Route path="/timeline" element={<TimelinePage />} />
-                <Route path="/methodology" element={<MethodologyPage />} />
                 <Route path="/developers" element={<DevelopersPage />} />
                 <Route path="/changelog" element={<ChangelogPage />} />
                 <Route path="*" element={<NotFoundPage />} />
