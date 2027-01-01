@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from enrich.enrich import refresh_model
+from enrich.enrich import drop_foreign_aliases, refresh_model
 from lib import RunStats
 from normalize import CanonicalIndex, process_source
 
@@ -92,6 +92,19 @@ class TestRefresh(unittest.TestCase):
         refresh_model(self.model, sources)
         self.assertEqual({b["benchmark_name"]: b["score"] for b in self.model["benchmarks"]},
                          {"Arena-ELO": 3, "Arena-ELO-Webdev": 2})
+
+    def test_typed_arena_score_gives_way_to_the_published_one(self):
+        self.model.pop("_added_from", None)
+        self.model["benchmarks"] = [{"benchmark_name": "Arena-ELO", "score": 1, "source": "seed/manual"},
+                                    {"benchmark_name": "MATH", "score": 2, "source": "paper"}]
+        fresh = {"benchmark_name": "Arena-ELO", "score": 3, "source": "lmarena-hf"}
+        refresh_model(self.model, {"prices": {}, "leaderboard": {}, "arena": {"=one": {"Arena-ELO": fresh}}})
+        self.assertEqual({b["benchmark_name"]: b["score"] for b in self.model["benchmarks"]}, {"MATH": 2, "Arena-ELO": 3})
+
+    def test_alias_that_is_another_model_is_dropped(self):
+        data = {"companies": {"a": {"models": [{"id": "a/old", "aliases": ["old", "A/new"]}, {"id": "a/new", "aliases": ["a/new"]}]}}}
+        drop_foreign_aliases(data)
+        self.assertEqual([m["aliases"] for m in data["companies"]["a"]["models"]], [["old"], ["a/new"]])
 
     def test_missing_sources_keep_old_values(self):
         before = copy.deepcopy(self.model)

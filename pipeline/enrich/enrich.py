@@ -326,8 +326,8 @@ def drop_foreign_aliases(data: dict) -> None:
     models = [m for c in data["companies"].values() for m in c.get("models") or []]
     ids = {m["id"].lower() for m in models}
     for model in models:
-        own = model["id"].lower()
-        model["aliases"] = [a for a in model.get("aliases") or [] if a.lower() == own or a.lower() not in ids]
+        if model.get("aliases"):
+            model["aliases"] = [a for a in model["aliases"] if a.lower() == model["id"].lower() or a.lower() not in ids]
 
 
 def index_sources() -> dict[str, dict]:
@@ -373,8 +373,12 @@ def refresh_model(model: dict, sources: dict[str, dict]) -> None:
         if model.get("_added_from") == "openrouter":
             _refresh_disclosure(model, live)
 
-    # Curated benchmarks are hand-checked; only pipeline-added models are refreshed.
+    # Curated models keep their hand-checked rows, except Arena scores typed in without a source.
     if not model.get("_added_from"):
+        published = sources["arena"].get("=" + _model_key(model["id"])) or {}
+        replaceable = {b["benchmark_name"] for b in model.get("benchmarks") or [] if b.get("source") in ("seed/manual", "lmarena-hf")}
+        if replaceable & published.keys():
+            model["benchmarks"] = [b for b in model["benchmarks"] if b["benchmark_name"] not in published] + list(published.values())
         return
     rows = list(model.get("benchmarks") or [])
     if sources["leaderboard"]:
