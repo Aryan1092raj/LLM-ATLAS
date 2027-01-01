@@ -24,13 +24,6 @@ export const API_ENDPOINTS = [
     example: "/api/v1/models?q=claude&sort=score&limit=5"
   },
   {
-    path: "/api/v1/live-prices",
-    title: "Live prices",
-    text: "Each model id maps to four values: input price, output price, context window and cache read price.",
-    params: [],
-    example: "/api/v1/live-prices"
-  },
-  {
     path: "/api/v1/benchmarks",
     title: "Benchmarks",
     text: "Scores for one benchmark, highest first. Without a benchmark name, it lists every name you can use.",
@@ -51,6 +44,13 @@ export const API_ENDPOINTS = [
       ["offset", "How many to skip, for paging"]
     ],
     example: "/api/v1/architectures?model=deepseek/deepseek-r1"
+  },
+  {
+    path: "/api/v1/live-prices",
+    title: "Live prices",
+    text: "Each model id maps to four values: input price, output price, context window and cache read price.",
+    params: [],
+    example: "/api/v1/live-prices"
   }
 ];
 
@@ -58,12 +58,14 @@ const QUICK_URL = `${API_BASE}/api/v1/models?sort=score&limit=5`;
 
 export const API_SAMPLES = [
   ["Terminal", `curl "${QUICK_URL}"`],
-  ["JavaScript", `const res = await fetch("${QUICK_URL}");
+  ["JavaScript", `const url = "${API_BASE}/api/v1/models";
+const res = await fetch(url + "?sort=score&limit=5");
 const { models } = await res.json();
 console.log(models.map((m) => m.name));`],
   ["Python", `import requests
 
-res = requests.get("${API_BASE}/api/v1/models", params={"sort": "score", "limit": 5})
+url = "${API_BASE}/api/v1/models"
+res = requests.get(url, params={"sort": "score", "limit": 5})
 for model in res.json()["models"]:
     print(model["name"])`]
 ];
