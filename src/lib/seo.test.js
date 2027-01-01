@@ -1,5 +1,5 @@
 import { buildCatalog } from "./catalog";
-import { breadcrumbJson, describePage } from "./seo";
+import { breadcrumbJson, canonicalUrlTag, dataNote, describePage } from "./seo";
 
 const catalog = buildCatalog({
   companies: {
@@ -71,4 +71,27 @@ test("answer pages keep their heading and canonical, with or without data", () =
 test('catalog lookup ignores casing in primary ids and aliases', () => {
   expect(catalog.findModel('ACME/ONE')).toBe(catalog.allModels[0]);
   expect(catalog.findModel('ONE-LATEST')).toBe(catalog.allModels[0]);
+});
+
+test("model tables omit delisted prices", () => {
+  const delisted = buildCatalog({ companies: { acme: { name: "Acme", models: [{ id: "acme/gone", name: "Gone", pricing: [{ provider: "openrouter", input_price_per_m: 9, output_price_per_m: 12, delisted: true }], benchmarks: [{ benchmark_name: "Arena-ELO", score: 1200, score_lower: 1190, score_upper: 1210, sample_count: 25 }] }] } } });
+  expect(describePage("/company/acme", delisted).body()).toContain("<td>—</td><td>—</td>");
+  const ranking = describePage("/rankings/overall", delisted).body();
+  expect(ranking).toContain("<td>—</td>");
+  expect(ranking).not.toContain("$9.00 in / $12.00 out");
+});
+
+test("agent ranking tables label sample counts as sessions", () => {
+  const agent = buildCatalog({ companies: { acme: { name: "Acme", models: [{ id: "acme/agent", name: "Agent", benchmarks: [{ benchmark_name: "Arena-Agent", score: 80, sample_count: 25, source_url: "https://example.test" }] }] } } });
+  expect(describePage("/rankings/agents", agent).body()).toContain("<th>Sessions</th>");
+  expect(describePage("/rankings/agents", agent).body()).not.toContain("<th>Votes</th>");
+});
+
+test("price fetch time is only shown when live prices were fetched", () => {
+  expect(dataNote({ api: "/data" }, { data: { last_updated: "2027-01-01" } })).not.toContain("Prices fetched");
+  expect(dataNote({ api: "/data" }, { data: { last_updated: "2027-01-01" } }, "2027-01-01T12:34:00Z")).toContain("Prices fetched <time datetime=\"2027-01-01T12:34:00Z\">2027-01-01T12:34:00Z</time>");
+});
+
+test("404 pages do not get an Open Graph URL", () => {
+  expect(canonicalUrlTag("https://llm-atlas.pages.dev", describePage("/missing", catalog))).toBe("");
 });
