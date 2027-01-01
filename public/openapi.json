@@ -916,7 +916,7 @@
       },
       "LivePriceTuple": {
         "type": "array",
-        "description": "[input price per 1M tokens, output price per 1M tokens, context window tokens or null].",
+        "description": "[input price per 1M tokens, output price per 1M tokens, context window tokens or null, cached input price per 1M tokens or null].",
         "prefixItems": [
           {
             "type": "number"
@@ -929,10 +929,17 @@
               "integer",
               "null"
             ]
+          },
+          {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Cached input price per 1M tokens."
           }
         ],
-        "minItems": 3,
-        "maxItems": 3
+        "minItems": 4,
+        "maxItems": 4
       },
       "LivePricesResponse": {
         "type": "object",
@@ -948,7 +955,7 @@
           },
           "prices": {
             "type": "object",
-            "description": "Lowercased model id mapped to [input_per_m, output_per_m, context_window].",
+            "description": "Lowercased model id mapped to [input_per_m, output_per_m, context_window, cache_read_per_m].",
             "additionalProperties": {
               "$ref": "#/components/schemas/LivePriceTuple"
             }

@@ -3,7 +3,7 @@ function updateModel(model, prices, fetchedAt) {
   const live = ids.map((id) => prices[id.toLowerCase()]).find(Boolean);
   if (!live) return model;
 
-  const [input, output, contextWindow] = live;
+  const [input, output, contextWindow, cacheRead] = live;
   const fresh = {
     provider: "openrouter",
     input_price_per_m: input,
@@ -18,8 +18,8 @@ function updateModel(model, prices, fetchedAt) {
     ...model,
     // Pages show pricing[0], so keep the row order.
     pricing: known
-      ? pricing.map((p) => (p.provider === "openrouter" ? { ...p, ...fresh, cache_read_price_per_m: p.cache_read_price_per_m, cache_write_price_per_m: p.cache_write_price_per_m } : p))
-      : [...pricing, fresh],
+      ? pricing.map((p) => (p.provider === "openrouter" ? { ...p, ...fresh, cache_read_price_per_m: cacheRead === undefined ? p.cache_read_price_per_m : cacheRead, cache_write_price_per_m: p.cache_write_price_per_m } : p))
+      : [...pricing, { ...fresh, cache_read_price_per_m: cacheRead ?? null }],
     architecture_specs: { ...specs, context_window: specs.context_window || contextWindow },
   };
 }

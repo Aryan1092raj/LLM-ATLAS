@@ -1,4 +1,4 @@
-// Slim live prices: { prices: { "<lowercased model id>": [inputPerM, outputPerM, contextWindow] } }.
+// Slim live prices: { prices: { "<lowercased model id>": [inputPerM, outputPerM, contextWindow, cacheReadPerM] } }.
 // Successful responses are cached at the edge for an hour.
 export async function onRequest(context) {
   const cache = caches.default;
@@ -19,7 +19,8 @@ export async function onRequest(context) {
       const output = perMillion(m.pricing?.completion);
       // OpenRouter uses -1 for "varies by routed model".
       if (!(input >= 0 && output >= 0)) continue;
-      const live = [input, output, m.context_length ?? null];
+      const cacheRead = perMillion(m.pricing?.input_cache_read);
+      const live = [input, output, m.context_length ?? null, cacheRead >= 0 ? cacheRead : null];
       prices[m.id.toLowerCase()] = live;
       if (m.hugging_face_id && !m.id.includes(':')) byHuggingFaceId[m.hugging_face_id.toLowerCase()] ??= live;
     }

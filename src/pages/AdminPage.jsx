@@ -53,6 +53,12 @@ export default function AdminPage() {
       </div>
       {error && <p role="alert" className="admin__error">{error}</p>}
 
+      {stats.total.views === 0 && (
+        <p role="status" className="admin__note">
+          Cloudflare recorded no visits in this period. If people did visit, Web Analytics is off: in the Cloudflare dashboard open Workers &amp; Pages, llm-atlas, Metrics, press Enable under Web Analytics, then deploy again. Earlier visits were not recorded.
+        </p>
+      )}
+
       <div className="admin__totals">
         <div className="clay"><strong>{stats.total.visits.toLocaleString()}</strong> visits</div>
         <div className="clay"><strong>{stats.total.views.toLocaleString()}</strong> page views</div>

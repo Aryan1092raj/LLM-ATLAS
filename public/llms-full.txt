@@ -91,12 +91,12 @@ Response:
 {
   "fetched_at": "2027-01-01T00:00:00Z",
   "prices": {
-    "openai/gpt-4o": [2.5, 10, 128000]
+    "openai/gpt-4o": [2.5, 10, 128000, 1.25]
   }
 }
 ```
 
-`fetched_at` is the UTC time the prices were fetched from OpenRouter. Successful responses are cached at the edge for one hour. `prices` maps a lowercased model id to `[input_per_m, output_per_m, context_window]`; `context_window` is an integer or `null`. OpenRouter entries with a negative price (varies by routed model) are skipped. Where OpenRouter provides a Hugging Face id, that id is added as an alias key, then OpenRouter ids take precedence. On failure the API returns HTTP 502 with `{ "error": "..." }`.
+`fetched_at` is the UTC time the prices were fetched from OpenRouter. Successful responses are cached at the edge for one hour. `prices` maps a lowercased model id to `[input_per_m, output_per_m, context_window, cache_read_per_m]`; the last two are `null` when not published. OpenRouter entries with a negative price (varies by routed model) are skipped. Where OpenRouter provides a Hugging Face id, that id is added as an alias key, then OpenRouter ids take precedence. On failure the API returns HTTP 502 with `{ "error": "..." }`.
 
 ### GET /api/v1/architectures
 
