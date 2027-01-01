@@ -73,6 +73,11 @@
   color: var(--clay-ink-soft);
 }
 .model-card__price strong { color: var(--clay-ink); font-weight: 700; font-size: 1rem; }
+.model-card__price-date { color: var(--clay-ink-faint); font-family: var(--font-sans); font-size: 0.72rem; line-height: 1.2; }
+@media (max-width: 420px) {
+  .model-card__price { flex-wrap: wrap; row-gap: 3px; }
+  .model-card__price-date { flex-basis: 100%; }
+}
 
 /* --- StatusChip --------------------------------------------------- */
 
@@ -225,6 +230,8 @@
 }
 .pricing-card__value--text { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--clay-ink-soft); }
 .pricing-card__unit { font-size: 0.75rem; color: var(--clay-ink-soft); font-family: var(--font-sans); margin-left: 4px; font-weight: 600; }
+.pricing-card__checked { margin-top: 3px; color: var(--clay-ink-faint); font-size: 0.78rem; }
+.pricing-card__estimate { grid-column: 1 / -1; color: var(--clay-ink-soft); font-size: 0.88rem; line-height: 1.5; }
 
 /* --- CompareTable ------------------------------------------------- */
 
