@@ -37,6 +37,8 @@ python3 -m unittest discover -s pipeline/tests
 | Prices | OpenRouter, through `/api/v1/live-prices` | Hourly, no CI |
 | New models, context windows | OpenRouter, Hugging Face | Weekly |
 | Benchmarks | LMArena, Open LLM Leaderboard | Weekly |
+| Architecture specs | Hugging Face `config.json`, model cards, arXiv | On detection, then static |
+| Model registry | Hugging Face Hub, OpenRouter, Ollama | Weekly |
 
 The weekly job (`.github/workflows/weekly-data.yml`) commits `public/data.json` only when model data changed. To run the pipeline yourself:
 
@@ -51,7 +53,12 @@ python3 pipeline/run.py
 |---|---|
 | [`/api/v1/models`](https://llm-atlas.pages.dev/api/v1/models) | All models as JSON |
 | [`/api/v1/live-prices`](https://llm-atlas.pages.dev/api/v1/live-prices) | Current OpenRouter prices by model id |
+| [`/api/v1/architectures`](https://llm-atlas.pages.dev/api/v1/architectures) | Architecture summary for one model or a paged list |
+| [`/api/v1/benchmarks`](https://llm-atlas.pages.dev/api/v1/benchmarks) | Results for one benchmark or benchmark names with counts |
 | [`/data.json`](https://llm-atlas.pages.dev/data.json) | The full dataset |
+| [`/registry.json`](https://llm-atlas.pages.dev/registry.json) | Model registry with sources, tiers and metadata |
+| [`/openapi.json`](https://llm-atlas.pages.dev/openapi.json) | OpenAPI 3.1 description |
+| [`/llms-full.txt`](https://llm-atlas.pages.dev/llms-full.txt) | Full reference for agents |
 | [`/feed.xml`](https://llm-atlas.pages.dev/feed.xml) | RSS feed of new models |
 
 ## Project layout
