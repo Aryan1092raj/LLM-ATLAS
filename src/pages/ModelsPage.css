@@ -12,3 +12,16 @@
 .hub-search__list li { padding: 10px 0; overflow-wrap: anywhere; }
 .hub-search__list li + li { border-top: 1px solid var(--clay-line); }
 .hub-search__list small { display: block; color: var(--clay-ink-soft); }
+
+.models-filters__toggle { display: none; }
+@media (max-width: 640px) {
+  .models-filters__toggle { display: inline-flex; justify-content: center; }
+  .models-filters:not(.is-open) > .calc__field:not(:first-child) { display: none; }
+
+  .models-table, .models-table tbody { display: block; }
+  .models-table thead { display: none; }
+  .models-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px var(--s-4); padding: var(--s-4); }
+  .models-table tbody td { padding: 0; text-align: left; overflow-wrap: anywhere; }
+  .models-table tbody td:first-child { grid-column: 1 / -1; font-size: 0.95rem; }
+  .models-table tbody td[data-label]::before { content: attr(data-label); display: block; color: var(--clay-ink-soft); font-size: 0.78rem; }
+}

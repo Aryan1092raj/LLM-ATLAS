@@ -115,6 +115,9 @@ function Registry({ models, updated }) {
   const start = (page - 1) * PAGE_SIZE;
   const rows = filtered.slice(start, start + PAGE_SIZE);
 
+  const [showFilters, setShowFilters] = useState(false);
+  const activeFilters = [task, tier, source, publisher].filter(Boolean).length;
+
   // A new filter starts at the first page.
   const change = (changes) => update({ ...changes, page: DEFAULTS.page });
   const goTo = (next) => {
@@ -134,13 +137,16 @@ function Registry({ models, updated }) {
 
   return (
     <>
-      <section className="calc__panel clay" aria-label="Filters">
+      <section className={`calc__panel clay models-filters ${showFilters ? "is-open" : ""}`} aria-label="Filters">
         <label className="calc__field">
           <span>Search by name or base model</span>
           <span className="field">
             <input type="search" placeholder="e.g. Qwen3" value={value.q} onChange={(e) => change({ q: e.target.value })} />
           </span>
         </label>
+        <button type="button" className="btn models-filters__toggle" aria-expanded={showFilters} onClick={() => setShowFilters((s) => !s)}>
+          {showFilters ? "Hide filters" : `Filters and sorting${activeFilters ? ` (${activeFilters} on)` : ""}`}
+        </button>
         {filter("task", "Task")}
         {filter("tier", "Group", TIERS)}
         {filter("source", "Source", SOURCES)}
@@ -189,12 +195,12 @@ function Registry({ models, updated }) {
                     )}
                     {m.base_model && <small>{RELATIONS[m.relation] || "Based on"} {m.base_model}</small>}
                   </td>
-                  <td>{m.task}</td>
-                  <td>{TIERS[m.tier] || m.tier}</td>
-                  <td>{m.license || "Not stated"}</td>
-                  <td>{count(m.downloads)}</td>
-                  <td>{count(m.likes)}</td>
-                  <td>{fmtDate(m.created_at) || "—"}</td>
+                  <td data-label="Task">{m.task}</td>
+                  <td data-label="Group">{TIERS[m.tier] || m.tier}</td>
+                  <td data-label="Licence">{m.license || "Not stated"}</td>
+                  <td data-label="Downloads">{count(m.downloads)}</td>
+                  <td data-label="Likes">{count(m.likes)}</td>
+                  <td data-label="Created">{fmtDate(m.created_at) || "—"}</td>
                 </tr>
               ))}
             </tbody>

@@ -80,7 +80,7 @@
   display: inline-flex; align-items: center; gap: 6px;
   padding: 4px 10px;
   border-radius: var(--r-pill);
-  font-size: 0.72rem; font-weight: 700;
+  font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.02em;
   box-shadow: var(--clay-shadow-out-sm);
 }
@@ -119,7 +119,7 @@
   display: flex; flex-direction: column; gap: 2px;
 }
 .arch-stat__label {
-  font-size: 0.7rem; font-weight: 700;
+  font-size: 0.78rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.1em;
   color: var(--clay-ink-faint);
 }
@@ -215,7 +215,7 @@
   box-shadow: var(--clay-shadow-in-sm);
 }
 .pricing-card__label {
-  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--clay-ink-faint); font-weight: 700;
   margin-bottom: 6px;
 }

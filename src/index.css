@@ -176,6 +176,8 @@ a, button, select, summary, [role="button"] { cursor: var(--cursor-pointer); }
 }
 .field input {
   flex: 1; min-width: 0;
+  /* The whole field is the target, without growing it. */
+  min-height: 44px; margin: -10px 0;
   border: 0; outline: 0; background: transparent;
   font: inherit; color: var(--clay-ink);
 }

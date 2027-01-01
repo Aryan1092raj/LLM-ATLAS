@@ -17,5 +17,5 @@ export default function MethodologyPage() {
 }
 
 function Section({ title, children }) {
-  return <section className="clay fx-reveal" style={{ padding: 28, marginBottom: 20 }}><h2 style={{ marginTop: 0, marginBottom: 12, fontSize: "1.2rem" }}>{title}</h2><div style={{ color: "var(--clay-ink-soft)", lineHeight: 1.65 }}>{children}</div></section>;
+  return <section className="clay fx-reveal" style={{ padding: 28, marginBottom: 20 }}><h2 style={{ marginTop: 0, marginBottom: 12, fontSize: "1.2rem" }}>{title}</h2><div style={{ color: "var(--clay-ink-soft)", lineHeight: 1.65, maxWidth: "75ch" }}>{children}</div></section>;
 }
