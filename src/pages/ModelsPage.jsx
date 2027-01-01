@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { fmtDate } from "../lib/format";
 import HubSearch from "../components/HubSearch";
 import { useQueryState } from "../components/queryState";
+import { compareRegistryModels } from "../lib/registrySort.mjs";
 import "./CalculatorPage.css";
 import "./ModelsPage.css";
 
@@ -17,11 +18,7 @@ const TIERS = {
 };
 const SOURCES = { huggingface: "Hugging Face", openrouter: "OpenRouter", ollama: "Ollama" };
 const RELATIONS = { finetune: "Fine-tune of", quantized: "Quantized from", adapter: "Adapter for", merge: "Merge of" };
-const SORTS = {
-  downloads: ["Most downloads", (m) => m.downloads],
-  likes: ["Most likes", (m) => m.likes],
-  newest: ["Newest", (m) => Date.parse(m.created_at) || null]
-};
+const SORTS = { downloads: ["Most downloads"], likes: ["Most likes"], newest: ["Newest"] };
 
 const count = (n) => (n == null ? "—" : n.toLocaleString());
 const huggingFaceUrl = (id) => `https://huggingface.co/${id.split("/").map(encodeURIComponent).join("/")}`;
@@ -99,7 +96,6 @@ function Registry({ models, updated }) {
   );
 
   const filtered = useMemo(() => {
-    const key = SORTS[sort][1];
     return models
       .filter(
         (m) =>
@@ -109,7 +105,7 @@ function Registry({ models, updated }) {
           (!publisher || m.publisher === publisher) &&
           (!query || m.id.toLowerCase().includes(query) || m.base_model?.toLowerCase().includes(query))
       )
-      .sort((a, b) => (key(b) ?? -1) - (key(a) ?? -1));
+      .sort((a, b) => compareRegistryModels(a, b, sort));
   }, [models, task, tier, source, publisher, query, sort]);
 
   const knownIds = useMemo(() => new Set(models.map((m) => m.id.toLowerCase())), [models]);

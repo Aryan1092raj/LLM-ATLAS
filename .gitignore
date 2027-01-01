@@ -8,6 +8,7 @@ node_modules/
 .pnp.js
 /coverage
 /build
+/public/registry-snapshot.json
 *.tsbuildinfo
 
 # --- npm / yarn / pnpm ---------------------------------------------

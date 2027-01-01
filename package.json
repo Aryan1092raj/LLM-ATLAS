@@ -18,7 +18,7 @@
     "start": "react-scripts start",
     "validate-ids": "python3 scripts/validate_curated_ids.py",
     "prebuild": "python3 scripts/validate_curated_ids.py",
-    "build": "react-scripts build",
+    "build": "node scripts/build-registry-snapshot.mjs && react-scripts build",
     "test": "react-scripts test --watchAll=false",
     "eject": "react-scripts eject"
   },
