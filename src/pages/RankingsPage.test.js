@@ -67,7 +67,7 @@ test("best value reads the workload from the URL and reacts to edits", () => {
   open("/rankings/value?input=1&output=0");
   expect(bodyRows()).toHaveLength(2);
   expect(bodyRows()[0]).toHaveTextContent("$1.00");
-  fireEvent.change(screen.getByLabelText(/Input tokens/), { target: { value: "3" } });
+  fireEvent.change(screen.getByLabelText(/Uncached input tokens/), { target: { value: "3" } });
   expect(bodyRows()[0]).toHaveTextContent("$3.00");
 });
 

@@ -4,16 +4,18 @@ import { DataContext } from "../context/DataContext";
 import { fmtCost, fmtPrice, pickHeadlineBenchmark, priceSource } from "../lib/format";
 import { workloadCost } from "../lib/rankings";
 import NumberField from "../components/NumberField";
-import WorkloadFields, { WORKLOAD_DEFAULTS, toAmount, toWorkload } from "../components/WorkloadFields";
+import WorkloadFields, { toAmount, toWorkload } from "../components/WorkloadFields";
 import "./CalculatorPage.css";
 
 const PAGE_SIZE = 15;
 const MAX_SUGGESTIONS = 8;
+// 10M input tokens, 8M of them the same context sent again.
+const DEFAULT_USAGE = { input: "2", cached: "8", output: "2" };
 const SCORE_FLOORS = [0, 1150, 1250, 1350, 1450];
 
 export default function CalculatorPage() {
   const { allModels } = useContext(DataContext);
-  const [usage, setUsage] = useState(WORKLOAD_DEFAULTS);
+  const [usage, setUsage] = useState(DEFAULT_USAGE);
   const [requests, setRequests] = useState("");
   const workload = useMemo(() => toWorkload(usage), [usage]);
   const requestCount = toAmount(requests);
@@ -132,6 +134,7 @@ export default function CalculatorPage() {
               <th scope="col">Model</th>
               <th scope="col">Arena ELO</th>
               <th scope="col">Input $/M</th>
+              <th scope="col">Cached $/M</th>
               <th scope="col">Output $/M</th>
               <th scope="col">Monthly cost</th>
             </tr>
@@ -145,6 +148,7 @@ export default function CalculatorPage() {
                 </td>
                 <td>{score == null ? "—" : Math.round(score)}</td>
                 <td>{fmtPrice(price.input_price_per_m)}</td>
+                <td>{fmtPrice(price.cache_read_price_per_m)}</td>
                 <td>{fmtPrice(price.output_price_per_m)}</td>
                 <td>
                   <span className="calc__cost">{fmtCost(cost)}</span>
@@ -157,11 +161,15 @@ export default function CalculatorPage() {
               </tr>
             ))}
             {!rows.length && (
-              <tr><td colSpan={5} className="calc__note">No models match. Lower the minimum score.</td></tr>
+              <tr><td colSpan={6} className="calc__note">No models match. Lower the minimum score.</td></tr>
             )}
           </tbody>
         </table>
       </div>
+
+      {workload.cached > 0 && (
+        <p className="calc__note">Assumes every cached token is read from cache. Some providers also charge to store the context first, which is not included.</p>
+      )}
 
       {rows.length > shown && (
         <div className="calc__more">

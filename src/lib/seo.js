@@ -277,7 +277,7 @@ function calculatorBody(catalog) {
   const example = p && p.input_price_per_m != null && p.output_price_per_m != null
     ? `<p>Example using ${escapeHtml(model.name)} at its stored OpenRouter rates: 10M input tokens at ${fmtPrice(p.input_price_per_m)} per million plus 2M output tokens at ${fmtPrice(p.output_price_per_m)} per million costs ${fmtPrice(10 * p.input_price_per_m + 2 * p.output_price_per_m)} a month.</p>`
     : "";
-  return `<p>Monthly cost = input tokens in millions × input price per million + output tokens in millions × output price per million. The calculator also supports cached input when a provider publishes a cache read price; otherwise cached input uses the regular input price.</p>${example}<p>Live prices come from OpenRouter and can differ from the model maker's own price.</p>`;
+  return `<p>Monthly cost = input tokens in millions × input price per million + output tokens in millions × output price per million. The calculator takes uncached and cached input separately. Cached input, such as the same repo context sent again, uses the provider's cache read price, or the regular input price when none is published.</p>${example}<p>Live prices come from OpenRouter and can differ from the model maker's own price.</p>`;
 }
 
 function changelogBody(catalog) {
@@ -327,7 +327,7 @@ function modelBody(model, catalog) {
     ["License", a.license == null ? "Not stated" : a.license]
   ]
     .filter(Boolean)
-    .map(([k, v]) => [k, String(v).startsWith("<a ") ? v : escapeHtml(v)]);
+    .map(([k, v]) => [k, ["Company", "Architecture family"].includes(k) ? v : escapeHtml(v)]);
   const siblings = catalog.allModels.filter((m) => m.companyKey === model.companyKey && m.id !== model.id && hasUsefulData(m));
 
   let html = `<h1>${escapeHtml(model.name)}</h1><p>${escapeHtml(modelSummary(model))}</p><h2>Specs</h2>${table(["Spec", "Value"], specs)}`;
