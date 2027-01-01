@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useState } from "react";
+import React, { lazy, useContext, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
@@ -23,10 +23,12 @@ import ModelIcon from "../components/ModelIcon";
 import KeyNumbers from "../components/KeyNumbers";
 import ComparisonDiagram from "../components/ComparisonDiagram";
 import LayerTowers from "../components/LayerTowers";
-import BenchmarkRadar from "../components/BenchmarkRadar";
-import CostBarChart from "../components/CostBarChart";
-import ValueFrontierChart from "../components/ValueFrontierChart";
+import WhenVisible from "../components/WhenVisible";
 import "./ComparePage.css";
+
+const BenchmarkRadar = lazy(() => import("../components/BenchmarkRadar"));
+const CostBarChart = lazy(() => import("../components/CostBarChart"));
+const ValueFrontierChart = lazy(() => import("../components/ValueFrontierChart"));
 
 const MAX_SLOTS = 4;
 
@@ -164,7 +166,7 @@ export default function ComparePage() {
             <p className="compare-section__lede">
               Raw benchmark scores, each scaled to the best one in this selection. Arena category and agent boards are in the table above.
             </p>
-            <BenchmarkRadar models={selected} />
+            <WhenVisible height={480}><BenchmarkRadar models={selected} /></WhenVisible>
           </section>
           )}
 
@@ -174,7 +176,7 @@ export default function ComparePage() {
             <p className="compare-section__lede">
               USD per 1M tokens, log scale. Blended = 25% input + 75% output. Latency isn't measured yet.
             </p>
-            <CostBarChart models={selected} />
+            <WhenVisible height={360}><CostBarChart models={selected} /></WhenVisible>
           </section>
           )}
 
@@ -184,7 +186,7 @@ export default function ComparePage() {
             <p className="compare-section__lede">
               Quality against cost. Nothing in the selection beats a circled model on both.
             </p>
-            <ValueFrontierChart models={selected} frontier={frontier} />
+            <WhenVisible height={420}><ValueFrontierChart models={selected} frontier={frontier} /></WhenVisible>
           </section>
           )}
         </>

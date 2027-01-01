@@ -36,6 +36,13 @@ function useRegistry() {
   useEffect(() => {
     const controller = new AbortController();
     setState({ status: "loading" });
+    // The small file holds the default first page, so it can show while the full list downloads.
+    if (!window.location.search) {
+      fetch(`${process.env.PUBLIC_URL}/registry-snapshot.json`, { signal: controller.signal })
+        .then((r) => r.json())
+        .then(({ models, total }) => setState((s) => (s.status === "loading" ? { status: "ready", models, total } : s)))
+        .catch(() => {});
+    }
     (async () => {
       const response = await fetch(`${process.env.PUBLIC_URL}/registry.json`, { signal: controller.signal });
       // A host that serves the app for unknown paths answers a missing file with HTML.
@@ -74,12 +81,14 @@ export default function ModelsPage() {
           <button type="button" className="btn btn--accent" onClick={retry}>Retry</button>
         </div>
       )}
-      {registry.status === "ready" && <Registry models={registry.models} updated={registry.updated} />}
+      {registry.status === "ready" && <Registry models={registry.models} total={registry.total} updated={registry.updated} />}
     </div>
   );
 }
 
-function Registry({ models, updated }) {
+/** `total` is set while `models` holds only the first page: the controls wait for the full list. */
+function Registry({ models, total, updated }) {
+  const partial = total != null;
   const [value, update] = useQueryState(DEFAULTS);
   const { task, tier, source, publisher } = value;
   const sort = Object.hasOwn(SORTS, value.sort) ? value.sort : DEFAULTS.sort;
@@ -110,7 +119,7 @@ function Registry({ models, updated }) {
 
   const knownIds = useMemo(() => new Set(models.map((m) => m.id.toLowerCase())), [models]);
 
-  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const pages = Math.max(1, Math.ceil((total ?? filtered.length) / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, Math.floor(Number(value.page)) || 1));
   const start = (page - 1) * PAGE_SIZE;
   const rows = filtered.slice(start, start + PAGE_SIZE);
@@ -128,7 +137,7 @@ function Registry({ models, updated }) {
   const filter = (key, label, names = {}) => (
     <label className="calc__field">
       <span>{label}</span>
-      <select className="select" value={value[key]} onChange={(e) => change({ [key]: e.target.value })}>
+      <select className="select" disabled={partial} value={value[key]} onChange={(e) => change({ [key]: e.target.value })}>
         <option value="">Any</option>
         {options[key].map(([v, n]) => <option key={v} value={v}>{names[v] || v} ({count(n)})</option>)}
       </select>
@@ -141,7 +150,7 @@ function Registry({ models, updated }) {
         <label className="calc__field">
           <span>Search by name or base model</span>
           <span className="field">
-            <input type="search" placeholder="e.g. Qwen3" value={value.q} onChange={(e) => change({ q: e.target.value })} />
+            <input type="search" disabled={partial} placeholder="e.g. Qwen3" value={value.q} onChange={(e) => change({ q: e.target.value })} />
           </span>
         </label>
         <button type="button" className="btn models-filters__toggle" aria-expanded={showFilters} onClick={() => setShowFilters((s) => !s)}>
@@ -153,7 +162,7 @@ function Registry({ models, updated }) {
         {filter("publisher", "Publisher")}
         <label className="calc__field">
           <span>Sort by</span>
-          <select className="select" value={sort} onChange={(e) => change({ sort: e.target.value })}>
+          <select className="select" disabled={partial} value={sort} onChange={(e) => change({ sort: e.target.value })}>
             {Object.entries(SORTS).map(([key, [label]]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </label>
@@ -161,7 +170,7 @@ function Registry({ models, updated }) {
 
       <p id="models-count" className="calc__note" aria-live="polite">
         {filtered.length
-          ? `${count(start + 1)} to ${count(start + rows.length)} of ${count(filtered.length)} models`
+          ? `${count(start + 1)} to ${count(start + rows.length)} of ${count(total ?? filtered.length)} models${partial ? ". Loading the full list…" : ""}`
           : models.length ? "No model matches these filters. " : "The model list is empty."}
         {filtered.length !== models.length && (
           <> <button type="button" className="link-btn" onClick={() => update({ ...DEFAULTS, sort })}>Clear filters</button></>
@@ -212,7 +221,7 @@ function Registry({ models, updated }) {
         <nav className="models-pages" aria-label="Pages">
           <button type="button" className="btn" disabled={page === 1} onClick={() => goTo(page - 1)}>Previous</button>
           <span>Page {page} of {pages}</span>
-          <button type="button" className="btn" disabled={page === pages} onClick={() => goTo(page + 1)}>Next</button>
+          <button type="button" className="btn" disabled={partial || page === pages} onClick={() => goTo(page + 1)}>Next</button>
         </nav>
       )}
       {query.length > 1 && <HubSearch query={query} knownIds={knownIds} />}

@@ -42,6 +42,7 @@ export default function ModelIcon({ model, size = 48 }) {
     <img
       src={`${process.env.PUBLIC_URL}/images/${file}`}
       alt=""
+      loading="lazy"
       width={size}
       height={size}
       style={{ ...box, objectFit: CROPPED.has(file) ? "cover" : "contain", background: "#fff", border: "1px solid var(--clay-line)" }}

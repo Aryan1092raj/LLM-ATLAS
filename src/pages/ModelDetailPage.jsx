@@ -10,6 +10,7 @@ import PricingCard from "../components/PricingCard";
 import { StatusChip, FamilyChip, DisclosureChip } from "../components/ModelCard";
 import ModelIcon from "../components/ModelIcon";
 import KeyNumbers from "../components/KeyNumbers";
+import WhenVisible from "../components/WhenVisible";
 import { huggingFaceFilesUrl } from "../lib/huggingFace";
 import getDiagramComponent, { hasOwnDiagram } from "../architectures/DiagramRegistry";
 import "./ModelDetailPage.css";
@@ -135,7 +136,7 @@ export default function ModelDetailPage() {
       {hasOwnDiagram(model) && (
         <section className="fx-reveal">
           <h2 style={{ marginBottom: 12 }}>Architecture diagram</h2>
-          <DiagramSlot model={model} />
+          <WhenVisible key={model.id} height={280}><DiagramSlot model={model} /></WhenVisible>
         </section>
       )}
 
@@ -181,7 +182,7 @@ function DiagramSlot({ model }) {
   if (!Comp) {
     return (
       <div className="clay clay--inset" style={{ padding: 28, textAlign: "center", color: "var(--clay-ink-soft)" }}>
-        <p>Interactive architecture diagram for this model is pending mapping.</p>
+        <p>The diagram did not load. Reload the page to try again.</p>
       </div>
     );
   }

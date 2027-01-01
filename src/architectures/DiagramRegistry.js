@@ -1,8 +1,7 @@
 import "reactflow/dist/style.css";
-import ParametricArchitecture from "./ParametricArchitecture";
 
 const REGISTRY = {
-  ParametricArchitecture: () => Promise.resolve({ default: ParametricArchitecture }),
+  ParametricArchitecture: () => import("./ParametricArchitecture"),
   Claude2: () => import("./Claude2"),
   Claude35Haiku: () => import("./Claude35Haiku"),
   Claude3Haiku: () => import("./Claude3Haiku"),
@@ -79,27 +78,17 @@ export const hasOwnDiagram = (model) =>
   model.family !== "unknown" &&
   resolveDiagramKey(model) !== "ParametricArchitecture";
 
+/** The drawing component for a model, or null when it could not be downloaded. */
 export default async function getDiagramComponent(modelOrName) {
   const key = resolveDiagramKey(modelOrName);
   if (cache.has(key)) return cache.get(key);
-
-  const loader = REGISTRY[key];
-  if (!loader) {
-    // If not found in registry, default to ParametricArchitecture
-    cache.set(key, ParametricArchitecture);
-    return ParametricArchitecture;
-  }
-
   try {
-    const mod = await loader();
+    const mod = await REGISTRY[key]();
     const comp = mod.default || mod[Object.keys(mod)[0]];
-    cache.set(key, comp || ParametricArchitecture);
-    return comp || ParametricArchitecture;
+    cache.set(key, comp);
+    return comp;
   } catch (e) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn(`Diagram load failed for key ${key}:`, e?.message);
-    }
-    cache.set(key, ParametricArchitecture);
-    return ParametricArchitecture;
+    console.error(`Diagram ${key} did not load:`, e);
+    return null;
   }
 }
