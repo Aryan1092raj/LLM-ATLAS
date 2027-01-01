@@ -20,6 +20,7 @@ from lib import configure_logging, log  # type: ignore  # log imported via modul
 from fetchers import arena, huggingface, leaderboard, openrouter  # noqa: F401
 import normalize
 import enrich.enrich as enrich_mod
+import measurements
 import registry
 
 
@@ -77,20 +78,21 @@ def main() -> int:
     return rc
 
 
-def run_registry() -> int:
+def run_step(name: str, fn) -> int:
     """Kept out of main() because the tests call main() and must not use the network."""
     log.info("=" * 60)
-    log.info("registry")
+    log.info(name)
     log.info("=" * 60)
     try:
-        return registry.main()
+        return fn()
     except Exception:
-        log.error("registry crashed:\n%s", traceback.format_exc())
+        log.error("%s crashed:\n%s", name, traceback.format_exc())
         return 1
 
 
 if __name__ == "__main__":
     rc = main()
-    rc = run_registry() or rc
+    rc = run_step("registry", registry.main) or rc
+    rc = run_step("measurements", measurements.main) or rc
     log.info("pipeline complete (rc=%d)", rc)
     raise SystemExit(rc)

@@ -69,7 +69,7 @@ def _save_etag_cache(cache: dict[str, dict[str, str]]) -> None:
         pass
 
 
-def http_get(url: str, *, timeout: int = DEFAULT_TIMEOUT, retries: int = 3, use_cache: bool = True) -> bytes:
+def http_get(url: str, *, timeout: int = DEFAULT_TIMEOUT, retries: int = 3, use_cache: bool = True, user_agent: str = USER_AGENT) -> bytes:
     """Fetch URL with retries, exponential backoff, and ETag/If-None-Match caching."""
     last_err: Exception | None = None
     cache = _load_etag_cache() if use_cache else {}
@@ -77,7 +77,7 @@ def http_get(url: str, *, timeout: int = DEFAULT_TIMEOUT, retries: int = 3, use_
     etag = cached_entry.get("etag")
     cached_body_hex = cached_entry.get("body_hex")
 
-    headers = {"User-Agent": USER_AGENT}
+    headers = {"User-Agent": user_agent}
     if etag:
         headers["If-None-Match"] = etag
 

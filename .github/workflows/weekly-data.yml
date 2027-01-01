@@ -44,7 +44,8 @@ jobs:
           # Stage first: a plain git diff does not see a new, untracked file.
           git add -- public/data.json
           if [ -f public/registry.json ]; then git add -- public/registry.json; fi
-          if git diff --cached --quiet -- public/data.json public/registry.json; then
+          git add -- public/measurements.json
+          if git diff --cached --quiet -- public/data.json public/registry.json public/measurements.json; then
             echo "No model data changes."
             exit 0
           fi
