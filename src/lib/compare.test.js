@@ -1,5 +1,5 @@
 import { buildCatalog } from "./catalog";
-import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare";
+import { comparePair, findModels, findPair, pairPath, topPairs, summarize } from "./compare";
 import { describePage } from "./seo";
 
 const model = (id, score, input, output, context, extra = {}) => ({
@@ -66,4 +66,19 @@ test("pair slugs disambiguate clashing model names and accept alias slugs", () =
   expect(pairPath(second, other, models)).toBe("/compare/other-vs-unsloth--qwen4-35b-a3b");
   expect(findPair("unsloth--qwen4-35b-a3b-vs-other", models)).toEqual([other, second]);
   expect(findPair("qwen4-35b-a3b-vs-other", models)).toEqual([other, first]);
+});
+
+test("summarize names the leader of any selection and skips unknown values", () => {
+  const model = (name, score, price, ctx) => ({
+    id: name, name,
+    benchmarks: score ? [{ benchmark_name: "Arena-ELO", score }] : [],
+    pricing: price ? [{ provider: "openrouter", input_price_per_m: price, output_price_per_m: price }] : [],
+    architecture_specs: { context_window: ctx }
+  });
+  const text = summarize([model("A", 1500, 4, 1000), model("B", 1400, 1, 200000), model("C", null, null, null)]).join(" ");
+  expect(text).toContain("A has the highest Arena score, 1500.");
+  expect(text).toContain("B is the cheapest");
+  expect(text).toContain("B takes the most context");
+  expect(text).not.toContain("C");
+  expect(summarize([model("A", 1500, 4, 1000)])).toEqual([]);
 });

@@ -52,6 +52,29 @@ export function topPairs(models) {
   return pool.flatMap((a, i) => pool.slice(i + 1).map((b) => [a, b]));
 }
 
+/** The same answer for any selection: who leads on score, price and context. Skips what is unknown. */
+export function summarize(models) {
+  if (models.length === 2 && models.every(isComparable)) return comparePair(...models);
+  const lines = [];
+  const rank = (value, direction) =>
+    models.map((m) => ({ m, v: value(m) })).filter((r) => r.v).sort((a, b) => direction * (a.v - b.v));
+
+  const scored = rank((m) => pickHeadlineBenchmark(m.benchmarks), -1);
+  if (scored.length > 1) {
+    const close = scored.filter((r) => scored[0].v - r.v <= TIE_SCORE);
+    lines.push(close.length > 1
+      ? `${close.map((r) => r.m.name).join(", ")} are close on Arena score, around ${Math.round(scored[0].v)}.`
+      : `${scored[0].m.name} has the highest Arena score, ${Math.round(scored[0].v)}.`);
+  }
+  const priced = rank(blendedCost, 1);
+  if (priced.length > 1 && priced[0].v < priced[1].v) {
+    lines.push(`${priced[0].m.name} is the cheapest with a listed price: ${fmtPrice(priced[0].v)} per 1M tokens at a 25% input, 75% output mix.`);
+  }
+  const wide = rank(context, -1);
+  if (wide.length > 1 && wide[0].v > wide[1].v) lines.push(`${wide[0].m.name} takes the most context: ${fmtContext(wide[0].v)} tokens.`);
+  return lines;
+}
+
 /** Plain sentences that answer "which one should I use?" from the stored numbers. */
 export function comparePair(a, b) {
   const [scoreA, scoreB] = [a, b].map((m) => Math.round(pickHeadlineBenchmark(m.benchmarks)));

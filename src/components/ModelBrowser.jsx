@@ -39,7 +39,7 @@ export default function ModelBrowser({ models, renderItem }) {
   const q = params.get("q") || "";
   const family = params.get("family") || "all";
   const company = params.get("company") || "all";
-  const sort = SORTS[params.get("sort")] ? params.get("sort") : "newest";
+  const sort = SORTS[params.get("sort")] ? params.get("sort") : "score";
   const shown = Math.max(PAGE_SIZE, Number(params.get("show")) || 0);
 
   const update = (changes) =>

@@ -1,0 +1,10 @@
+.key-numbers { display: grid; gap: 6px; margin: 0; font-variant-numeric: tabular-nums; }
+.key-numbers > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+.key-numbers dt { color: var(--clay-ink-soft); font-size: 0.82rem; }
+.key-numbers dd { margin: 0; font-weight: 700; text-align: right; }
+
+@media (min-width: 720px) {
+  .key-numbers--wide { grid-template-columns: repeat(5, minmax(0, auto)); justify-content: space-between; gap: var(--s-5); }
+  .key-numbers--wide > div { flex-direction: column-reverse; justify-content: flex-end; align-items: flex-start; gap: 2px; }
+  .key-numbers--wide dd { font-size: 1.15rem; text-align: left; }
+}

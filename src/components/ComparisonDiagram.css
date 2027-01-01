@@ -47,7 +47,7 @@
 
 .cdf__label { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; max-width: 100%; }
 .cdf__sub {
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--clay-ink-faint);
   margin-top: 4px;
@@ -86,9 +86,6 @@
   border-top: 1px solid rgba(140, 120, 180, 0.12);
 }
 .cdf__metaItem { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.cdf__metaKey { font-size: 0.7rem; color: var(--clay-ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.cdf__metaKey { font-size: 0.78rem; color: var(--clay-ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
 .cdf__metaVal { font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem; color: var(--clay-ink); }
 
-@media (min-width: 720px) {
-  .cdf__meta { grid-template-columns: repeat(4, 1fr); }
-}

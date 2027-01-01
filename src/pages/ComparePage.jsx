@@ -17,9 +17,10 @@ import {
   fmtScore
 } from "../lib/format";
 import { compareIntervals, rankModels } from "../lib/rankings";
-import { comparePair, findPair, pairPath, topPairs } from "../lib/compare";
+import { findPair, pairPath, summarize, topPairs } from "../lib/compare";
 import ModelBrowser from "../components/ModelBrowser";
 import ModelIcon from "../components/ModelIcon";
+import KeyNumbers from "../components/KeyNumbers";
 import ComparisonDiagram from "../components/ComparisonDiagram";
 import LayerTowers from "../components/LayerTowers";
 import BenchmarkRadar from "../components/BenchmarkRadar";
@@ -74,16 +75,23 @@ export default function ComparePage() {
     updateIds(next);
   };
 
-  const benchmarked = useMemo(() => allModels.filter((m) => m.benchmarks?.length > 0).length, [allModels]);
+  const [pickerOpen, setPickerOpen] = useState(selected.length < 2);
+  const openPicker = () => {
+    setPickerOpen(true);
+    requestAnimationFrame(() => document.getElementById("pick-models").scrollIntoView());
+  };
+  // Two points make no chart; the table already holds the numbers.
+  const pricedCount = selected.filter((m) => blendedCost(m) != null).length;
+  const valueCount = selected.filter((m) => blendedCost(m) != null && pickHeadlineBenchmark(m.benchmarks || []) != null).length;
 
   return (
     <div className="section fx-fade compare-page">
       <header className="fx-rise" style={{ marginBottom: 24 }}>
         <h1>{pair ? `${pair[0].name} vs ${pair[1].name}` : "Compare models"}</h1>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 640 }}>
-          {pair
-            ? comparePair(...pair).join(" ")
-            : `Pick up to ${MAX_SLOTS} models below to see architecture, raw benchmarks and pricing side by side. ${benchmarked} of ${allModels.length} have benchmark scores so far.`}
+          {selected.length > 1
+            ? summarize(selected).join(" ") || "These models have too little published data to name a leader."
+            : `Pick up to ${MAX_SLOTS} models to see prices, scores and specs side by side.`}
         </p>
       </header>
 
@@ -91,34 +99,39 @@ export default function ComparePage() {
         <>
           <div className="clay clay--lg fx-rise compare-slots">
             <div className="compare-slot-grid">
-              {Array.from({ length: MAX_SLOTS }).map((_, i) => {
-                const m = selected[i];
-                if (m) {
-                  return (
-                    <div key={m.id} className="compare-slot compare-slot--filled">
-                      <button className="compare-slot__remove" onClick={() => removeAt(i)} aria-label={`Remove ${m.name}`}>×</button>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                        <ModelIcon model={m} size={36} />
-                        <div>
-                          <div className="compare-slot__title">{m.name}</div>
-                          <div className="compare-slot__org">{m.companyName}</div>
-                        </div>
-                      </div>
-                      {frontier.has(m.id) && (
-                        <span className="chip chip--ok" style={{ marginTop: 4 }}>Value frontier</span>
-                      )}
+              {selected.map((m, i) => (
+                <div key={m.id} className="compare-slot">
+                  <button type="button" className="compare-slot__remove" onClick={() => removeAt(i)} aria-label={`Remove ${m.name}`}>
+                    <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg>
+                  </button>
+                  <div className="compare-slot__head">
+                    <ModelIcon model={m} size={36} />
+                    <div>
+                      <Link className="compare-slot__title" to={`/model/${encodeURIComponent(m.id)}`}>{m.name}</Link>
+                      <div className="compare-slot__org">{m.companyName}</div>
                     </div>
-                  );
-                }
-                return (
-                  <div key={`empty-${i}`} className="compare-slot compare-slot--empty">
-                    <span>Empty slot</span>
                   </div>
-                );
-              })}
+                  <KeyNumbers model={m} />
+                </div>
+              ))}
+              {selected.length < MAX_SLOTS && (
+                <button type="button" className="compare-slot compare-slot--empty" onClick={openPicker}>Add a model</button>
+              )}
             </div>
             <CopyLink key={ids.join(",")} path={pair ? pairPath(...pair, allModels) : `/compare?ids=${selected.map((m) => encodeURIComponent(m.id)).join(",")}`} />
           </div>
+
+          <section className="compare-section" aria-labelledby="specs-head">
+            <h2 id="specs-head" className="compare-section__title">Side by side</h2>
+            {ties.length > 0 && (
+              <p className="compare-section__lede">
+                No clear lead, because the published intervals overlap: {ties.map(({ name, leader, others }) =>
+                  selected.length > 2 ? `${name} (${[leader, ...others].map((m) => m.name).join(", ")})` : name
+                ).join(", ")}.
+              </p>
+            )}
+            <CompareTable models={selected} frontier={frontier} />
+          </section>
 
           {selected.some((m) => m.disclosure === "open_weight") && (
           <section className="compare-section fx-rise" aria-labelledby="arch-head">
@@ -145,16 +158,17 @@ export default function ComparePage() {
           </section>
           )}
 
-          {radarBenchmarks(selected).length >= 3 && (
+          {selected.length > 1 && radarBenchmarks(selected).filter((name) => selected.every((m) => m.benchmarks?.some((b) => b.benchmark_name === name))).length >= 3 && (
           <section className="compare-section fx-rise" aria-labelledby="bench-head">
             <h2 id="bench-head" className="compare-section__title">Benchmarks</h2>
             <p className="compare-section__lede">
-              Raw benchmark scores, each scaled to the best one in this selection. Arena category and agent boards are in the table below.
+              Raw benchmark scores, each scaled to the best one in this selection. Arena category and agent boards are in the table above.
             </p>
             <BenchmarkRadar models={selected} />
           </section>
           )}
 
+          {pricedCount > 2 && (
           <section className="compare-section fx-rise" aria-labelledby="cost-head">
             <h2 id="cost-head" className="compare-section__title">Cost</h2>
             <p className="compare-section__lede">
@@ -162,7 +176,9 @@ export default function ComparePage() {
             </p>
             <CostBarChart models={selected} />
           </section>
+          )}
 
+          {valueCount > 2 && (
           <section className="compare-section fx-rise" aria-labelledby="vf-head">
             <h2 id="vf-head" className="compare-section__title">Value frontier</h2>
             <p className="compare-section__lede">
@@ -170,24 +186,12 @@ export default function ComparePage() {
             </p>
             <ValueFrontierChart models={selected} frontier={frontier} />
           </section>
-
-          <section className="compare-section fx-rise" aria-labelledby="specs-head">
-            <h2 id="specs-head" className="compare-section__title">Specs (raw)</h2>
-            <p className="compare-section__lede">
-              Every published field, no normalization. Numbers come straight from the source.
-            </p>
-            {ties.map(({ name, leader, others }) => (
-              <p key={name} className="compare-section__lede">
-                {name}: no clear lead between {[leader, ...others].map((m) => m.name).join(", ")}. Their published intervals overlap.
-              </p>
-            ))}
-            <CompareTable models={selected} frontier={frontier} />
-          </section>
+          )}
         </>
       )}
 
-      <section style={{ marginTop: 24 }}>
-        <h2 style={{ marginBottom: 16 }}>Pick models</h2>
+      <details id="pick-models" className="compare-picker" open={pickerOpen} onToggle={(e) => setPickerOpen(e.currentTarget.open)}>
+        <summary><h2>{selected.length ? "Add or change models" : "Pick models"}</h2></summary>
         <ModelBrowser
           models={allModels}
           renderItem={(m) => (
@@ -199,7 +203,7 @@ export default function ComparePage() {
             />
           )}
         />
-      </section>
+      </details>
 
       <section style={{ marginTop: 32 }}>
         <h2 style={{ marginBottom: 12 }}>Top models head to head</h2>
