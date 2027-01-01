@@ -1,4 +1,5 @@
-import { fmtContext, fmtDate, fmtScore } from "./format";
+import { fmtContext, fmtDate, fmtPrice, fmtScore } from "./format";
+import { energyRows, priceEvents } from "./measurements";
 import { benchmarkRow, compareIntervals, rankModels, workloadCost } from "./rankings";
 
 /** Pages that answer one question, straight from the data. The browser and the server both render these. */
@@ -22,6 +23,16 @@ export const ANSWER_PAGES = {
     title: "What Is the Best Open-Weight LLM? — LLM Atlas",
     heading: "What is the best open-weight LLM?",
     description: "Open-weight LLMs ranked by Arena score, with published intervals, licenses and API prices."
+  },
+  "/llm-price-changes": {
+    title: "LLM API Price Changes: Cuts and Increases — LLM Atlas",
+    heading: "Which LLM API prices changed?",
+    description: "A dated log of LLM API price cuts and increases on OpenRouter, with the old price, the new price and the effect on a monthly bill."
+  },
+  "/llm-energy-use": {
+    title: "Which LLM Uses the Least Energy? — LLM Atlas",
+    heading: "Which LLM uses the least energy?",
+    description: "Measured energy per output token and response speed of open-weight LLMs on the same GPU, from the ML.ENERGY benchmark."
   }
 };
 
@@ -31,6 +42,9 @@ const ROWS = 20;
 const OPENROUTER_NOTE = "Prices are OpenRouter prices. The model maker's own price can differ.";
 const SCORE_NOTE = "Arena scores come from people voting between two answers. A small gap may not be a real difference.";
 
+const signed = (percent) => `${percent > 0 ? "+" : ""}${Math.round(percent)}%`;
+const inOut = ([input, output]) => `${fmtPrice(input)} / ${fmtPrice(output)}`;
+const joules = (r) => r.energy.joules_per_token.toFixed(2);
 const usd = (n) => `$${n.toFixed(2)}`;
 const score = (model) => benchmarkRow(model, BOARD)?.score ?? null;
 const scoreCell = (model) => (score(model) == null ? "—" : fmtScore(score(model), BOARD));
@@ -103,8 +117,45 @@ const BUILD = {
       notes: ["Open weight means the model files can be downloaded. Check the license before commercial use.", SCORE_NOTE],
       tool: ["/rankings", "See rankings for coding, math and agents"]
     };
+  },
+  "/llm-price-changes": (models, measurements) => {
+    const { events, tracked, since } = priceEvents(models, measurements);
+    if (!events.length) return null;
+    const latest = events.filter((e) => e.date === events[0].date);
+    const cuts = latest.filter((e) => e.percent < 0);
+    const rises = latest.filter((e) => e.percent > 0);
+    const extreme = (list, label) => list.length ? ` Biggest ${label}: ${list[0].model.name} (${signed(list[0].percent)}).` : "";
+    return {
+      lead: `On ${fmtDate(latest[0].date)} we recorded ${cuts.length} price ${cuts.length === 1 ? "cut" : "cuts"} and ${rises.length} ${rises.length === 1 ? "increase" : "increases"} on OpenRouter.${extreme(cuts, "cut")}${extreme([...rises].reverse(), "increase")} Since ${fmtDate(since)}, ${new Set(events.map((e) => e.model.id)).size} of ${tracked} tracked models changed price.`,
+      head: ["Model", "First seen", "Old price", "New price", "Monthly bill"],
+      rows: events.map((e) => ({ model: e.model, cells: [fmtDate(e.date), inOut(e.before), inOut(e.after), signed(e.percent)] })),
+      notes: [
+        "Prices are input / output per 1M tokens. The bill change is for 10M input and 2M output tokens a month.",
+        "These are OpenRouter's listed prices. A change can mean that OpenRouter lists another provider for the model, not that the model maker changed its price.",
+        "We check about once a week, so a change may have happened some days before the date shown, and short changes can be missed."
+      ],
+      tool: ["/calculator", "Work out your own monthly cost"],
+      arena: false
+    };
+  },
+  "/llm-energy-use": (models, measurements) => {
+    const rows = energyRows(models, measurements);
+    if (!rows.length) return null;
+    const [first] = rows;
+    const last = rows[rows.length - 1];
+    return {
+      lead: `Of ${rows.length} open-weight models measured on ${first.energy.gpu_model} GPUs, ${first.model.name} uses the least energy: ${joules(first)} joules per output token. ${last.model.name} uses the most, at ${joules(last)}.`,
+      head: ["Model", "Joules per token", "Tokens/s per user", "GPUs", "Arena score"],
+      rows: rows.map((r) => ({ model: r.model, cells: [joules(r), String(Math.round(1000 / r.energy.median_token_gap_ms)), `${r.energy.gpus} × ${r.energy.gpu_model}`, scoreCell(r.model)] })),
+      notes: [
+        "Source: ML.ENERGY benchmark (ml.energy/leaderboard), Apache 2.0, chat task. We did not run these tests.",
+        "For each model we show the setup that used the least energy while each user still got at least 20 tokens a second. The servers were heavily loaded; a lightly loaded server uses more energy per token.",
+        "Energy is for the GPUs only. Closed models are missing because their makers do not publish this. These speeds are not the speeds of hosted APIs."
+      ],
+      tool: ["/best-open-weight-llm", "See open-weight models by Arena score"]
+    };
   }
 };
 
-/** { lead, head, rows: [{ model, cells }], notes, tool: [path, label] }, or null without data. */
-export const answerFor = (path, models) => BUILD[path](models);
+/** { lead, head, rows: [{ model, cells }], notes, tool: [path, label], arena: false when no Arena score is shown }, or null without data. */
+export const answerFor = (path, models, measurements) => BUILD[path](models, measurements);

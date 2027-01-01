@@ -5,6 +5,7 @@ import { useRevealLive } from "../hooks/useReveal";
 import LayerTower from "../components/LayerTower";
 import ArchitecturePanel from "../components/ArchitecturePanel";
 import BenchmarksTable from "../components/BenchmarksTable";
+import Measurements from "../components/Measurements";
 import PricingCard from "../components/PricingCard";
 import { StatusChip, FamilyChip, DisclosureChip } from "../components/ModelCard";
 import ModelIcon from "../components/ModelIcon";
@@ -93,6 +94,8 @@ export default function ModelDetailPage() {
             </header>
             <PricingCard pricing={model.pricing || []} />
           </section>
+
+          <Measurements model={model} />
         </div>
 
         <aside className="model-detail__sidebar fx-reveal">

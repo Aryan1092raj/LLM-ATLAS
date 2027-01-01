@@ -65,8 +65,8 @@ let cached = null;
 async function loadCatalog(env, url) {
   if (cached) return cached;
   try {
-    const resp = await env.ASSETS.fetch(new URL('/data.json', url));
-    if (resp.ok) cached = buildCatalog(await resp.json());
+    const [resp, extra] = await Promise.all(['/data.json', '/measurements.json'].map((path) => env.ASSETS.fetch(new URL(path, url))));
+    if (resp.ok) cached = { ...buildCatalog(await resp.json()), measurements: extra.ok ? await extra.json() : null };
   } catch (err) {
     console.error('data.json could not be read', err);
   }

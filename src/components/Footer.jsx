@@ -13,7 +13,9 @@ const PAGES = [
   ["/cheapest-llm-api", "Cheapest LLM API"],
   ["/cheapest-llm-for-repeated-context", "Cheapest with caching"],
   ["/largest-context-window", "Largest context window"],
-  ["/best-open-weight-llm", "Best open-weight LLM"]
+  ["/best-open-weight-llm", "Best open-weight LLM"],
+  ["/llm-price-changes", "Price changes"],
+  ["/llm-energy-use", "Energy use"]
 ];
 
 export default function Footer() {

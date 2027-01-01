@@ -5,6 +5,7 @@ import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare
 import { METHODOLOGY_CONTENT } from "../data/methodologyContent";
 import { RANKINGS, rankModels, bestValue } from "./rankings";
 import { describeArchitecture } from "./architecture";
+import { measurementsFor, measurementRows } from "./measurements";
 import { ANSWER_PAGES, answerFor, leaderSentence, overlapSentence } from "./answers";
 
 /**
@@ -261,10 +262,10 @@ function staticBody(path, page, catalog) {
 }
 
 function answerBody(path, page, catalog) {
-  const answer = catalog && answerFor(path, catalog.allModels);
+  const answer = catalog && answerFor(path, catalog.allModels, catalog.measurements);
   if (!answer) return `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>${siteLinks()}`;
   const rows = answer.rows.map(({ model, cells }) => [link(modelPath(model), model.name), ...cells.map(escapeHtml)]);
-  return `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(answer.lead)}</p><p>${link(...answer.tool)}</p>${table(answer.head, rows)}${answer.notes.map((n) => `<p>${escapeHtml(n)}</p>`).join("")}<p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>${siteLinks()}`;
+  return `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(answer.lead)}</p><p>${link(...answer.tool)}</p>${table(answer.head, rows)}${answer.notes.map((n) => `<p>${escapeHtml(n)}</p>`).join("")}${answer.arena === false ? "" : `<p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>`}${siteLinks()}`;
 }
 
 function familyBody(family, catalog) {
@@ -347,6 +348,9 @@ function modelBody(model, catalog) {
       ["Provider", "Input", "Output", "Cache read", "Cache write", "Checked"],
       model.pricing.map((p) => [escapeHtml(p.provider) + (p.delisted ? " (no longer listed)" : ""), fmtPrice(p.input_price_per_m), fmtPrice(p.output_price_per_m), p.cache_read_price_per_m == null ? "—" : fmtPrice(p.cache_read_price_per_m), p.cache_write_price_per_m == null ? "—" : fmtPrice(p.cache_write_price_per_m), escapeHtml(p.fetched_at || "—")])
     )}`;
+  }
+  for (const { title, head, rows, note, source } of measurementRows(measurementsFor(model, catalog.measurements))) {
+    html += `<h2>${escapeHtml(title)}</h2>${table(head, rows.map((row) => row.map(escapeHtml)))}<p>${escapeHtml(note)} ${link(source, "Source")}</p>`;
   }
   if (model.benchmarks?.length) {
     html += `<h2>Benchmarks</h2>${table(
