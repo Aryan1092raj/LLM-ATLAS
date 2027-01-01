@@ -1,7 +1,7 @@
 import React, { useContext, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
-import { fmtCost, fmtPrice, pickHeadlineBenchmark, priceSource } from "../lib/format";
+import { fmtCost, fmtPrice, pickHeadlineBenchmark, commonPriceSource, priceSource } from "../lib/format";
 import { workloadCost } from "../lib/rankings";
 import NumberField from "../components/NumberField";
 import WorkloadFields, { toAmount, toWorkload } from "../components/WorkloadFields";
@@ -60,6 +60,8 @@ export default function CalculatorPage() {
     setPickedIds((ids) => [...ids, id]);
     setSearch("");
   };
+
+  const priceNote = commonPriceSource(rows.slice(0, shown).map((r) => r.price));
 
   return (
     <div className="section fx-fade calc">
@@ -131,6 +133,8 @@ export default function CalculatorPage() {
 
       <p className="calc__note" aria-live="polite">
         Showing {Math.min(shown, rows.length)} of {rows.length} models, cheapest first. Only models with a per-token price on OpenRouter can be costed.
+        {priceNote && ` Prices: ${priceNote}.`}
+        {workload.cached > 0 && " Models without a cache price are costed at the full input price."}
       </p>
 
       <div className="calc__results clay fx-rise" role="region" aria-label="Monthly cost by model" tabIndex={0}>
@@ -160,9 +164,9 @@ export default function CalculatorPage() {
                   <span className="calc__cost">{fmtCost(cost)}</span>
                   {requestCount > 0 && <small>{fmtCost(cost / requestCount)} per request</small>}
                   {workload.cached > 0 && price.cache_read_price_per_m == null && (
-                    <small>No published cache price, full input price used</small>
+                    <small>No cache price</small>
                   )}
-                  <small>{priceSource(price)}</small>
+                  {priceSource(price) !== priceNote && <small>{priceSource(price)}</small>}
                 </td>
               </tr>
             ))}

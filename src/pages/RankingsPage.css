@@ -7,7 +7,13 @@
   list-style: none;
 }
 .rank-index__card { display: grid; gap: 6px; height: 100%; align-content: start; padding: var(--s-5); }
-.rank-index__card span { color: var(--clay-ink-soft); font-size: 0.9rem; }
+.rank-index__card { gap: var(--s-3); }
+.rank-index__card h2 { margin: 0; font-size: 1.05rem; }
+.rank-index__card > span { color: var(--clay-ink-soft); font-size: 0.85rem; }
+.rank-index__top { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.rank-index__top li { display: flex; align-items: center; gap: 10px; }
+.rank-index__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rank-index__top strong { font-variant-numeric: tabular-nums; }
 
 .rank-explain { max-width: 75ch; margin: var(--s-4) 0 0; }
 .rank-empty { margin-top: var(--s-4); }
@@ -16,4 +22,11 @@
 .rank-bar__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 
 .rank-table th:nth-child(2), .rank-table td:nth-child(2) { text-align: left; }
-.rank-chip { margin-top: 4px; padding: 2px 8px; font-size: 0.72rem; white-space: nowrap; }
+.rank-chip { margin-top: 4px; padding: 2px 8px; font-size: 0.78rem; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  /* Votes give way so the price fits. */
+  .rank-table :is(th, td):nth-child(4) { display: none; }
+  .rank-table th { white-space: normal; }
+  .rank-table td:nth-child(3) { white-space: nowrap; }
+}

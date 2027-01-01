@@ -45,6 +45,16 @@ export function priceSource(price) {
   return price.fetched_at ? `${name}, checked ${fmtDate(price.fetched_at)}` : name;
 }
 
+/** The source most of these prices share, so a table can state it once. Null without prices. */
+export function commonPriceSource(prices) {
+  const counts = new Map();
+  for (const price of prices) {
+    const source = priceSource(price);
+    counts.set(source, (counts.get(source) || 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
 export const BLEND_LABEL = "25% input, 75% output";
 
 /**

@@ -2,7 +2,7 @@ import React, { useContext, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { RANKINGS, bestValue, rankModels } from "../lib/rankings";
-import { fmtCost, fmtInterval, fmtScore, priceSource } from "../lib/format";
+import { fmtCost, fmtInterval, fmtScore, commonPriceSource, priceSource } from "../lib/format";
 import ArenaCredit from "../components/ArenaCredit";
 import WorkloadFields, { WORKLOAD_DEFAULTS, toWorkload } from "../components/WorkloadFields";
 import { useQueryState } from "../components/queryState";
@@ -20,6 +20,8 @@ export default function ValueRanking() {
   const rows = useMemo(() => bestValue(allModels, benchmark, { input, output, cached }), [allModels, benchmark, input, output, cached]);
   const hasScores = useMemo(() => rankModels(allModels, benchmark).length > 0, [allModels, benchmark]);
   const isEmptyWorkload = input + output === 0;
+
+  const priceNote = commonPriceSource(rows.map((r) => r.model.pricing[0]));
 
   return (
     <div className="section fx-fade">
@@ -43,7 +45,7 @@ export default function ValueRanking() {
         {isEmptyWorkload
           ? "Enter input or output tokens to see results."
           : rows.length
-            ? `${rows.length} ${rows.length === 1 ? "model" : "models"} on the list.`
+            ? `${rows.length} ${rows.length === 1 ? "model" : "models"} on the list. Prices: ${priceNote}.${cached > 0 ? " Models without a cache price are costed at the full input price." : ""}`
             : hasScores
               ? "No model on this board has a current price."
               : "This board has no scores in our data yet. Pick another one."}
@@ -69,8 +71,8 @@ export default function ValueRanking() {
                   <td><strong>{fmtScore(row.score, benchmark)}</strong><small>{fmtInterval(row) || "Not published"}</small></td>
                   <td>
                     <span className="calc__cost">{fmtCost(cost)}</span>
-                    <small>{priceSource(model.pricing[0])}</small>
-                    {cached > 0 && model.pricing[0].cache_read_price_per_m == null && <small>No published cache price, full input price used</small>}
+                    {priceSource(model.pricing[0]) !== priceNote && <small>{priceSource(model.pricing[0])}</small>}
+                    {cached > 0 && model.pricing[0].cache_read_price_per_m == null && <small>No cache price</small>}
                   </td>
                 </tr>
               ))}

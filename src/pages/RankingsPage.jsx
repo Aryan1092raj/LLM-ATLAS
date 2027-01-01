@@ -1,10 +1,11 @@
 import React, { useContext, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
-import { RANKINGS, compareIntervals, rankModels, workloadCost } from "../lib/rankings";
-import { BLEND_LABEL, blendedCost, fmtCost, fmtDate, fmtInterval, fmtPrice, fmtScore, priceSource } from "../lib/format";
+import { RANKINGS, bestValue, compareIntervals, rankModels, workloadCost } from "../lib/rankings";
+import { BLEND_LABEL, blendedCost, fmtCost, fmtDate, fmtInterval, fmtPrice, fmtScore, commonPriceSource, priceSource } from "../lib/format";
 import { downloadFile, toCsv } from "../lib/csv";
 import ArenaCredit from "../components/ArenaCredit";
+import ModelIcon from "../components/ModelIcon";
 import WorkloadFields, { WORKLOAD_DEFAULTS, toWorkload } from "../components/WorkloadFields";
 import { leaderSentence } from "../lib/answers";
 import { useQueryState } from "../components/queryState";
@@ -30,6 +31,10 @@ function RankingIndex() {
     () => Object.entries(RANKINGS).map(([slug, r]) => ({ slug, ...r, ranked: rankModels(allModels, r.benchmark) })),
     [allModels]
   );
+  const value = useMemo(
+    () => bestValue(allModels, RANKINGS.overall.benchmark, toWorkload(WORKLOAD_DEFAULTS)).slice(-3).reverse(),
+    [allModels]
+  );
   return (
     <div className="section fx-fade">
       <header className="fx-rise">
@@ -37,23 +42,39 @@ function RankingIndex() {
         <p className="calc__lead">Each ranking uses one Arena board. Scores from different boards are never mixed.</p>
       </header>
       <ul className="rank-index">
-        {boards.map(({ slug, heading, ranked }) => (
+        {boards.map(({ slug, heading, benchmark, ranked }) => (
           <li key={slug}>
             <Link className="rank-index__card clay clay--hover" to={`/rankings/${slug}`}>
-              <strong>{heading}</strong>
-              <span>{ranked.length ? `${ranked.length} models. Top score: ${ranked[0].model.name}` : "No scores yet"}</span>
+              <h2>{heading}</h2>
+              <TopThree rows={ranked.slice(0, 3).map(({ model, row }) => [model, fmtScore(row.score, benchmark)])} />
+              <span>{ranked.length ? `See all ${ranked.length} models` : "No scores yet"}</span>
             </Link>
           </li>
         ))}
         <li>
           <Link className="rank-index__card clay clay--hover" to="/rankings/value">
-            <strong>Best value LLMs</strong>
-            <span>The highest scores for the money, at your token volume</span>
+            <h2>Best value LLMs</h2>
+            <TopThree rows={value.map(({ model, cost }) => [model, fmtCost(cost)])} />
+            <span>Monthly cost for {WORKLOAD_DEFAULTS.input}M input and {WORKLOAD_DEFAULTS.output}M output tokens. No cheaper model scores as high.</span>
           </Link>
         </li>
       </ul>
       <p className="calc__note"><ArenaCredit /></p>
     </div>
+  );
+}
+
+function TopThree({ rows }) {
+  return (
+    <ol className="rank-index__top">
+      {rows.map(([model, value]) => (
+        <li key={model.id}>
+          <ModelIcon model={model} size={28} />
+          <span className="rank-index__name">{model.name}</span>
+          <strong>{value}</strong>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -115,6 +136,7 @@ function Ranking({ slug }) {
       credit: "LMArena leaderboard dataset, CC BY 4.0"
     }));
   const fileName = `llm-ranking-${slug}`;
+  const priceNote = commonPriceSource(rows.filter((r) => priceOf(r.model) != null).map((r) => r.model.pricing[0]));
 
   return (
     <div className="section fx-fade">
@@ -151,7 +173,7 @@ function Ranking({ slug }) {
       </section>
 
       <div className="rank-bar">
-        <p className="calc__note" aria-live="polite">Showing {rows.length} of {ranked.length} models</p>
+        <p className="calc__note" aria-live="polite">Showing {rows.length} of {ranked.length} models.{priceNote && ` Prices: ${priceNote}.`}</p>
         <div className="rank-bar__actions">
           <button type="button" className="btn" onClick={() => downloadFile(`${fileName}.csv`, toCsv(exportRows()), "text/csv;charset=utf-8")}>
             Download CSV
@@ -193,7 +215,7 @@ function Ranking({ slug }) {
                   {isAgents && <td>{fmtCost(row.cost_per_task_p50)}</td>}
                   <td>
                     {price == null ? "No current price" : isWorkload ? fmtCost(price) : fmtPrice(price)}
-                    {price != null && <small>{priceSource(model.pricing[0])}</small>}
+                    {price != null && priceSource(model.pricing[0]) !== priceNote && <small>{priceSource(model.pricing[0])}</small>}
                   </td>
                 </tr>
               );
