@@ -2,6 +2,9 @@ import { FAMILY_CONTENT } from "../data/familyContent";
 import { blendedCost, fmtContext, fmtParams, fmtPrice, pickHeadlineBenchmark } from "./format";
 import { hasUsefulData } from "./catalog";
 import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare";
+import { METHODOLOGY_CONTENT } from "../data/methodologyContent";
+import { RANKINGS, rankModels, bestValue } from "./rankings";
+import { describeArchitecture } from "./architecture";
 
 /**
  * Titles, descriptions and crawlable HTML for every route.
@@ -46,7 +49,7 @@ export const STATIC_PAGES = {
   "/methodology": {
     title: "Methodology & Scoring — LLM Atlas",
     heading: "Methodology",
-    description: "How LLM Atlas collects prices and benchmark scores, and how the efficiency score and value frontier are calculated."
+    description: "How LLM Atlas collects prices and benchmark scores, reads Arena intervals, computes workload cost and assigns registry tiers."
   },
   "/changelog": {
     title: "Data Changelog — LLM Atlas",
@@ -60,7 +63,6 @@ const NOT_FOUND = {
   noindex: true,
   title: "Page Not Found — LLM Atlas",
   description: "This page does not exist.",
-  canonical: "/",
   body: () => `<h1>Page not found</h1>${siteLinks()}`
 };
 
@@ -101,11 +103,19 @@ export function describePage(pathname, catalog) {
       status: 200,
       title: `${a.name} vs ${b.name}: Price, Score & Context — LLM Atlas`,
       description: comparePair(a, b).join(" "),
-      canonical: pairPath(a, b),
-      crumbs: [["Compare LLMs", "/compare"], [`${a.name} vs ${b.name}`, pairPath(a, b)]],
+      canonical: pairPath(a, b, catalog.allModels),
+      crumbs: [["Compare LLMs", "/compare"], [`${a.name} vs ${b.name}`, pairPath(a, b, catalog.allModels)]],
       body: () => `<h1>${escapeHtml(a.name)} vs ${escapeHtml(b.name)}</h1><p>${escapeHtml(comparePair(a, b).join(" "))}</p>${modelTable(pair)}${siteLinks()}`
     };
   }
+
+  if (path === "/rankings" || path === "/rankings/value" || path.startsWith("/rankings/")) {
+    const slug = path.slice("/rankings/".length);
+    if (path !== "/rankings" && slug !== "value" && !Object.hasOwn(RANKINGS, slug)) return NOT_FOUND;
+    const page = rankingPage(path, slug, catalog);
+    return page;
+  }
+  if (path === "/models") return { status: 200, title: "LLM Model Registry — LLM Atlas", description: "Browse the searchable registry of language models and their sources, tier, task and known metadata.", canonical: "/models", body: () => `<h1>LLM model registry</h1><p>The registry groups tracked and community models by source and tier. Search and filter the full registry in the interactive view.</p>${siteLinks()}` };
 
   const [, kind, rest] = path.match(/^\/(model|company|family)\/(.+)$/) || [];
   const id = rest && decode(rest);
@@ -189,7 +199,7 @@ function modelSummary(model) {
     : `Specs and architecture of ${model.name} by ${model.companyName}.`;
 }
 
-const link = (href, text) => `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
+const link = (href, text) => `<a href="${escapeHtml(/^(https?:\/\/|\/)/i.test(String(href)) ? href : "#")}">${escapeHtml(text)}</a>`;
 const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 const table = (head, rows) =>
   `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows
@@ -197,7 +207,8 @@ const table = (head, rows) =>
     .join("")}</tbody></table>`;
 
 function siteLinks() {
-  return `<nav>${list(Object.entries(STATIC_PAGES).map(([path, p]) => link(path, p.heading)))}</nav>`;
+  const extras = [["/rankings", "Rankings"], ["/models", "Model registry"], ["/rankings/value", "Value frontier"]];
+  return `<nav>${list([...Object.entries(STATIC_PAGES).map(([path, p]) => [path, p.heading]), ...extras].map(([path, heading]) => link(path, heading)))}</nav>`;
 }
 
 function modelTable(models) {
@@ -221,7 +232,7 @@ function modelTable(models) {
 function staticBody(path, page, catalog) {
   let html = `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>`;
   if (path === "/families") html += list(Object.values(FAMILY_CONTENT).map((f) => `${link(`/family/${f.id}`, f.title)}: ${escapeHtml(f.subtitle)}`));
-  if (catalog && ["/", "/compare", "/calculator", "/explore"].includes(path)) {
+  if (catalog && ["/", "/compare"].includes(path)) {
     const ranked = catalog.allModels
       .map((m) => ({ m, score: pickHeadlineBenchmark(m.benchmarks) }))
       .filter((r) => r.score != null && blendedCost(r.m) != null)
@@ -235,9 +246,13 @@ function staticBody(path, page, catalog) {
     }
   }
   if (catalog && path === "/compare") {
-    html += `<h2>Comparisons of top rated models</h2>${list(topPairs(catalog.allModels).map(([a, b]) => link(pairPath(a, b), `${a.name} vs ${b.name}`)))}`;
+    html += `<h2>Comparisons of top rated models</h2>${list(topPairs(catalog.allModels).map(([a, b]) => link(pairPath(a, b, catalog.allModels), `${a.name} vs ${b.name}`)))}`;
   }
   if (catalog && path === "/") html += `<h2>Companies</h2>${list(catalog.companies.map((c) => link(companyPath(c), c.name)))}`;
+  if (path === "/methodology") html += methodologyBody();
+  if (path === "/calculator" && catalog) html += calculatorBody(catalog);
+  if (path === "/changelog" && catalog) html += changelogBody(catalog);
+  if (path === "/explore") html += `<p>The interactive map plots models by price, Arena score and context window. Models without all three values are not shown.</p>`;
   return html + siteLinks();
 }
 
@@ -252,6 +267,52 @@ function familyBody(family, catalog) {
   ].join("");
 }
 
+function methodologyBody() {
+  return METHODOLOGY_CONTENT.map(({ title, paragraphs }) => `<section><h2>${escapeHtml(title)}</h2>${paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}${title === "Headline score" ? `<p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>` : ""}</section>`).join("");
+}
+
+function calculatorBody(catalog) {
+  const model = catalog.findModel("openai/gpt-4o");
+  const p = model?.pricing?.find((row) => row.provider?.toLowerCase() === "openrouter") || model?.pricing?.[0];
+  const example = p && p.input_price_per_m != null && p.output_price_per_m != null
+    ? `<p>Example using ${escapeHtml(model.name)} at its stored OpenRouter rates: 10M input tokens at ${fmtPrice(p.input_price_per_m)} per million plus 2M output tokens at ${fmtPrice(p.output_price_per_m)} per million costs ${fmtPrice(10 * p.input_price_per_m + 2 * p.output_price_per_m)} a month.</p>`
+    : "";
+  return `<p>Monthly cost = input tokens in millions × input price per million + output tokens in millions × output price per million. The calculator also supports cached input when a provider publishes a cache read price; otherwise cached input uses the regular input price.</p>${example}<p>Live prices come from OpenRouter and can differ from the model maker's own price.</p>`;
+}
+
+function changelogBody(catalog) {
+  const added = catalog.allModels.filter((m) => m._added_at).reduce((groups, model) => {
+    const day = String(model._added_at).slice(0, 10);
+    (groups[day] ||= []).push(model);
+    return groups;
+  }, {});
+  const groups = Object.entries(added).sort(([a], [b]) => b.localeCompare(a));
+  return `<p>Last dataset update: ${escapeHtml(catalog.data?.last_updated || "Unknown")}.</p>${groups.length ? groups.map(([day, models]) => `<section><h2>${escapeHtml(day)}</h2>${list(models.map((m) => link(modelPath(m), m.name)))}</section>`).join("") : "<p>No model addition dates are recorded.</p>"}`;
+}
+
+function rankingPage(path, slug, catalog) {
+  if (path === "/rankings") {
+    const rows = catalog ? rankModels(catalog.allModels, RANKINGS.overall.benchmark) : [];
+    return { status: 200, noindex: Boolean(catalog) && !rows.length, title: "LLM Rankings — LLM Atlas", description: "Rank language models by Arena overall, coding, math, writing, instruction following and agent benchmarks.", canonical: path, body: () => `<h1>LLM rankings</h1><p>Each board uses its own benchmark scale. Agent scores are separate from Arena ELO.</p>${list([...Object.entries(RANKINGS).map(([key, entry]) => link(`/rankings/${key}`, entry.heading)), link("/rankings/value", "Best value models")])}${rows.length ? `<h2>Best LLMs overall</h2>${rankingTable(rows, false)}` : catalog ? "<p>The overall board has no rows yet.</p>" : ""}${siteLinks()}` };
+  }
+  if (!catalog) return { status: 200, title: "LLM Rankings — LLM Atlas", description: "Rankings from published language model benchmarks.", canonical: path, body: () => "" };
+  if (slug === "value") {
+    const rows = bestValue(catalog.allModels, "Arena-ELO", { input: 10, output: 2 });
+    return { status: 200, noindex: !rows.length, title: "Best Value LLMs — LLM Atlas", description: "Models on the Arena score and monthly workload cost frontier.", canonical: path, body: () => `<h1>Best value LLMs</h1><p>Frontier for 10M input and 2M output tokens a month, using the first stored price row. Models are sorted by estimated monthly cost.</p>${rows.length ? table(["Model", "Arena score", "Monthly cost"], rows.slice(0, 25).map(({ model, row, cost }) => [link(modelPath(model), model.name), escapeHtml(row.score), fmtPrice(cost)])) : "<p>No scored models have usable pricing yet.</p>"}${siteLinks()}` };
+  }
+  const entry = RANKINGS[slug];
+  const rows = rankModels(catalog.allModels, entry.benchmark);
+  const isAgent = entry.benchmark === "Arena-Agent";
+  return { status: 200, noindex: !rows.length, title: `${entry.heading} — LLM Atlas`, description: `Ranked models for ${entry.topic}, with published score intervals, votes and source data.`, canonical: path, body: () => `<h1>${escapeHtml(entry.heading)}</h1><p>Ranked by ${escapeHtml(entry.benchmark)}. ${isAgent ? "Agent scores use a separate scale and are not compared with Arena ELO." : "Overlapping intervals mean no clear lead; non-overlapping intervals mean a clear lead, not a significance test."}</p>${rows.length ? rankingTable(rows, isAgent) : "<p>This board has no rows yet.</p>"}${entry.benchmark.startsWith("Arena-") ? `<p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>` : ""}${siteLinks()}` };
+}
+
+function rankingTable(rows, isAgent) {
+  return table(["#", "Model", "Score", "Interval", "Votes", ...(isAgent ? ["Median cost/task"] : []), "Price", "Source", "Published"], rows.slice(0, 25).map(({ model, row }, i) => {
+    const price = model.pricing?.[0];
+    return [i + 1, link(modelPath(model), model.name), escapeHtml(row.score), row.score_lower == null || row.score_upper == null ? "—" : `${escapeHtml(row.score_lower)}–${escapeHtml(row.score_upper)}`, row.sample_count == null ? "—" : escapeHtml(row.sample_count), ...(isAgent ? [row.cost_per_task_p50 == null ? "—" : `$${Number(row.cost_per_task_p50).toFixed(4)}`] : []), price ? `${fmtPrice(price.input_price_per_m)} in / ${fmtPrice(price.output_price_per_m)} out` : "—", row.source_url ? link(row.source_url, row.source || "Source") : escapeHtml(row.source || "—"), escapeHtml(row.published_at || "—")];
+  }));
+}
+
 function modelBody(model, catalog) {
   const a = model.architecture_specs || {};
   const family = FAMILY_CONTENT[model.family];
@@ -263,7 +324,7 @@ function modelBody(model, catalog) {
     a.num_hidden_layers && ["Layers", a.num_hidden_layers],
     a.num_attention_heads && ["Attention heads", a.num_attention_heads],
     a.attention_type && ["Attention", a.attention_type],
-    a.license && ["License", a.license]
+    ["License", a.license == null ? "Not stated" : a.license]
   ]
     .filter(Boolean)
     .map(([k, v]) => [k, String(v).startsWith("<a ") ? v : escapeHtml(v)]);
@@ -272,16 +333,18 @@ function modelBody(model, catalog) {
   let html = `<h1>${escapeHtml(model.name)}</h1><p>${escapeHtml(modelSummary(model))}</p><h2>Specs</h2>${table(["Spec", "Value"], specs)}`;
   if (model.pricing?.length) {
     html += `<h2>Pricing per 1M tokens</h2>${table(
-      ["Provider", "Input", "Output"],
-      model.pricing.map((p) => [escapeHtml(p.provider) + (p.delisted ? " (no longer listed)" : ""), fmtPrice(p.input_price_per_m), fmtPrice(p.output_price_per_m)])
+      ["Provider", "Input", "Output", "Cache read", "Cache write", "Checked"],
+      model.pricing.map((p) => [escapeHtml(p.provider) + (p.delisted ? " (no longer listed)" : ""), fmtPrice(p.input_price_per_m), fmtPrice(p.output_price_per_m), p.cache_read_price_per_m == null ? "—" : fmtPrice(p.cache_read_price_per_m), p.cache_write_price_per_m == null ? "—" : fmtPrice(p.cache_write_price_per_m), escapeHtml(p.fetched_at || "—")])
     )}`;
   }
   if (model.benchmarks?.length) {
     html += `<h2>Benchmarks</h2>${table(
-      ["Benchmark", "Score"],
-      model.benchmarks.map((b) => [escapeHtml(b.benchmark_name), escapeHtml(Math.round(b.score * 100) / 100)])
+      ["Benchmark", "Score", "Interval", "Votes", "Source", "Published"],
+      model.benchmarks.map((b) => [escapeHtml(b.benchmark_name), escapeHtml(Math.round(b.score * 100) / 100), b.score_lower == null || b.score_upper == null ? "—" : `${escapeHtml(b.score_lower)}–${escapeHtml(b.score_upper)}`, b.sample_count == null ? "—" : escapeHtml(b.sample_count), b.source_url ? link(b.source_url, b.source || "Source") : escapeHtml(b.source || "—"), escapeHtml(b.published_at || "—")])
     )}`;
   }
+  const architecture = describeArchitecture(model);
+  html += `<h2>Architecture notes</h2>${list(architecture.text.map(escapeHtml))}${architecture.components.length ? `<h3>Published components</h3>${table(["Component", "Value"], architecture.components.map((c) => [escapeHtml(c.label), escapeHtml(c.value)]))}` : ""}`;
   if (siblings.length) html += `<h2>More ${escapeHtml(model.companyName)} models</h2>${list(siblings.slice(0, 12).map((m) => link(modelPath(m), m.name)))}`;
   return html + siteLinks();
 }
