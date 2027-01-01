@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import ModelIcon from "./ModelIcon";
-import { fmtParams, fmtContext, fmtPrice, familyLabel, disclosureLabel } from "../lib/format";
+import { fmtParams, fmtContext, fmtPrice, fmtDate, familyLabel, disclosureLabel } from "../lib/format";
 import "./ModelCard.css";
 
 const STATUS_MAP = {
@@ -68,7 +68,10 @@ export default function ModelCard({ model, onClick }) {
 
       {price && (
         <div className="model-card__price">
-          {price.delisted ? "No longer listed" : <>from <strong>{fmtPrice(price.input_price_per_m)}</strong>/M in</>}
+          {price.delisted ? "No longer listed" : <>
+            <span>from <strong>{fmtPrice(price.input_price_per_m)}</strong>/M in</span>
+            <span className="model-card__price-date">{price.fetched_at ? `checked ${fmtDate(price.fetched_at)}` : "check date unknown"}</span>
+          </>}
         </div>
       )}
     </Wrapper>
