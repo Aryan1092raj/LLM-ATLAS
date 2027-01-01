@@ -4,21 +4,33 @@ const PAIR_POOL = 12;
 const PER_COMPANY = 2;
 const TIE_SCORE = 10;
 
-const slug = (m) => m.id.split("/").pop().toLowerCase();
+const baseSlug = (value) => String(value).split("/").pop().toLowerCase();
+const slugs = (m) => [m.id, ...(m.aliases || [])].map(baseSlug);
+const modelSlug = (m, models) => {
+  const base = baseSlug(m.id);
+  const clashes = models?.filter((other) => slugs(other).includes(base)) || [];
+  return clashes.length > 1 && clashes[0] !== m ? m.id.toLowerCase().replace(/\//g, "--") : base;
+};
 const context = (m) => m.architecture_specs?.context_window || 0;
 
 /** Current price, Arena score and context window are all known. */
 const isComparable = (m) => blendedCost(m) != null && pickHeadlineBenchmark(m.benchmarks) != null && context(m) > 0;
 
-export function pairPath(a, b) {
-  return `/compare/${[slug(a), slug(b)].sort().map(encodeURIComponent).join("-vs-")}`;
+export function pairPath(a, b, models = null) {
+  return `/compare/${[modelSlug(a, models), modelSlug(b, models)].sort().map(encodeURIComponent).join("-vs-")}`;
 }
 
 /** Finds the two models of "gpt-5-vs-gemini-3", or null when either is unknown or lacks data. */
 export function findPair(text, models) {
   const parts = text.toLowerCase().split("-vs-");
   if (parts.length !== 2 || parts[0] === parts[1]) return null;
-  const pair = parts.sort().map((s) => models.find((m) => slug(m) === s && isComparable(m)));
+  const comparable = models.filter(isComparable);
+  const pair = parts.sort().map(
+    (s) =>
+      comparable.find((m) => m.id.toLowerCase().replace(/\//g, "--") === s) ||
+      comparable.find((m) => baseSlug(m.id) === s) ||
+      comparable.find((m) => slugs(m).includes(s))
+  );
   return pair.every(Boolean) ? pair : null;
 }
 
@@ -30,8 +42,9 @@ export function topPairs(models) {
     .filter(isComparable)
     .sort((a, b) => pickHeadlineBenchmark(b.benchmarks) - pickHeadlineBenchmark(a.benchmarks))
     .filter((m) => {
-      if (seen.has(slug(m))) return false;
-      seen.add(slug(m));
+      const key = m.id.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
       perCompany[m.companyKey] = (perCompany[m.companyKey] || 0) + 1;
       return perCompany[m.companyKey] <= PER_COMPANY;
     })
@@ -80,5 +93,5 @@ export function findModels(models, { input, output, budget, minContext = 0, open
     }))
     .filter((r) => r.cost <= budget)
     .sort((a, b) => b.score - a.score || a.cost - b.cost)
-    .filter(({ model }) => !seen.has(slug(model)) && seen.add(slug(model)));
+    .filter(({ model }) => !seen.has(model.id.toLowerCase()) && seen.add(model.id.toLowerCase()));
 }

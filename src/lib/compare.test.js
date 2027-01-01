@@ -56,3 +56,14 @@ test("the finder respects budget, context and openness", () => {
   expect(ids({ minContext: 200000 })).toEqual(["big"]);
   expect(ids({ openOnly: true })).toEqual([]);
 });
+
+test("pair slugs disambiguate clashing model names and accept alias slugs", () => {
+  const first = model("qwen/qwen4-35b-a3b", 1400, 1, 2, 1000);
+  const second = { ...model("unsloth/qwen4-35b-a3b", 1410, 1, 2, 1000), aliases: ["qwen4-35b-a3b"] };
+  const other = model("acme/other", 1390, 1, 2, 1000);
+  const models = [first, second, other];
+  expect(pairPath(first, other, models)).toBe("/compare/other-vs-qwen4-35b-a3b");
+  expect(pairPath(second, other, models)).toBe("/compare/other-vs-unsloth--qwen4-35b-a3b");
+  expect(findPair("unsloth--qwen4-35b-a3b-vs-other", models)).toEqual([other, second]);
+  expect(findPair("qwen4-35b-a3b-vs-other", models)).toEqual([other, first]);
+});
