@@ -1,7 +1,7 @@
 """
 Pipeline orchestrator.
 
-Runs each fetcher, then normalize, then enrich, in sequence. Designed to be
+Runs each fetcher, then normalize, enrich and registry, in sequence. Designed to be
 the single entry point for the GitHub Actions cron job.
 
 Run:
@@ -20,6 +20,7 @@ from lib import configure_logging, log  # type: ignore  # log imported via modul
 from fetchers import arena, huggingface, leaderboard, openrouter  # noqa: F401
 import normalize
 import enrich.enrich as enrich_mod
+import registry
 
 
 FETCHERS = [
@@ -73,9 +74,23 @@ def main() -> int:
         log.error("enrich crashed:\n%s", traceback.format_exc())
         rc = 1
 
-    log.info("pipeline complete (rc=%d)", rc)
     return rc
 
 
+def run_registry() -> int:
+    """Kept out of main() because the tests call main() and must not use the network."""
+    log.info("=" * 60)
+    log.info("registry")
+    log.info("=" * 60)
+    try:
+        return registry.main()
+    except Exception:
+        log.error("registry crashed:\n%s", traceback.format_exc())
+        return 1
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    rc = main()
+    rc = run_registry() or rc
+    log.info("pipeline complete (rc=%d)", rc)
+    raise SystemExit(rc)
