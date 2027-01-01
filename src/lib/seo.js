@@ -47,7 +47,7 @@ export const STATIC_PAGES = {
   "/timeline": {
     title: "LLM Release Timeline — LLM Atlas",
     heading: "LLM release timeline",
-    description: "Release history of frontier LLMs from 2023 to today, grouped by architecture family."
+    description: "When LLMs were released or first listed, grouped by architecture family."
   },
   "/methodology": {
     title: "Methodology & Scoring — LLM Atlas",

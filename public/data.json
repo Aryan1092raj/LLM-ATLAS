@@ -90,7 +90,8 @@
               "cache_write_price_per_m": null
             }
           ],
-          "why": "Closed frontier model evaluated purely via API benchmarks. Pricing tier reflects input/output token economics."
+          "why": "Closed frontier model evaluated purely via API benchmarks. Pricing tier reflects input/output token economics.",
+          "listed_at": "2024-05-13"
         },
         {
           "id": "openai/gpt-4o-mini",
@@ -145,7 +146,8 @@
               "cache_write_price_per_m": null
             }
           ],
-          "why": "Highly popular budget multimodal tier offering strong quality at minimal token cost."
+          "why": "Highly popular budget multimodal tier offering strong quality at minimal token cost.",
+          "listed_at": "2024-07-18"
         },
         {
           "id": "openai/o1-preview",
@@ -504,7 +506,8 @@
               "output_price_per_m": 180.0,
               "fetched_at": "2026-12-23T05:53:21+00:00"
             }
-          ]
+          ],
+          "listed_at": "2026-04-24"
         },
         {
           "id": "openai/gpt-5.6-terra-pro",
@@ -543,7 +546,8 @@
               "cache_write_price_per_m": 2.5
             }
           ],
-          "why": "Distinct agentic SKU."
+          "why": "Distinct agentic SKU.",
+          "listed_at": "2026-07-09"
         },
         {
           "id": "openai/gpt-5.6-sol-pro",
@@ -582,7 +586,8 @@
               "cache_write_price_per_m": 6.25
             }
           ],
-          "why": "Distinct agentic SKU."
+          "why": "Distinct agentic SKU.",
+          "listed_at": "2026-07-09"
         },
         {
           "id": "openai/gpt-5.6-luna-pro",
@@ -629,7 +634,8 @@
               "cache_write_price_per_m": 0.25
             }
           ],
-          "why": "Flagship agentic reasoning model tier."
+          "why": "Flagship agentic reasoning model tier.",
+          "listed_at": "2026-07-09"
         },
         {
           "id": "openai/gpt-5.6-luna",
@@ -749,7 +755,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-09"
         },
         {
           "id": "openai/gpt-5.6-terra",
@@ -883,7 +890,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-09"
         },
         {
           "id": "openai/gpt-5.6-sol",
@@ -1017,7 +1025,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-09"
         },
         {
           "id": "openai/gpt-chat-latest",
@@ -1052,7 +1061,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-05-05"
         },
         {
           "id": "openai/gpt-5.5",
@@ -1160,7 +1170,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-24"
         },
         {
           "id": "openai/gpt-5.4-image-2",
@@ -1195,7 +1206,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-21"
         },
         {
           "id": "openai/gpt-5.4-nano",
@@ -1303,7 +1315,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-17"
         },
         {
           "id": "openai/gpt-5.4-mini",
@@ -1423,7 +1436,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-17"
         },
         {
           "id": "openai/gpt-5.4-pro",
@@ -1456,7 +1470,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-05"
         },
         {
           "id": "openai/gpt-5.4",
@@ -1576,7 +1591,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-05"
         },
         {
           "id": "openai/gpt-5.3-chat",
@@ -1719,7 +1735,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-24"
         },
         {
           "id": "openai/gpt-audio",
@@ -1752,7 +1769,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-01-19"
         },
         {
           "id": "openai/gpt-audio-mini",
@@ -1785,7 +1803,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-01-19"
         },
         {
           "id": "openai/gpt-5.2-codex",
@@ -1833,7 +1852,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-01-14"
         },
         {
           "id": "openai/gpt-5.2-chat",
@@ -1941,7 +1961,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-10"
         },
         {
           "id": "openai/gpt-5.2-pro",
@@ -1974,7 +1995,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-10"
         },
         {
           "id": "openai/gpt-5.2",
@@ -2094,7 +2116,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-10"
         },
         {
           "id": "openai/gpt-5.1-codex-max",
@@ -2129,7 +2152,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-04"
         },
         {
           "id": "openai/gpt-5.1",
@@ -2249,7 +2273,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-11-13"
         },
         {
           "id": "openai/gpt-5.1-chat",
@@ -2331,7 +2356,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-11-13"
         },
         {
           "id": "openai/gpt-5.1-codex-mini",
@@ -2379,7 +2405,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-11-13"
         },
         {
           "id": "openai/gpt-oss-safeguard-20b",
@@ -2415,7 +2442,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "openai/gpt-oss-safeguard-20b"
+          "hugging_face_repo": "openai/gpt-oss-safeguard-20b",
+          "listed_at": "2025-09-18"
         },
         {
           "id": "openai/gpt-5-image-mini",
@@ -2739,7 +2767,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-08-07"
         },
         {
           "id": "openai/gpt-5-mini",
@@ -2847,7 +2876,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-08-07"
         },
         {
           "id": "openai/gpt-5-nano",
@@ -2955,7 +2985,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-08-07"
         },
         {
           "id": "openai/gpt-oss-120b",
@@ -3050,7 +3081,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "openai/gpt-oss-120b"
+          "hugging_face_repo": "openai/gpt-oss-120b",
+          "listed_at": "2025-08-04"
         },
         {
           "id": "openai/gpt-oss-20b",
@@ -3147,7 +3179,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "openai/gpt-oss-20b"
+          "hugging_face_repo": "openai/gpt-oss-20b",
+          "listed_at": "2025-08-04"
         },
         {
           "id": "openai/o3-pro",
@@ -3537,7 +3570,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-04-14"
         },
         {
           "id": "openai/gpt-4.1-mini",
@@ -3645,7 +3679,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-04-14"
         },
         {
           "id": "openai/gpt-4.1-nano",
@@ -3753,7 +3788,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-04-14"
         },
         {
           "id": "openai/o1-pro",
@@ -3963,7 +3999,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-11-20"
         },
         {
           "id": "openai/gpt-4o-2024-08-06",
@@ -3998,7 +4035,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-08-06"
         },
         {
           "id": "openai/gpt-4o-mini-2024-07-18",
@@ -4033,7 +4071,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-07-18"
         },
         {
           "id": "openai/gpt-4o-2024-05-13",
@@ -4066,7 +4105,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-05-13"
         },
         {
           "id": "openai/gpt-4-turbo",
@@ -4595,7 +4635,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-21"
         },
         {
           "id": "openai/gpt-6.3-astra",
@@ -4729,7 +4770,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-11"
         },
         {
           "id": "openai/gpt-6.2-astra-pro",
@@ -4764,7 +4806,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-17"
         },
         {
           "id": "openai/gpt-6.2-astra",
@@ -4898,7 +4941,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-17"
         },
         {
           "id": "openai/gpt-6.2-sol-pro",
@@ -4933,7 +4977,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-17"
         },
         {
           "id": "openai/gpt-6.2-sol",
@@ -5055,7 +5100,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-17"
         },
         {
           "id": "openai/gpt-5.6-cyber",
@@ -5090,7 +5136,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-29"
         },
         {
           "id": "openai/gpt-6.1-terra-pro",
@@ -5125,7 +5172,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-26"
         },
         {
           "id": "openai/gpt-6.1-terra",
@@ -5259,7 +5307,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-26"
         },
         {
           "id": "openai/gpt-6.1-sol-pro",
@@ -5294,7 +5343,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-29"
         },
         {
           "id": "openai/gpt-6.1-sol",
@@ -5428,7 +5478,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-29"
         },
         {
           "id": "openai/gpt-6-luna-pro",
@@ -5463,7 +5514,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-22"
         },
         {
           "id": "openai/gpt-6-luna",
@@ -5597,7 +5649,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-22"
         },
         {
           "id": "openai/gpt-6-sol-pro",
@@ -5632,7 +5685,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-22"
         },
         {
           "id": "openai/gpt-6-sol",
@@ -5766,7 +5820,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-22"
         },
         {
           "id": "openai/gpt-6-astra",
@@ -5900,7 +5955,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-04"
         },
         {
           "id": "openai/gpt-6-astra-pro",
@@ -5935,7 +5991,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-04"
         },
         {
           "id": "openai-community/gpt2",
@@ -6516,7 +6573,8 @@
               "cache_write_price_per_m": 3.75
             }
           ],
-          "why": "Frontier Sonnet tier."
+          "why": "Frontier Sonnet tier.",
+          "listed_at": "2025-09-29"
         },
         {
           "id": "anthropic/claude-sonnet-5",
@@ -6555,7 +6613,8 @@
               "cache_write_price_per_m": 2.5
             }
           ],
-          "why": "Frontier Sonnet tier."
+          "why": "Frontier Sonnet tier.",
+          "listed_at": "2026-06-30"
         },
         {
           "id": "anthropic/claude-opus-4.5",
@@ -6594,7 +6653,8 @@
               "cache_write_price_per_m": 6.25
             }
           ],
-          "why": "Frontier Opus tier."
+          "why": "Frontier Opus tier.",
+          "listed_at": "2025-11-24"
         },
         {
           "id": "anthropic/claude-opus-5",
@@ -6633,7 +6693,8 @@
               "cache_write_price_per_m": 6.25
             }
           ],
-          "why": "Frontier Opus tier."
+          "why": "Frontier Opus tier.",
+          "listed_at": "2026-07-24"
         },
         {
           "id": "anthropic/claude-3.7-sonnet",
@@ -6957,7 +7018,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-06-09"
         },
         {
           "id": "anthropic/claude-opus-4.8-fast",
@@ -7111,7 +7173,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-05-27"
         },
         {
           "id": "anthropic/claude-opus-4.7-fast",
@@ -7265,7 +7328,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-16"
         },
         {
           "id": "anthropic/claude-sonnet-4.6",
@@ -7385,7 +7449,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-17"
         },
         {
           "id": "anthropic/claude-opus-4.6",
@@ -7505,7 +7570,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-04"
         },
         {
           "id": "anthropic/claude-haiku-4.5",
@@ -7613,7 +7679,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-10-15"
         },
         {
           "id": "anthropic/claude-opus-4.1",
@@ -7721,7 +7788,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-08-05"
         },
         {
           "id": "anthropic/claude-opus-4",
@@ -7938,7 +8006,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-21"
         },
         {
           "id": "anthropic/claude-sonnet-5.6",
@@ -8048,7 +8117,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-21"
         },
         {
           "id": "anthropic/claude-fable-5.2",
@@ -8182,7 +8252,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-09"
         },
         {
           "id": "anthropic/claude-mythos-5.2",
@@ -8217,7 +8288,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-09"
         },
         {
           "id": "anthropic/claude-mythos-5",
@@ -8252,7 +8324,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-29"
         },
         {
           "id": "anthropic/claude-mythos-5.1",
@@ -8287,7 +8360,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-29"
         },
         {
           "id": "anthropic/claude-haiku-5.5",
@@ -8409,7 +8483,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-07"
         },
         {
           "id": "anthropic/claude-sonnet-5.5",
@@ -8543,7 +8618,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-28"
         },
         {
           "id": "anthropic/claude-opus-5.5",
@@ -8677,7 +8753,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-22"
         },
         {
           "id": "anthropic/claude-fable-5.1",
@@ -8811,7 +8888,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-01"
         }
       ]
     },
@@ -9166,7 +9244,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-21"
         },
         {
           "id": "google/gemini-3.5-flash-lite",
@@ -9286,7 +9365,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-21"
         },
         {
           "id": "google/gemini-3.1-flash-lite-image",
@@ -9319,7 +9399,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-06-30"
         },
         {
           "id": "google/gemini-3.1-flash-image",
@@ -9352,7 +9433,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-06-18"
         },
         {
           "id": "google/gemini-3-pro-image",
@@ -9387,7 +9469,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-06-18"
         },
         {
           "id": "google/gemini-3.5-flash",
@@ -9507,7 +9590,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-05-19"
         },
         {
           "id": "google/gemini-3.1-flash-lite",
@@ -9542,7 +9626,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-05-07"
         },
         {
           "id": "google/gemma-4-26b-a4b-it",
@@ -9578,7 +9663,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "google/gemma-4-26B-A4B-it"
+          "hugging_face_repo": "google/gemma-4-26B-A4B-it",
+          "listed_at": "2026-03-11"
         },
         {
           "id": "google/gemma-4-31b-it",
@@ -9614,7 +9700,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "google/gemma-4-31B-it"
+          "hugging_face_repo": "google/gemma-4-31B-it",
+          "listed_at": "2026-03-11"
         },
         {
           "id": "google/lyria-3-pro-preview",
@@ -9647,7 +9734,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-30"
         },
         {
           "id": "google/lyria-3-clip-preview",
@@ -9680,7 +9768,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-30"
         },
         {
           "id": "google/gemini-3.1-flash-lite-preview",
@@ -9868,7 +9957,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-25"
         },
         {
           "id": "google/gemini-3.1-pro-preview",
@@ -10002,7 +10092,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-19"
         },
         {
           "id": "google/gemini-3-flash-preview",
@@ -10037,7 +10128,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-17"
         },
         {
           "id": "google/gemini-3-pro-image-preview",
@@ -10106,7 +10198,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-10-07"
         },
         {
           "id": "google/gemini-2.5-flash-lite",
@@ -10141,7 +10234,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-07-22"
         },
         {
           "id": "google/gemini-2.5-flash",
@@ -10378,7 +10472,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "google/gemma-3n-E4B-it"
+          "hugging_face_repo": "google/gemma-3n-E4B-it",
+          "listed_at": "2025-06-03"
         },
         {
           "id": "google/gemini-2.5-pro-preview-05-06",
@@ -10509,7 +10604,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "google/gemma-3-4b-it"
+          "hugging_face_repo": "google/gemma-3-4b-it",
+          "listed_at": "2025-02-20"
         },
         {
           "id": "google/gemma-3-12b-it",
@@ -10604,7 +10700,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "google/gemma-3-12b-it"
+          "hugging_face_repo": "google/gemma-3-12b-it",
+          "listed_at": "2025-03-01"
         },
         {
           "id": "google/gemma-3-27b-it",
@@ -10713,7 +10810,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "google/gemma-3-27b-it"
+          "hugging_face_repo": "google/gemma-3-27b-it",
+          "listed_at": "2025-03-01"
         },
         {
           "id": "google/gemma-2b",
@@ -10783,7 +10881,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "google/gemma-2b"
+          "hugging_face_repo": "google/gemma-2b",
+          "listed_at": "2024-02-08"
         },
         {
           "id": "google/gemma-2-2b",
@@ -10895,7 +10994,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "google/gemma-2-2b"
+          "hugging_face_repo": "google/gemma-2-2b",
+          "listed_at": "2024-07-16"
         },
         {
           "id": "google/gemma-4-26B-A4B",
@@ -11007,7 +11107,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "google/gemma-4-26B-A4B"
+          "hugging_face_repo": "google/gemma-4-26B-A4B",
+          "listed_at": "2026-03-12"
         },
         {
           "id": "google/gemma-4-31B",
@@ -11119,7 +11220,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "google/gemma-4-31B"
+          "hugging_face_repo": "google/gemma-4-31B",
+          "listed_at": "2026-03-12"
         },
         {
           "id": "google/gemini-helium",
@@ -11241,7 +11343,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-18"
         },
         {
           "id": "google/lyria-4",
@@ -11274,7 +11377,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-15"
         },
         {
           "id": "google/gemini-nano-banana-3",
@@ -11307,7 +11411,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-08"
         },
         {
           "id": "google/gemini-4-neon",
@@ -11429,7 +11534,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-18"
         },
         {
           "id": "google/gemini-4-hydrogen",
@@ -11551,7 +11657,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-12"
         },
         {
           "id": "google/gemini-4-carbon",
@@ -11673,7 +11780,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-10"
         },
         {
           "id": "google/gemini-omni-1.2-flash",
@@ -11706,7 +11814,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-05"
         },
         {
           "id": "google/gemini-omni-1.1-flash",
@@ -11739,7 +11848,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-04"
         },
         {
           "id": "google/gemini-4-argon",
@@ -11861,7 +11971,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-13"
         },
         {
           "id": "google/gemini-nano-banana-2.1",
@@ -11894,7 +12005,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-06"
         },
         {
           "id": "google/gemini-3.8-flash",
@@ -12028,7 +12140,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-02"
         },
         {
           "id": "google/gemini-3.7-flash",
@@ -12162,7 +12275,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-13"
         },
         {
           "id": "google/gemma-2b-it",
@@ -12291,7 +12405,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "google/gemma-2b-it"
+          "hugging_face_repo": "google/gemma-2b-it",
+          "listed_at": "2024-02-08"
         },
         {
           "id": "google/gemma-7b",
@@ -12360,7 +12475,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "google/gemma-7b"
+          "hugging_face_repo": "google/gemma-7b",
+          "listed_at": "2024-02-08"
         }
       ]
     },
@@ -12476,7 +12592,8 @@
             }
           ],
           "why": "State-of-the-art open weight 70B model matching Llama 3.1 405B quality at 5x efficiency.",
-          "hugging_face_repo": "meta-llama/Llama-3.3-70B-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-3.3-70B-Instruct",
+          "listed_at": "2024-11-26"
         },
         {
           "id": "meta-llama/llama-3.1-405b-instruct",
@@ -12533,7 +12650,8 @@
             }
           ],
           "why": "Largest dense open-weight model.",
-          "hugging_face_repo": "meta-llama/Llama-3.1-405B-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-3.1-405B-Instruct",
+          "listed_at": "2024-07-16"
         },
         {
           "id": "meta-llama/llama-3.1-70b-instruct",
@@ -12632,7 +12750,8 @@
             }
           ],
           "why": "Standard workhorse 70B dense model.",
-          "hugging_face_repo": "meta-llama/Llama-3.1-70B-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-3.1-70B-Instruct",
+          "listed_at": "2024-07-16"
         },
         {
           "id": "meta-llama/llama-3.1-8b-instruct",
@@ -12732,7 +12851,8 @@
             }
           ],
           "why": "Standard open 8B baseline.",
-          "hugging_face_repo": "meta-llama/Llama-3.1-8B-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-3.1-8B-Instruct",
+          "listed_at": "2024-07-18"
         },
         {
           "id": "meta-llama/llama-3.2-3b-instruct",
@@ -12777,7 +12897,8 @@
             }
           ],
           "why": "Edge-deployable open model.",
-          "hugging_face_repo": "meta-llama/Llama-3.2-3B-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-3.2-3B-Instruct",
+          "listed_at": "2024-09-18"
         },
         {
           "id": "meta-llama/llama-3.2-11b-vision-instruct",
@@ -12823,7 +12944,8 @@
             }
           ],
           "why": "Open-weight multimodal vision model.",
-          "hugging_face_repo": "meta-llama/Llama-3.2-11B-Vision-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+          "listed_at": "2024-09-18"
         },
         {
           "id": "meta/muse-spark-1.1",
@@ -12943,7 +13065,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-16"
         },
         {
           "id": "meta-llama/llama-guard-4-12b",
@@ -12978,7 +13101,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "meta-llama/Llama-Guard-4-12B"
+          "hugging_face_repo": "meta-llama/Llama-Guard-4-12B",
+          "listed_at": "2025-04-23"
         },
         {
           "id": "meta-llama/llama-4-maverick",
@@ -13014,7 +13138,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+          "listed_at": "2025-04-01"
         },
         {
           "id": "meta-llama/llama-4-scout",
@@ -13048,7 +13173,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+          "listed_at": "2025-04-02"
         },
         {
           "id": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -13160,7 +13286,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Meta-Llama-3-8B-Instruct"
+          "hugging_face_repo": "meta-llama/Meta-Llama-3-8B-Instruct",
+          "listed_at": "2024-04-17"
         },
         {
           "id": "meta-llama/Llama-3.2-1B",
@@ -13230,7 +13357,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Llama-3.2-1B"
+          "hugging_face_repo": "meta-llama/Llama-3.2-1B",
+          "listed_at": "2024-09-18"
         },
         {
           "id": "meta-llama/Llama-2-13b-chat-hf",
@@ -13300,7 +13428,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Llama-2-13b-chat-hf"
+          "hugging_face_repo": "meta-llama/Llama-2-13b-chat-hf",
+          "listed_at": "2023-07-13"
         },
         {
           "id": "meta-llama/Llama-2-7b-hf",
@@ -13370,7 +13499,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Llama-2-7b-hf"
+          "hugging_face_repo": "meta-llama/Llama-2-7b-hf",
+          "listed_at": "2023-07-13"
         },
         {
           "id": "meta-llama/Llama-2-7b-chat-hf",
@@ -13440,7 +13570,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Llama-2-7b-chat-hf"
+          "hugging_face_repo": "meta-llama/Llama-2-7b-chat-hf",
+          "listed_at": "2023-07-13"
         },
         {
           "id": "meta/muse-glimmer-1.5",
@@ -13577,7 +13708,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "meta-models/Muse-Glimmer-1.5-30B"
+          "hugging_face_repo": "meta-models/Muse-Glimmer-1.5-30B",
+          "listed_at": "2026-12-10"
         },
         {
           "id": "meta/muse-ember-1.1",
@@ -13639,7 +13771,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-08"
         },
         {
           "id": "meta/muse-ember",
@@ -13674,7 +13807,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-09"
         },
         {
           "id": "meta/muse-spark-open",
@@ -13724,7 +13858,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "meta-models/Muse-Spark-Open-816B-A42B"
+          "hugging_face_repo": "meta-models/Muse-Spark-Open-816B-A42B",
+          "listed_at": "2026-09-15"
         },
         {
           "id": "meta/muse-wonder",
@@ -13858,7 +13993,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-12"
         },
         {
           "id": "meta/muse-spark-1.3",
@@ -13992,7 +14128,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-02"
         },
         {
           "id": "meta/muse-glimmer-30b",
@@ -14042,7 +14179,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "meta-models/Muse-Glimmer-30B"
+          "hugging_face_repo": "meta-models/Muse-Glimmer-30B",
+          "listed_at": "2026-08-09"
         },
         {
           "id": "meta/muse-spark-1.2",
@@ -14176,7 +14314,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-05"
         },
         {
           "id": "meta-llama/Llama-3.2-1B-Instruct",
@@ -14305,7 +14444,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Llama-3.2-1B-Instruct"
+          "hugging_face_repo": "meta-llama/Llama-3.2-1B-Instruct",
+          "listed_at": "2024-09-18"
         },
         {
           "id": "meta-llama/Meta-Llama-3-8B",
@@ -14374,7 +14514,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Meta-Llama-3-8B"
+          "hugging_face_repo": "meta-llama/Meta-Llama-3-8B",
+          "listed_at": "2024-04-17"
         },
         {
           "id": "meta-llama/Llama-2-13b-hf",
@@ -14511,7 +14652,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "meta-llama/Meta-Llama-3-70B"
+          "hugging_face_repo": "meta-llama/Meta-Llama-3-70B",
+          "listed_at": "2024-04-17"
         }
       ]
     },
@@ -14941,7 +15083,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-24"
         },
         {
           "id": "deepseek/deepseek-v4-flash",
@@ -15037,7 +15180,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-24"
         },
         {
           "id": "deepseek/deepseek-v3.2",
@@ -15146,7 +15290,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V3.2"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V3.2",
+          "listed_at": "2025-12-01"
         },
         {
           "id": "deepseek/deepseek-v3.2-exp",
@@ -15253,7 +15398,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V3.2-Exp"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V3.2-Exp",
+          "listed_at": "2025-09-29"
         },
         {
           "id": "deepseek/deepseek-v3.1-terminus",
@@ -15347,7 +15493,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-09-22"
         },
         {
           "id": "deepseek/deepseek-chat-v3.1",
@@ -15383,7 +15530,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V3.1"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V3.1",
+          "listed_at": "2025-08-21"
         },
         {
           "id": "deepseek/deepseek-r1-0528",
@@ -15419,7 +15567,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-0528"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-0528",
+          "listed_at": "2025-05-28"
         },
         {
           "id": "deepseek/deepseek-chat-v3-0324",
@@ -15453,7 +15602,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V3-0324"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V3-0324",
+          "listed_at": "2025-03-24"
         },
         {
           "id": "deepseek/deepseek-chat",
@@ -15487,7 +15637,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V3"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V3",
+          "listed_at": "2024-12-25"
         },
         {
           "id": "deepseek-ai/deepseek-llm-7b-chat",
@@ -15557,7 +15708,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/deepseek-llm-7b-chat"
+          "hugging_face_repo": "deepseek-ai/deepseek-llm-7b-chat",
+          "listed_at": "2023-11-29"
         },
         {
           "id": "deepseek-ai/deepseek-moe-16b-base",
@@ -15675,7 +15827,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "listed_at": "2026-12-12"
         },
         {
           "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -15724,7 +15877,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "listed_at": "2026-10-17"
         },
         {
           "id": "deepseek/deepseek-v4.1-flash",
@@ -15773,7 +15927,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V4.1-Flash"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "listed_at": "2026-09-10"
         },
         {
           "id": "deepseek/deepseek-v4-flash-vision-exp",
@@ -15822,7 +15977,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+          "listed_at": "2026-08-31"
         },
         {
           "id": "deepseek/deepseek-v4-pro-0813",
@@ -15871,7 +16027,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V4-Pro-0813"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V4-Pro-0813",
+          "listed_at": "2026-08-13"
         },
         {
           "id": "deepseek/deepseek-v4-flash-0731",
@@ -15920,7 +16077,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V4-Flash-0731"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "listed_at": "2026-07-31"
         },
         {
           "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
@@ -16002,7 +16160,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+          "listed_at": "2025-01-20"
         },
         {
           "id": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
@@ -16040,7 +16199,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+          "listed_at": "2024-06-14"
         },
         {
           "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
@@ -16122,7 +16282,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+          "listed_at": "2025-01-20"
         },
         {
           "id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
@@ -16160,7 +16321,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+          "listed_at": "2025-05-29"
         },
         {
           "id": "deepseek-ai/deepseek-coder-1.3b-instruct",
@@ -16199,7 +16361,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/deepseek-coder-1.3b-instruct"
+          "hugging_face_repo": "deepseek-ai/deepseek-coder-1.3b-instruct",
+          "listed_at": "2023-10-29"
         },
         {
           "id": "deepseek-ai/DeepSeek-V2-Lite",
@@ -16237,7 +16400,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V2-Lite"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V2-Lite",
+          "listed_at": "2024-05-15"
         },
         {
           "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
@@ -16319,7 +16483,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+          "listed_at": "2025-01-20"
         },
         {
           "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
@@ -16401,7 +16566,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+          "listed_at": "2025-01-20"
         },
         {
           "id": "deepseek-ai/DeepSeek-OCR-2",
@@ -16439,7 +16605,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-OCR-2"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-OCR-2",
+          "listed_at": "2026-01-27"
         },
         {
           "id": "deepseek-ai/DeepSeek-OCR",
@@ -16477,7 +16644,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-OCR"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-OCR",
+          "listed_at": "2025-10-17"
         },
         {
           "id": "deepseek-ai/DeepSeek-V2-Lite-Chat",
@@ -16515,7 +16683,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "deepseek-ai/DeepSeek-V2-Lite-Chat"
+          "hugging_face_repo": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+          "listed_at": "2024-05-15"
         }
       ]
     },
@@ -16798,7 +16967,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-30"
         },
         {
           "id": "mistralai/mistral-small-2603",
@@ -16833,7 +17003,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-16"
         },
         {
           "id": "mistralai/devstral-2512",
@@ -16902,7 +17073,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-02"
         },
         {
           "id": "mistralai/ministral-8b-2512",
@@ -16937,7 +17109,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-02"
         },
         {
           "id": "mistralai/ministral-3b-2512",
@@ -16972,7 +17145,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-02"
         },
         {
           "id": "mistralai/mistral-large-2512",
@@ -17005,7 +17179,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-01"
         },
         {
           "id": "mistralai/voxtral-small-24b-2507",
@@ -17040,7 +17215,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-13"
         },
         {
           "id": "mistralai/mistral-medium-3.1",
@@ -17214,7 +17390,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-06-20"
         },
         {
           "id": "mistralai/mistral-medium-3",
@@ -17427,7 +17604,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-03-17"
         },
         {
           "id": "mistralai/mistral-saba",
@@ -17494,7 +17672,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-01-30"
         },
         {
           "id": "mistralai/mistral-nemo",
@@ -17527,7 +17706,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-07-19"
         },
         {
           "id": "mistralai/mixtral-8x22b-instruct",
@@ -17697,7 +17877,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+          "hugging_face_repo": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "listed_at": "2026-12-16"
         },
         {
           "id": "mistralai/mistral-5-nano",
@@ -17833,7 +18014,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+          "hugging_face_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "listed_at": "2026-12-16"
         },
         {
           "id": "mistralai/pixtral-large-2502",
@@ -17866,7 +18048,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-20"
         },
         {
           "id": "mistralai/mistral-large-4-0",
@@ -17916,7 +18099,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "mistralai/Mistral-Large-4-1T-A52B"
+          "hugging_face_repo": "mistralai/Mistral-Large-4-1T-A52B",
+          "listed_at": "2026-09-30"
         },
         {
           "id": "mistralai/Mistral-7B-v0.1",
@@ -17998,7 +18182,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "mistralai/Mistral-7B-v0.1"
+          "hugging_face_repo": "mistralai/Mistral-7B-v0.1",
+          "listed_at": "2023-09-20"
         },
         {
           "id": "mistralai/Mistral-7B-Instruct-v0.2",
@@ -18140,7 +18325,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "mistralai/Mistral-7B-Instruct-v0.2"
+          "hugging_face_repo": "mistralai/Mistral-7B-Instruct-v0.2",
+          "listed_at": "2023-12-11"
         }
       ]
     },
@@ -18192,7 +18378,8 @@
             }
           ],
           "why": "Apache-licensed 72B flagship with top multilingual performance.",
-          "hugging_face_repo": "Qwen/Qwen2.5-72B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen2.5-72B-Instruct",
+          "listed_at": "2024-09-16"
         },
         {
           "id": "qwen/qwen-2.5-coder-32b-instruct",
@@ -18244,7 +18431,8 @@
             }
           ],
           "why": "Premier open-weight coding model matching GPT-4o on HumanEval.",
-          "hugging_face_repo": "Qwen/Qwen2.5-Coder-32B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen2.5-Coder-32B-Instruct",
+          "listed_at": "2024-11-06"
         },
         {
           "id": "qwen/qwen-qwq-32b",
@@ -18377,7 +18565,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-27"
         },
         {
           "id": "qwen/qwen3.7-plus",
@@ -18499,7 +18688,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-06-03"
         },
         {
           "id": "qwen/qwen3.7-max",
@@ -18549,7 +18739,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-05-21"
         },
         {
           "id": "qwen/qwen3.5-plus-20260420",
@@ -18584,7 +18775,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-27"
         },
         {
           "id": "qwen/qwen3.6-flash",
@@ -18619,7 +18811,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-27"
         },
         {
           "id": "qwen/qwen3.6-35b-a3b",
@@ -18656,7 +18849,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.6-35B-A3B"
+          "hugging_face_repo": "Qwen/Qwen3.6-35B-A3B",
+          "listed_at": "2026-04-15"
         },
         {
           "id": "qwen/qwen3.6-max-preview",
@@ -18800,7 +18994,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.6-27B"
+          "hugging_face_repo": "Qwen/Qwen3.6-27B",
+          "listed_at": "2026-04-21"
         },
         {
           "id": "qwen/qwen3.6-plus",
@@ -18908,7 +19103,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-02"
         },
         {
           "id": "qwen/qwen3.5-9b",
@@ -18944,7 +19140,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.5-9B"
+          "hugging_face_repo": "Qwen/Qwen3.5-9B",
+          "listed_at": "2026-02-27"
         },
         {
           "id": "qwen/qwen3.5-35b-a3b",
@@ -19053,7 +19250,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.5-35B-A3B"
+          "hugging_face_repo": "Qwen/Qwen3.5-35B-A3B",
+          "listed_at": "2026-02-24"
         },
         {
           "id": "qwen/qwen3.5-27b",
@@ -19175,7 +19373,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.5-27B"
+          "hugging_face_repo": "Qwen/Qwen3.5-27B",
+          "listed_at": "2026-02-24"
         },
         {
           "id": "qwen/qwen3.5-122b-a10b",
@@ -19295,7 +19494,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.5-122B-A10B"
+          "hugging_face_repo": "Qwen/Qwen3.5-122B-A10B",
+          "listed_at": "2026-02-24"
         },
         {
           "id": "qwen/qwen3.5-flash-02-23",
@@ -19328,7 +19528,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-25"
         },
         {
           "id": "qwen/qwen3.5-plus-02-15",
@@ -19361,7 +19562,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-16"
         },
         {
           "id": "qwen/qwen3.5-397b-a17b",
@@ -19483,7 +19685,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.5-397B-A17B"
+          "hugging_face_repo": "Qwen/Qwen3.5-397B-A17B",
+          "listed_at": "2026-02-16"
         },
         {
           "id": "qwen/qwen3-max-thinking",
@@ -19554,7 +19757,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-Coder-Next"
+          "hugging_face_repo": "Qwen/Qwen3-Coder-Next",
+          "listed_at": "2026-01-30"
         },
         {
           "id": "qwen/qwen3-vl-32b-instruct",
@@ -19590,7 +19794,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-VL-32B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen3-VL-32B-Instruct",
+          "listed_at": "2025-10-19"
         },
         {
           "id": "qwen/qwen3-vl-8b-thinking",
@@ -19626,7 +19831,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-VL-8B-Thinking"
+          "hugging_face_repo": "Qwen/Qwen3-VL-8B-Thinking",
+          "listed_at": "2025-10-11"
         },
         {
           "id": "qwen/qwen3-vl-8b-instruct",
@@ -19663,7 +19869,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-VL-8B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen3-VL-8B-Instruct",
+          "listed_at": "2025-10-11"
         },
         {
           "id": "qwen/qwen3-vl-30b-a3b-thinking",
@@ -19732,7 +19939,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-VL-30B-A3B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+          "listed_at": "2025-09-30"
         },
         {
           "id": "qwen/qwen3-vl-235b-a22b-thinking",
@@ -19949,7 +20157,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-VL-235B-A22B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+          "listed_at": "2025-09-22"
         },
         {
           "id": "qwen/qwen3-max",
@@ -20113,7 +20322,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-09-17"
         },
         {
           "id": "qwen/qwen3-next-80b-a3b-thinking",
@@ -20210,7 +20420,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-Next-80B-A3B-Thinking"
+          "hugging_face_repo": "Qwen/Qwen3-Next-80B-A3B-Thinking",
+          "listed_at": "2025-09-09"
         },
         {
           "id": "qwen/qwen3-next-80b-a3b-instruct",
@@ -20305,7 +20516,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-Next-80B-A3B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+          "listed_at": "2025-09-09"
         },
         {
           "id": "qwen/qwen-plus-2025-07-28",
@@ -20374,7 +20586,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-30B-A3B-Thinking-2507"
+          "hugging_face_repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+          "listed_at": "2025-07-29"
         },
         {
           "id": "qwen/qwen3-coder-30b-a3b-instruct",
@@ -20411,7 +20624,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "listed_at": "2025-07-31"
         },
         {
           "id": "qwen/qwen3-30b-a3b-instruct-2507",
@@ -20448,7 +20662,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+          "hugging_face_repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+          "listed_at": "2025-07-28"
         },
         {
           "id": "qwen/qwen3-235b-a22b-thinking-2507",
@@ -20517,7 +20732,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-07-23"
         },
         {
           "id": "qwen/qwen3-235b-a22b-2507",
@@ -20553,7 +20769,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-235B-A22B-Instruct-2507"
+          "hugging_face_repo": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+          "listed_at": "2025-07-21"
         },
         {
           "id": "qwen/qwen3-30b-a3b",
@@ -20648,7 +20865,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-30B-A3B"
+          "hugging_face_repo": "Qwen/Qwen3-30B-A3B",
+          "listed_at": "2025-04-27"
         },
         {
           "id": "qwen/qwen3-8b",
@@ -20683,7 +20901,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-8B"
+          "hugging_face_repo": "Qwen/Qwen3-8B",
+          "listed_at": "2025-04-27"
         },
         {
           "id": "qwen/qwen3-14b",
@@ -20717,7 +20936,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-14B"
+          "hugging_face_repo": "Qwen/Qwen3-14B",
+          "listed_at": "2025-04-27"
         },
         {
           "id": "qwen/qwen3-32b",
@@ -20813,7 +21033,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-32B"
+          "hugging_face_repo": "Qwen/Qwen3-32B",
+          "listed_at": "2025-04-27"
         },
         {
           "id": "qwen/qwen3-235b-a22b",
@@ -20909,7 +21130,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3-235B-A22B"
+          "hugging_face_repo": "Qwen/Qwen3-235B-A22B",
+          "listed_at": "2025-04-27"
         },
         {
           "id": "qwen/qwen-plus",
@@ -21005,7 +21227,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-02-01"
         },
         {
           "id": "Qwen/Qwen2.5-0.5B",
@@ -21075,7 +21298,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-0.5B"
+          "hugging_face_repo": "Qwen/Qwen2.5-0.5B",
+          "listed_at": "2024-09-15"
         },
         {
           "id": "Qwen/Qwen2.5-1.5B",
@@ -21145,7 +21369,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-1.5B"
+          "hugging_face_repo": "Qwen/Qwen2.5-1.5B",
+          "listed_at": "2024-09-15"
         },
         {
           "id": "Qwen/Qwen2.5-7B",
@@ -21215,7 +21440,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-7B"
+          "hugging_face_repo": "Qwen/Qwen2.5-7B",
+          "listed_at": "2024-09-15"
         },
         {
           "id": "Qwen/Qwen1.5-MoE-A2.7B",
@@ -21285,7 +21511,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen1.5-MoE-A2.7B"
+          "hugging_face_repo": "Qwen/Qwen1.5-MoE-A2.7B",
+          "listed_at": "2024-02-29"
         },
         {
           "id": "Qwen/Qwen2.5-3B",
@@ -21355,7 +21582,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-3B"
+          "hugging_face_repo": "Qwen/Qwen2.5-3B",
+          "listed_at": "2024-09-15"
         },
         {
           "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
@@ -21464,7 +21692,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+          "listed_at": "2025-07-22"
         },
         {
           "id": "qwen/qwen4-35b-a3b",
@@ -21538,7 +21767,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen4-35B-A3B"
+          "hugging_face_repo": "Qwen/Qwen4-35B-A3B",
+          "listed_at": "2026-12-03"
         },
         {
           "id": "qwen/qwen4-max",
@@ -21600,7 +21830,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-16"
         },
         {
           "id": "qwen/qwen3.8-max-prime",
@@ -21635,7 +21866,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-23"
         },
         {
           "id": "qwen/qwen3.8-omni-flash",
@@ -21670,7 +21902,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-21"
         },
         {
           "id": "qwen/qwen3.8-max-0902",
@@ -21705,7 +21938,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-03"
         },
         {
           "id": "qwen/qwen3.8-flash",
@@ -21740,7 +21974,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-26"
         },
         {
           "id": "qwen/qwen3.8-27b",
@@ -21889,7 +22124,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.8-27B"
+          "hugging_face_repo": "Qwen/Qwen3.8-27B",
+          "listed_at": "2026-08-05"
         },
         {
           "id": "qwen/qwen3.8-2.4t-a95b",
@@ -21938,7 +22174,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen3.8-2.4T-A95B"
+          "hugging_face_repo": "Qwen/Qwen3.8-2.4T-A95B",
+          "listed_at": "2026-08-08"
         },
         {
           "id": "qwen/qwen2.5-vl-72b-instruct",
@@ -22001,7 +22238,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Qwen/Qwen2.5-VL-72B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen2.5-VL-72B-Instruct",
+          "listed_at": "2025-01-27"
         },
         {
           "id": "Qwen/Qwen3-4B-Instruct-2507",
@@ -22040,7 +22278,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-4B-Instruct-2507"
+          "hugging_face_repo": "Qwen/Qwen3-4B-Instruct-2507",
+          "listed_at": "2025-08-05"
         },
         {
           "id": "Qwen/Qwen3-1.7B-Base",
@@ -22079,7 +22318,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-1.7B-Base"
+          "hugging_face_repo": "Qwen/Qwen3-1.7B-Base",
+          "listed_at": "2025-04-28"
         },
         {
           "id": "Qwen/Qwen2.5-14B",
@@ -22161,7 +22401,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-14B"
+          "hugging_face_repo": "Qwen/Qwen2.5-14B",
+          "listed_at": "2024-09-15"
         },
         {
           "id": "Qwen/Qwen3-0.6B-Base",
@@ -22200,7 +22441,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-0.6B-Base"
+          "hugging_face_repo": "Qwen/Qwen3-0.6B-Base",
+          "listed_at": "2025-04-28"
         },
         {
           "id": "Qwen/Qwen2-57B-A14B",
@@ -22320,7 +22562,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-4B-Base"
+          "hugging_face_repo": "Qwen/Qwen3-4B-Base",
+          "listed_at": "2025-04-28"
         },
         {
           "id": "Qwen/Qwen3-4B-Thinking-2507",
@@ -22359,7 +22602,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-4B-Thinking-2507"
+          "hugging_face_repo": "Qwen/Qwen3-4B-Thinking-2507",
+          "listed_at": "2025-08-05"
         },
         {
           "id": "Qwen/Qwen3-Coder-Next-FP8",
@@ -22397,7 +22641,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-Coder-Next-FP8"
+          "hugging_face_repo": "Qwen/Qwen3-Coder-Next-FP8",
+          "listed_at": "2026-02-01"
         },
         {
           "id": "Qwen/Qwen3.8-Flash-Next",
@@ -22463,7 +22708,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3.8-Flash-Next"
+          "hugging_face_repo": "Qwen/Qwen3.8-Flash-Next",
+          "listed_at": "2026-08-24"
         },
         {
           "id": "Qwen/Qwen2.5-VL-7B-Instruct",
@@ -22502,7 +22748,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-VL-7B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+          "listed_at": "2025-01-26"
         },
         {
           "id": "Qwen/Qwen2.5-VL-3B-Instruct",
@@ -22541,7 +22788,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-VL-3B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+          "listed_at": "2025-01-26"
         },
         {
           "id": "Qwen/Qwen2.5-VL-32B-Instruct",
@@ -22593,7 +22841,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2.5-VL-32B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen2.5-VL-32B-Instruct",
+          "listed_at": "2025-03-21"
         },
         {
           "id": "Alibaba-NLP/Tongyi-DeepResearch-30B-A3B",
@@ -22631,7 +22880,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Alibaba-NLP/Tongyi-DeepResearch-30B-A3B"
+          "hugging_face_repo": "Alibaba-NLP/Tongyi-DeepResearch-30B-A3B",
+          "listed_at": "2025-09-16"
         },
         {
           "id": "Qwen/Qwen1.5-0.5B",
@@ -22713,7 +22963,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen1.5-0.5B"
+          "hugging_face_repo": "Qwen/Qwen1.5-0.5B",
+          "listed_at": "2024-01-22"
         },
         {
           "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
@@ -22751,7 +23002,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8"
+          "hugging_face_repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8",
+          "listed_at": "2025-07-22"
         },
         {
           "id": "Qwen/Qwen2-1.5B-Instruct",
@@ -22833,7 +23085,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2-1.5B-Instruct"
+          "hugging_face_repo": "Qwen/Qwen2-1.5B-Instruct",
+          "listed_at": "2024-06-03"
         },
         {
           "id": "Qwen/Qwen2-7B",
@@ -22915,7 +23168,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen2-7B"
+          "hugging_face_repo": "Qwen/Qwen2-7B",
+          "listed_at": "2024-06-04"
         },
         {
           "id": "Qwen/Qwen3-8B-Base",
@@ -22954,7 +23208,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Qwen/Qwen3-8B-Base"
+          "hugging_face_repo": "Qwen/Qwen3-8B-Base",
+          "listed_at": "2025-04-28"
         }
       ]
     },
@@ -23059,7 +23314,8 @@
             }
           ],
           "why": "Google open-weight model with novel sliding window attention.",
-          "hugging_face_repo": "google/gemma-2-27b-it"
+          "hugging_face_repo": "google/gemma-2-27b-it",
+          "listed_at": "2024-06-24"
         },
         {
           "id": "google/gemma-2-9b-it",
@@ -23158,7 +23414,8 @@
             }
           ],
           "why": "Efficient open 9B model.",
-          "hugging_face_repo": "google/gemma-2-9b-it"
+          "hugging_face_repo": "google/gemma-2-9b-it",
+          "listed_at": "2024-06-24"
         }
       ]
     },
@@ -23449,7 +23706,8 @@
               "cache_write_price_per_m": null
             }
           ],
-          "why": "Frontier Grok tier."
+          "why": "Frontier Grok tier.",
+          "listed_at": "2026-07-08"
         },
         {
           "id": "x-ai/grok-4.3",
@@ -23488,7 +23746,8 @@
               "cache_write_price_per_m": null
             }
           ],
-          "why": "Frontier Grok tier."
+          "why": "Frontier Grok tier.",
+          "listed_at": "2026-04-30"
         },
         {
           "id": "x-ai/grok-4.20",
@@ -23527,7 +23786,8 @@
               "cache_write_price_per_m": null
             }
           ],
-          "why": "Frontier Grok tier."
+          "why": "Frontier Grok tier.",
+          "listed_at": "2026-03-31"
         },
         {
           "id": "x-ai/grok-2",
@@ -23707,7 +23967,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-21"
         },
         {
           "id": "x-ai/grok-4.6",
@@ -23841,7 +24102,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-12"
         },
         {
           "id": "x-ai/grok-build-0.1",
@@ -23910,7 +24172,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-31"
         }
       ]
     },
@@ -23960,7 +24223,8 @@
             }
           ],
           "why": "Flagship open 14B synthetic reasoning model.",
-          "hugging_face_repo": "microsoft/phi-4"
+          "hugging_face_repo": "microsoft/phi-4",
+          "listed_at": "2024-12-11"
         },
         {
           "id": "microsoft/phi-3.5-mini-instruct",
@@ -24035,7 +24299,8 @@
             "Code Generation": "Strong algorithmic code generation",
             "License": "MIT License"
           },
-          "hugging_face_repo": "microsoft/Phi-3.5-mini-instruct"
+          "hugging_face_repo": "microsoft/Phi-3.5-mini-instruct",
+          "listed_at": "2024-08-16"
         },
         {
           "id": "microsoft/phi-3.5-moe-instruct",
@@ -24315,7 +24580,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "microsoft/Phi-3-mini-4k-instruct"
+          "hugging_face_repo": "microsoft/Phi-3-mini-4k-instruct",
+          "listed_at": "2024-04-22"
         },
         {
           "id": "microsoft/Phi-4-mini-instruct",
@@ -24385,7 +24651,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "microsoft/Phi-4-mini-instruct"
+          "hugging_face_repo": "microsoft/Phi-4-mini-instruct",
+          "listed_at": "2025-02-19"
         },
         {
           "id": "microsoft/Phi-3-mini-128k-instruct",
@@ -24515,7 +24782,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "microsoft/Phi-3-mini-128k-instruct"
+          "hugging_face_repo": "microsoft/Phi-3-mini-128k-instruct",
+          "listed_at": "2024-04-22"
         },
         {
           "id": "microsoft/Aion-1.0-Instruct-2.3B",
@@ -24554,7 +24822,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "microsoft/Aion-1.0-Instruct-2.3B"
+          "hugging_face_repo": "microsoft/Aion-1.0-Instruct-2.3B",
+          "listed_at": "2026-11-18"
         },
         {
           "id": "microsoft/Phi-4-mini-reasoning",
@@ -24593,7 +24862,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "microsoft/Phi-4-mini-reasoning"
+          "hugging_face_repo": "microsoft/Phi-4-mini-reasoning",
+          "listed_at": "2025-04-29"
         },
         {
           "id": "microsoft/phi-2",
@@ -24675,7 +24945,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "microsoft/phi-2"
+          "hugging_face_repo": "microsoft/phi-2",
+          "listed_at": "2023-12-13"
         }
       ]
     },
@@ -24809,7 +25080,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "tiiuae/falcon-7b-instruct"
+          "hugging_face_repo": "tiiuae/falcon-7b-instruct",
+          "listed_at": "2023-04-25"
         },
         {
           "id": "tiiuae/falcon-40b",
@@ -24891,7 +25163,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "tiiuae/falcon-40b"
+          "hugging_face_repo": "tiiuae/falcon-40b",
+          "listed_at": "2023-05-24"
         }
       ]
     },
@@ -24929,7 +25202,8 @@
           "benchmarks": [],
           "pricing": [],
           "why": "Looped transformer with num_loops=2.",
-          "hugging_face_repo": "Nanbeige/Nanbeige4.2-3B"
+          "hugging_face_repo": "Nanbeige/Nanbeige4.2-3B",
+          "listed_at": "2026-07-21"
         }
       ]
     },
@@ -25047,7 +25321,8 @@
             }
           ],
           "why": "Leading Chinese open-weight flagship series.",
-          "hugging_face_repo": "zai-org/GLM-5"
+          "hugging_face_repo": "zai-org/GLM-5",
+          "listed_at": "2026-02-11"
         },
         {
           "id": "z-ai/glm-5.1",
@@ -25087,7 +25362,8 @@
             }
           ],
           "why": "Frontier GLM series SKU.",
-          "hugging_face_repo": "zai-org/GLM-5.1"
+          "hugging_face_repo": "zai-org/GLM-5.1",
+          "listed_at": "2026-04-03"
         },
         {
           "id": "z-ai/glm-5.2",
@@ -25127,7 +25403,8 @@
             }
           ],
           "why": "Frontier GLM series SKU.",
-          "hugging_face_repo": "zai-org/GLM-5.2"
+          "hugging_face_repo": "zai-org/GLM-5.2",
+          "listed_at": "2026-06-16"
         },
         {
           "id": "z-ai/glm-5.4",
@@ -25203,7 +25480,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "zai-org/GLM-5.4"
+          "hugging_face_repo": "zai-org/GLM-5.4",
+          "listed_at": "2026-12-01"
         },
         {
           "id": "z-ai/glm-5.3-flashx-legal",
@@ -25238,7 +25516,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-02"
         },
         {
           "id": "z-ai/glm-5.3-prime",
@@ -25273,7 +25552,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-23"
         },
         {
           "id": "z-ai/glm-5.3-flashx",
@@ -25308,7 +25588,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-18"
         },
         {
           "id": "z-ai/glm-5.3-flash",
@@ -25457,7 +25738,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "zai-org/GLM-5.3-Flash"
+          "hugging_face_repo": "zai-org/GLM-5.3-Flash",
+          "listed_at": "2026-08-25"
         },
         {
           "id": "z-ai/glm-5.3",
@@ -25593,7 +25875,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "zai-org/GLM-5.3"
+          "hugging_face_repo": "zai-org/GLM-5.3",
+          "listed_at": "2026-08-25"
         },
         {
           "id": "z-ai/glm-5v-turbo",
@@ -25628,7 +25911,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-04-01"
         },
         {
           "id": "z-ai/glm-5-turbo",
@@ -25757,7 +26041,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "zai-org/GLM-4.7-Flash"
+          "hugging_face_repo": "zai-org/GLM-4.7-Flash",
+          "listed_at": "2026-01-19"
         },
         {
           "id": "z-ai/glm-4.7",
@@ -25866,7 +26151,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "zai-org/GLM-4.7"
+          "hugging_face_repo": "zai-org/GLM-4.7",
+          "listed_at": "2025-12-22"
         },
         {
           "id": "z-ai/glm-4.6v",
@@ -25962,7 +26248,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-08"
         },
         {
           "id": "z-ai/glm-4.6",
@@ -26070,7 +26357,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-09-30"
         },
         {
           "id": "z-ai/glm-4.5v",
@@ -26284,7 +26572,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "zai-org/GLM-4.5"
+          "hugging_face_repo": "zai-org/GLM-4.5",
+          "listed_at": "2025-07-20"
         },
         {
           "id": "z-ai/glm-4.5-air",
@@ -26381,7 +26670,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "zai-org/GLM-4.5-Air"
+          "hugging_face_repo": "zai-org/GLM-4.5-Air",
+          "listed_at": "2025-07-20"
         }
       ]
     },
@@ -26575,7 +26865,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "inclusionAI/LingSante-3.1-air-VL"
+          "hugging_face_repo": "inclusionAI/LingSante-3.1-air-VL",
+          "listed_at": "2026-11-19"
         },
         {
           "id": "inclusionai/ling-3.2-air",
@@ -26624,7 +26915,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "inclusionAI/Ling-3.2-air"
+          "hugging_face_repo": "inclusionAI/Ling-3.2-air",
+          "listed_at": "2026-11-25"
         },
         {
           "id": "inclusionai/ling-3.2-flash",
@@ -26673,7 +26965,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "inclusionAI/Ling-3.2-flash"
+          "hugging_face_repo": "inclusionAI/Ling-3.2-flash",
+          "listed_at": "2026-11-13"
         },
         {
           "id": "inclusionai/ling-3.1-flash",
@@ -26722,7 +27015,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "inclusionAI/Ling-3.1-flash"
+          "hugging_face_repo": "inclusionAI/Ling-3.1-flash",
+          "listed_at": "2026-10-13"
         },
         {
           "id": "inclusionAI/Ling-3.0-tiny",
@@ -26760,7 +27054,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "inclusionAI/Ling-3.0-tiny"
+          "hugging_face_repo": "inclusionAI/Ling-3.0-tiny",
+          "listed_at": "2026-08-10"
         },
         {
           "id": "inclusionAI/LLaDA2.0-mini",
@@ -26798,7 +27093,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "inclusionAI/LLaDA2.0-mini"
+          "hugging_face_repo": "inclusionAI/LLaDA2.0-mini",
+          "listed_at": "2025-11-25"
         }
       ]
     },
@@ -26840,7 +27136,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "poolside/Laguna-S-2.1"
+          "hugging_face_repo": "poolside/Laguna-S-2.1",
+          "listed_at": "2026-07-13"
         },
         {
           "id": "poolside/laguna-xs-2.1",
@@ -27045,7 +27342,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "thinkingmachines/Inkling"
+          "hugging_face_repo": "thinkingmachines/Inkling",
+          "listed_at": "2026-07-14"
         },
         {
           "id": "thinkingmachines/inkling-2-mini",
@@ -27194,7 +27492,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "thinkingmachines/Inkling-2-Mini"
+          "hugging_face_repo": "thinkingmachines/Inkling-2-Mini",
+          "listed_at": "2026-11-17"
         },
         {
           "id": "thinkingmachines/inkling-2-small",
@@ -27331,7 +27630,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "thinkingmachines/Inkling-2-Small"
+          "hugging_face_repo": "thinkingmachines/Inkling-2-Small",
+          "listed_at": "2026-11-04"
         },
         {
           "id": "thinkingmachines/inkling-small",
@@ -27479,7 +27779,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "thinkingmachines/Inkling-Small"
+          "hugging_face_repo": "thinkingmachines/Inkling-Small",
+          "listed_at": "2026-07-27"
         }
       ]
     },
@@ -27790,7 +28091,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "moonshotai/Kimi-K3"
+          "hugging_face_repo": "moonshotai/Kimi-K3",
+          "listed_at": "2026-06-13"
         },
         {
           "id": "moonshotai/kimi-k2.7-code",
@@ -27840,7 +28142,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "moonshotai/Kimi-K2.7-Code"
+          "hugging_face_repo": "moonshotai/Kimi-K2.7-Code",
+          "listed_at": "2026-06-11"
         },
         {
           "id": "moonshotai/kimi-k2.6",
@@ -27962,7 +28265,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "moonshotai/Kimi-K2.6"
+          "hugging_face_repo": "moonshotai/Kimi-K2.6",
+          "listed_at": "2026-04-14"
         },
         {
           "id": "moonshotai/kimi-k2.5",
@@ -28084,7 +28388,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "moonshotai/Kimi-K2.5"
+          "hugging_face_repo": "moonshotai/Kimi-K2.5",
+          "listed_at": "2026-01-01"
         },
         {
           "id": "moonshotai/kimi-k2-thinking",
@@ -28119,7 +28424,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "moonshotai/Kimi-K2-Thinking"
+          "hugging_face_repo": "moonshotai/Kimi-K2-Thinking",
+          "listed_at": "2025-11-04"
         },
         {
           "id": "moonshotai/kimi-k2-0905",
@@ -28324,7 +28630,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "moonshotai/Kimi-K3.1-Pro"
+          "hugging_face_repo": "moonshotai/Kimi-K3.1-Pro",
+          "listed_at": "2026-11-02"
         },
         {
           "id": "moonshotai/kimi-k3.2-flash",
@@ -28446,7 +28753,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-28T11:53:13Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-25"
         },
         {
           "id": "moonshotai/Moonlight-16B-A3B-Instruct",
@@ -28484,7 +28792,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "moonshotai/Moonlight-16B-A3B-Instruct"
+          "hugging_face_repo": "moonshotai/Moonlight-16B-A3B-Instruct",
+          "listed_at": "2025-02-22"
         },
         {
           "id": "moonshotai/Kimi-K2-Instruct",
@@ -28522,7 +28831,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "moonshotai/Kimi-K2-Instruct"
+          "hugging_face_repo": "moonshotai/Kimi-K2-Instruct",
+          "listed_at": "2025-07-11"
         },
         {
           "id": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
@@ -28560,7 +28870,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct"
+          "hugging_face_repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+          "listed_at": "2025-10-30"
         }
       ]
     },
@@ -28709,7 +29020,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-07"
         },
         {
           "id": "aion-labs/aion-3.0",
@@ -28744,7 +29056,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-07-07"
         },
         {
           "id": "aion-labs/aion-2.0",
@@ -28779,7 +29092,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-23"
         },
         {
           "id": "aion-labs/aion-rp-llama-3.1-8b",
@@ -28812,7 +29126,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-02-04"
         },
         {
           "id": "aion-labs/aion-3.5-mini",
@@ -28847,7 +29162,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-23"
         },
         {
           "id": "aion-labs/aion-3.5",
@@ -28882,7 +29198,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-23"
         }
       ]
     },
@@ -29118,7 +29435,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hy3-preview"
+          "hugging_face_repo": "tencent/Hy3-preview",
+          "listed_at": "2026-04-13"
         },
         {
           "id": "tencent/hunyuan-a13b-instruct",
@@ -29153,7 +29471,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hunyuan-A13B-Instruct"
+          "hugging_face_repo": "tencent/Hunyuan-A13B-Instruct",
+          "listed_at": "2025-06-25"
         },
         {
           "id": "tencent/hy4-flash",
@@ -29230,7 +29549,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hy4-flash"
+          "hugging_face_repo": "tencent/Hy4-flash",
+          "listed_at": "2026-11-17"
         },
         {
           "id": "tencent/hy4",
@@ -29306,7 +29626,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hy4"
+          "hugging_face_repo": "tencent/Hy4",
+          "listed_at": "2026-10-29"
         },
         {
           "id": "tencent/hy-mt2-1.8b",
@@ -29354,7 +29675,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hy-MT2-1.8B"
+          "hugging_face_repo": "tencent/Hy-MT2-1.8B",
+          "listed_at": "2026-08-20"
         },
         {
           "id": "tencent/hy-mt2-30b-a3b",
@@ -29401,7 +29723,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hy-MT2-30B-A3B"
+          "hugging_face_repo": "tencent/Hy-MT2-30B-A3B",
+          "listed_at": "2026-08-20"
         },
         {
           "id": "tencent/hy-mt2-7b",
@@ -29449,7 +29772,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hy-MT2-7B"
+          "hugging_face_repo": "tencent/Hy-MT2-7B",
+          "listed_at": "2026-08-19"
         },
         {
           "id": "tencent/hy4.1-flash",
@@ -29512,7 +29836,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "tencent/Hy4.1-flash"
+          "hugging_face_repo": "tencent/Hy4.1-flash",
+          "listed_at": "2026-12-22"
         }
       ]
     },
@@ -29638,7 +29963,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "nex-agi/Nex-IC"
+          "hugging_face_repo": "nex-agi/Nex-IC",
+          "listed_at": "2026-12-17"
         }
       ]
     },
@@ -29679,7 +30005,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-06-24"
         },
         {
           "id": "sakana/fugu-ultra-v2",
@@ -29714,7 +30041,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-11"
         },
         {
           "id": "sakana/fugu-max",
@@ -29749,7 +30077,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-11"
         },
         {
           "id": "sakana/sakana-namazu",
@@ -29784,7 +30113,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-11"
         }
       ]
     },
@@ -29918,7 +30248,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-03-13"
         },
         {
           "id": "cohere/command-r7b-12-2024",
@@ -29951,7 +30282,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-12-14"
         },
         {
           "id": "cohere/command-r-08-2024",
@@ -29984,7 +30316,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-08-30"
         },
         {
           "id": "cohere/command-r-plus-08-2024",
@@ -30017,7 +30350,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-08-30"
         },
         {
           "id": "cohere/command-a-plus",
@@ -30067,7 +30401,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "CohereLabs/command-a-plus-05-2026-bf16"
+          "hugging_face_repo": "CohereLabs/command-a-plus-05-2026-bf16",
+          "listed_at": "2026-05-11"
         }
       ]
     },
@@ -30143,7 +30478,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+          "listed_at": "2026-06-03"
         },
         {
           "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -30210,7 +30546,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+          "listed_at": "2026-03-10"
         },
         {
           "id": "nvidia/nemotron-3-nano-30b-a3b",
@@ -30362,7 +30699,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+          "listed_at": "2026-10-12"
         },
         {
           "id": "nvidia/nemotron-3.5-lightning",
@@ -30411,7 +30749,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+          "listed_at": "2026-08-01"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
@@ -30449,7 +30788,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+          "listed_at": "2025-12-04"
         },
         {
           "id": "nvidia/Nemotron-Labs-Diffusion-8B",
@@ -30488,7 +30828,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/Nemotron-Labs-Diffusion-8B"
+          "hugging_face_repo": "nvidia/Nemotron-Labs-Diffusion-8B",
+          "listed_at": "2026-03-18"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
@@ -30526,7 +30867,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+          "listed_at": "2026-08-04"
         },
         {
           "id": "nvidia/Nemotron-Labs-Diffusion-3B",
@@ -30565,7 +30907,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/Nemotron-Labs-Diffusion-3B"
+          "hugging_face_repo": "nvidia/Nemotron-Labs-Diffusion-3B",
+          "listed_at": "2026-03-02"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
@@ -30604,7 +30947,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+          "listed_at": "2026-10-16"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4",
@@ -30643,7 +30987,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4",
+          "listed_at": "2026-10-16"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
@@ -30681,7 +31026,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+          "listed_at": "2025-12-03"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
@@ -30719,7 +31065,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+          "listed_at": "2026-03-10"
         },
         {
           "id": "nvidia/Nemotron-3.5-Parse",
@@ -30758,7 +31105,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/Nemotron-3.5-Parse"
+          "hugging_face_repo": "nvidia/Nemotron-3.5-Parse",
+          "listed_at": "2026-09-03"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
@@ -30796,7 +31144,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+          "listed_at": "2026-03-10"
         },
         {
           "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
@@ -30835,7 +31184,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+          "hugging_face_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+          "listed_at": "2026-12-20"
         },
         {
           "id": "nvidia/Nemotron-Mini-4B-Instruct",
@@ -30917,7 +31267,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "nvidia/Nemotron-Mini-4B-Instruct"
+          "hugging_face_repo": "nvidia/Nemotron-Mini-4B-Instruct",
+          "listed_at": "2024-09-10"
         }
       ]
     },
@@ -31058,7 +31409,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "MiniMaxAI/MiniMax-M3"
+          "hugging_face_repo": "MiniMaxAI/MiniMax-M3",
+          "listed_at": "2026-06-02"
         },
         {
           "id": "minimax/minimax-m2.7",
@@ -31165,7 +31517,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "MiniMaxAI/MiniMax-M2.7"
+          "hugging_face_repo": "MiniMaxAI/MiniMax-M2.7",
+          "listed_at": "2026-04-09"
         },
         {
           "id": "minimax/minimax-m2.5",
@@ -31274,7 +31627,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "MiniMaxAI/MiniMax-M2.5"
+          "hugging_face_repo": "MiniMaxAI/MiniMax-M2.5",
+          "listed_at": "2026-02-12"
         },
         {
           "id": "minimax/minimax-m2-her",
@@ -31712,7 +32066,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-03"
         },
         {
           "id": "minimax/minimax-m3.1-flash",
@@ -31789,7 +32144,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "MiniMaxAI/MiniMax-M3.1-Flash"
+          "hugging_face_repo": "MiniMaxAI/MiniMax-M3.1-Flash",
+          "listed_at": "2026-10-17"
         }
       ]
     },
@@ -31831,7 +32187,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "stepfun-ai/Step-3.7-Flash"
+          "hugging_face_repo": "stepfun-ai/Step-3.7-Flash",
+          "listed_at": "2026-05-23"
         },
         {
           "id": "stepfun/step-3.5-flash",
@@ -31990,7 +32347,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "stepfun-ai/Step-3.5-Flash"
+          "hugging_face_repo": "stepfun-ai/Step-3.5-Flash",
+          "listed_at": "2026-02-01"
         },
         {
           "id": "stepfun/step-5",
@@ -32026,7 +32384,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-30"
         }
       ]
     },
@@ -32065,7 +32424,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-05-12"
         },
         {
           "id": "perceptron/perceptron-mk1.5",
@@ -32098,7 +32458,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-25"
         }
       ]
     },
@@ -32212,7 +32573,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "ibm-granite/granite-4.1-8b"
+          "hugging_face_repo": "ibm-granite/granite-4.1-8b",
+          "listed_at": "2026-04-06"
         },
         {
           "id": "ibm-granite/granite-4.0-h-micro",
@@ -32247,7 +32609,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "ibm-granite/granite-4.0-h-micro"
+          "hugging_face_repo": "ibm-granite/granite-4.0-h-micro",
+          "listed_at": "2025-09-16"
         },
         {
           "id": "ibm-granite/granite-4.2-8b",
@@ -32345,7 +32708,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "ibm-granite/granite-4.2-8b"
+          "hugging_face_repo": "ibm-granite/granite-4.2-8b",
+          "listed_at": "2026-08-07"
         },
         {
           "id": "ibm-granite/granite-4.0-h-tiny",
@@ -32383,7 +32747,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "ibm-granite/granite-4.0-h-tiny"
+          "hugging_face_repo": "ibm-granite/granite-4.0-h-tiny",
+          "listed_at": "2025-09-16"
         },
         {
           "id": "ibm-granite/granite-3.1-1b-a400m-base",
@@ -32503,7 +32868,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "ibm-granite/granite-4.0-micro"
+          "hugging_face_repo": "ibm-granite/granite-4.0-micro",
+          "listed_at": "2025-09-16"
         }
       ]
     },
@@ -32630,7 +32996,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.5-Pro"
+          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.5-Pro",
+          "listed_at": "2026-04-27"
         },
         {
           "id": "xiaomi/mimo-v2.5",
@@ -32812,7 +33179,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD"
+          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+          "listed_at": "2026-09-27"
         },
         {
           "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
@@ -32847,7 +33215,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-21"
         },
         {
           "id": "xiaomi/mimo-v2.6-flash",
@@ -32995,7 +33364,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Flash-RL"
+          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+          "listed_at": "2026-09-21"
         },
         {
           "id": "xiaomi/mimo-v2.6-pro",
@@ -33143,7 +33513,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Pro-RL"
+          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+          "listed_at": "2026-09-21"
         },
         {
           "id": "XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
@@ -33181,7 +33552,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Pro-MOPD"
+          "hugging_face_repo": "XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
+          "listed_at": "2026-09-27"
         }
       ]
     },
@@ -33367,7 +33739,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-20"
         },
         {
           "id": "rekaai/reka-flash-3",
@@ -33400,7 +33773,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-03-12"
         }
       ]
     },
@@ -33576,7 +33950,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-24"
         },
         {
           "id": "upstage/solar-pro-4-contributor",
@@ -33611,7 +33986,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-24"
         },
         {
           "id": "upstage/solar-pro4",
@@ -33646,7 +34022,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-10"
         },
         {
           "id": "upstage/SOLAR-10.7B-v1.0",
@@ -33766,7 +34143,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "upstage/Solar-Open2-250B"
+          "hugging_face_repo": "upstage/Solar-Open2-250B",
+          "listed_at": "2026-07-22"
         }
       ]
     },
@@ -33805,7 +34183,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-01-21"
         }
       ]
     },
@@ -33844,7 +34223,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-08"
         },
         {
           "id": "relace/relace-apply-3",
@@ -33877,7 +34257,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-09-26"
         }
       ]
     },
@@ -33916,7 +34297,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-12-02"
         },
         {
           "id": "amazon/nova-premier-v1",
@@ -33983,7 +34365,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-12-05"
         },
         {
           "id": "amazon/nova-micro-v1",
@@ -34016,7 +34399,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-12-05"
         },
         {
           "id": "amazon/nova-pro-v1",
@@ -34049,7 +34433,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-12-05"
         },
         {
           "id": "amazon/ergo-1.0",
@@ -34098,7 +34483,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Amazon-FMR/Ergo"
+          "hugging_face_repo": "Amazon-FMR/Ergo",
+          "listed_at": "2026-11-23"
         }
       ]
     },
@@ -34264,7 +34650,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "allenai/Olmo-3-1025-7B"
+          "hugging_face_repo": "allenai/Olmo-3-1025-7B",
+          "listed_at": "2025-09-12"
         },
         {
           "id": "allenai/olmicro-1.4b-base",
@@ -34303,7 +34690,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "allenai/olmicro-1.4b-base"
+          "hugging_face_repo": "allenai/olmicro-1.4b-base",
+          "listed_at": "2026-11-15"
         },
         {
           "id": "allenai/OLMo-1B-hf",
@@ -34385,7 +34773,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "allenai/OLMo-1B-hf"
+          "hugging_face_repo": "allenai/OLMo-1B-hf",
+          "listed_at": "2024-04-12"
         },
         {
           "id": "allenai/OLMoE-1B-7B-0924",
@@ -34466,7 +34855,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "allenai/OLMoE-1B-7B-0924"
+          "hugging_face_repo": "allenai/OLMoE-1B-7B-0924",
+          "listed_at": "2024-07-20"
         },
         {
           "id": "allenai/OLMo-2-0425-1B",
@@ -34505,7 +34895,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "allenai/OLMo-2-0425-1B"
+          "hugging_face_repo": "allenai/OLMo-2-0425-1B",
+          "listed_at": "2025-04-17"
         },
         {
           "id": "allenai/olmicro-2.7b-base",
@@ -34544,7 +34935,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "allenai/olmicro-2.7b-base"
+          "hugging_face_repo": "allenai/olmicro-2.7b-base",
+          "listed_at": "2026-11-15"
         }
       ]
     },
@@ -34623,7 +35015,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-10-30"
         },
         {
           "id": "perplexity/sonar-reasoning-pro",
@@ -34656,7 +35049,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-03-07"
         },
         {
           "id": "perplexity/sonar-pro",
@@ -34689,7 +35083,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-03-07"
         },
         {
           "id": "perplexity/sonar-deep-research",
@@ -34722,7 +35117,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-03-07"
         },
         {
           "id": "perplexity/sonar",
@@ -34755,7 +35151,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-01-27"
         }
       ]
     },
@@ -34796,7 +35193,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-09-27"
         },
         {
           "id": "thedrummer/skyfall-36b-v2",
@@ -34831,7 +35229,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-03-10"
         },
         {
           "id": "thedrummer/unslopnemo-12b",
@@ -34864,7 +35263,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-11-08"
         },
         {
           "id": "thedrummer/rocinante-12b",
@@ -35194,7 +35594,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "ByteDance-Seed/UI-TARS-1.5-7B"
+          "hugging_face_repo": "ByteDance-Seed/UI-TARS-1.5-7B",
+          "listed_at": "2025-04-16"
         },
         {
           "id": "ByteDance/Ouro-2.6B",
@@ -35233,7 +35634,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "ByteDance/Ouro-2.6B"
+          "hugging_face_repo": "ByteDance/Ouro-2.6B",
+          "listed_at": "2025-10-28"
         },
         {
           "id": "ByteDance/Ouro-1.4B",
@@ -35272,7 +35674,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "ByteDance/Ouro-1.4B"
+          "hugging_face_repo": "ByteDance/Ouro-1.4B",
+          "listed_at": "2025-10-28"
         },
         {
           "id": "bytedance-seed/seed-2.0-lite",
@@ -35305,7 +35708,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-03-10"
         },
         {
           "id": "bytedance-seed/seed-2.0-mini",
@@ -35338,7 +35742,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-02-26"
         },
         {
           "id": "bytedance-seed/seed-1.6-flash",
@@ -35439,7 +35844,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-08-12"
         },
         {
           "id": "ByteDance/Ouro-2.6B-Thinking",
@@ -35519,7 +35925,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-07-09"
         }
       ]
     },
@@ -35558,7 +35965,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-07-07"
         },
         {
           "id": "morph/morph-v3-fast",
@@ -35591,7 +35999,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-07-07"
         }
       ]
     },
@@ -35693,7 +36102,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "baidu/ERNIE-5.5-Flash-Preview"
+          "hugging_face_repo": "baidu/ERNIE-5.5-Flash-Preview",
+          "listed_at": "2026-11-23"
         },
         {
           "id": "baidu/ernie-light-dt-1.0-intl",
@@ -35728,7 +36138,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-10"
         },
         {
           "id": "baidu/Unlimited-SVG",
@@ -35766,7 +36177,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "baidu/Unlimited-SVG"
+          "hugging_face_repo": "baidu/Unlimited-SVG",
+          "listed_at": "2026-11-25"
         },
         {
           "id": "baidu/Unlimited-OCR",
@@ -35804,7 +36216,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "baidu/Unlimited-OCR"
+          "hugging_face_repo": "baidu/Unlimited-OCR",
+          "listed_at": "2026-06-19"
         },
         {
           "id": "baidu/Unlimited-OCR-2",
@@ -35842,7 +36255,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "baidu/Unlimited-OCR-2"
+          "hugging_face_repo": "baidu/Unlimited-OCR-2",
+          "listed_at": "2026-10-26"
         },
         {
           "id": "baidu/ERNIE-4.5-21B-A3B-Thinking",
@@ -35880,7 +36294,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "baidu/ERNIE-4.5-21B-A3B-Thinking"
+          "hugging_face_repo": "baidu/ERNIE-4.5-21B-A3B-Thinking",
+          "listed_at": "2025-09-08"
         }
       ]
     },
@@ -35987,7 +36402,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2024-08-13"
         }
       ]
     },
@@ -36216,7 +36632,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-07-30T12:35:23Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2023-07-02"
         }
       ]
     },
@@ -36292,7 +36709,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+          "hugging_face_repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+          "listed_at": "2023-12-30"
         },
         {
           "id": "TinyLlama/TinyLlama-1.1B-Chat-v0.6",
@@ -36518,7 +36936,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "bigcode/starcoder2-3b"
+          "hugging_face_repo": "bigcode/starcoder2-3b",
+          "listed_at": "2023-11-29"
         },
         {
           "id": "bigcode/tiny_starcoder_py",
@@ -36557,7 +36976,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "bigcode/tiny_starcoder_py"
+          "hugging_face_repo": "bigcode/tiny_starcoder_py",
+          "listed_at": "2023-05-15"
         }
       ]
     },
@@ -36784,7 +37204,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "facebook/opt-1.3b"
+          "hugging_face_repo": "facebook/opt-1.3b",
+          "listed_at": "2022-05-11"
         },
         {
           "id": "facebook/opt-125m",
@@ -36823,7 +37244,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "facebook/opt-125m"
+          "hugging_face_repo": "facebook/opt-125m",
+          "listed_at": "2022-05-11"
         }
       ]
     },
@@ -36899,7 +37321,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "bigscience/bloom-560m"
+          "hugging_face_repo": "bigscience/bloom-560m",
+          "listed_at": "2022-05-19"
         }
       ]
     },
@@ -37050,7 +37473,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "01-ai/Yi-6B-Chat"
+          "hugging_face_repo": "01-ai/Yi-6B-Chat",
+          "listed_at": "2023-11-22"
         },
         {
           "id": "01-ai/Yi-1.5-9B-Chat",
@@ -37261,7 +37685,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "01-ai/Yi-34B-Chat"
+          "hugging_face_repo": "01-ai/Yi-34B-Chat",
+          "listed_at": "2023-11-22"
         }
       ]
     },
@@ -37369,7 +37794,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "HuggingFaceTB/SmolLM2-135M"
+          "hugging_face_repo": "HuggingFaceTB/SmolLM2-135M",
+          "listed_at": "2024-10-31"
         },
         {
           "id": "HuggingFaceTB/SmolLM3-3B-Base",
@@ -37408,7 +37834,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "HuggingFaceTB/SmolLM3-3B-Base"
+          "hugging_face_repo": "HuggingFaceTB/SmolLM3-3B-Base",
+          "listed_at": "2025-06-19"
         },
         {
           "id": "HuggingFaceTB/SmolLM-135M",
@@ -37490,7 +37917,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "HuggingFaceTB/SmolLM-135M"
+          "hugging_face_repo": "HuggingFaceTB/SmolLM-135M",
+          "listed_at": "2024-07-14"
         },
         {
           "id": "HuggingFaceTB/SmolLM2-1.7B",
@@ -37572,7 +38000,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "HuggingFaceTB/SmolLM2-1.7B"
+          "hugging_face_repo": "HuggingFaceTB/SmolLM2-1.7B",
+          "listed_at": "2024-10-30"
         },
         {
           "id": "HuggingFaceTB/SmolLM2-360M",
@@ -37654,7 +38083,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "HuggingFaceTB/SmolLM2-360M"
+          "hugging_face_repo": "HuggingFaceTB/SmolLM2-360M",
+          "listed_at": "2024-10-31"
         }
       ]
     },
@@ -37730,7 +38160,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-07-30T12:35:23Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "LGAI-EXAONE/EXAONE-3.5-32B-Instruct"
+          "hugging_face_repo": "LGAI-EXAONE/EXAONE-3.5-32B-Instruct",
+          "listed_at": "2024-12-01"
         }
       ]
     },
@@ -37771,7 +38202,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-21"
         }
       ]
     },
@@ -37826,7 +38258,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "PrimeIntellect/INTELLECT-4"
+          "hugging_face_repo": "PrimeIntellect/INTELLECT-4",
+          "listed_at": "2026-12-18"
         }
       ]
     },
@@ -37865,7 +38298,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-15"
         }
       ]
     },
@@ -37921,7 +38355,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "RadixArk/DaisyRose-27B"
+          "hugging_face_repo": "RadixArk/DaisyRose-27B",
+          "listed_at": "2026-11-21"
         }
       ]
     },
@@ -37977,7 +38412,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "LiquidAI/LFM3-1.7B"
+          "hugging_face_repo": "LiquidAI/LFM3-1.7B",
+          "listed_at": "2026-10-23"
         },
         {
           "id": "liquid/lfm-2.5-24b-a2b",
@@ -38026,7 +38462,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "LiquidAI/LFM2.5-24B-A2B"
+          "hugging_face_repo": "LiquidAI/LFM2.5-24B-A2B",
+          "listed_at": "2026-10-12"
         },
         {
           "id": "LiquidAI/LFM3-1.7B-Base",
@@ -38106,7 +38543,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-11-05"
         }
       ]
     },
@@ -38162,7 +38600,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "ricursiveAI/Ripple-65B-Preview"
+          "hugging_face_repo": "ricursiveAI/Ripple-65B-Preview",
+          "listed_at": "2026-11-04"
         }
       ]
     },
@@ -38217,7 +38656,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "Motif-Technologies/Motif-3"
+          "hugging_face_repo": "Motif-Technologies/Motif-3",
+          "listed_at": "2026-11-02"
         }
       ]
     },
@@ -38258,7 +38698,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-28"
         }
       ]
     },
@@ -38299,7 +38740,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-17"
         }
       ]
     },
@@ -38440,7 +38882,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "reflection/Beam-1.0-501B-A23B"
+          "hugging_face_repo": "reflection/Beam-1.0-501B-A23B",
+          "listed_at": "2026-10-07"
         }
       ]
     },
@@ -38483,7 +38926,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "prism-ml/Ternary-Bonsai-2-9B-gguf"
+          "hugging_face_repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+          "listed_at": "2026-09-23"
         },
         {
           "id": "prism-ml/ternary-bonsai-2-27b",
@@ -38520,7 +38964,8 @@
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "openrouter",
-          "hugging_face_repo": "prism-ml/Ternary-Bonsai-2-27B-gguf"
+          "hugging_face_repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+          "listed_at": "2026-09-16"
         }
       ]
     },
@@ -38559,7 +39004,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-13"
         },
         {
           "id": "scaledown/extract",
@@ -38592,7 +39038,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-10-13"
         },
         {
           "id": "scaledown/toolcall-fast",
@@ -38625,7 +39072,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-28T11:53:13Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-12-15"
         }
       ]
     },
@@ -38666,7 +39114,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-24"
         }
       ]
     },
@@ -38708,7 +39157,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-12"
         },
         {
           "id": "inference-net/schematron-v2-small",
@@ -38744,7 +39194,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2026-09-12"
         }
       ]
     },
@@ -38798,7 +39249,8 @@
           ],
           "why": "Auto-added by ingestion pipeline from openrouter.",
           "_added_at": "2026-12-23T05:54:08Z",
-          "_added_from": "openrouter"
+          "_added_from": "openrouter",
+          "listed_at": "2025-07-08"
         }
       ]
     },
@@ -38842,7 +39294,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "openbmb/MiniCPM5-15B-A2.5B"
+          "hugging_face_repo": "openbmb/MiniCPM5-15B-A2.5B",
+          "listed_at": "2026-11-18"
         },
         {
           "id": "openbmb/MiniCPM5-2B",
@@ -38881,7 +39334,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "openbmb/MiniCPM5-2B"
+          "hugging_face_repo": "openbmb/MiniCPM5-2B",
+          "listed_at": "2026-09-06"
         },
         {
           "id": "openbmb/MiniCPM5-1B",
@@ -38920,7 +39374,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "openbmb/MiniCPM5-1B"
+          "hugging_face_repo": "openbmb/MiniCPM5-1B",
+          "listed_at": "2026-05-21"
         },
         {
           "id": "openbmb/MiniCPM-V-4.7-35B-A3B-DSpark",
@@ -38958,7 +39413,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "openbmb/MiniCPM-V-4.7-35B-A3B-DSpark"
+          "hugging_face_repo": "openbmb/MiniCPM-V-4.7-35B-A3B-DSpark",
+          "listed_at": "2026-10-08"
         },
         {
           "id": "openbmb/MiniCPM5-15B-A2.5B-MLX",
@@ -38996,7 +39452,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "openbmb/MiniCPM5-15B-A2.5B-MLX"
+          "hugging_face_repo": "openbmb/MiniCPM5-15B-A2.5B-MLX",
+          "listed_at": "2026-11-18"
         },
         {
           "id": "openbmb/MiniCPM5-15B-A2.5B-DSpark",
@@ -39034,7 +39491,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2027-01-01T08:54:51Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "openbmb/MiniCPM5-15B-A2.5B-DSpark"
+          "hugging_face_repo": "openbmb/MiniCPM5-15B-A2.5B-DSpark",
+          "listed_at": "2026-11-23"
         }
       ]
     },
@@ -39123,7 +39581,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "IFM/K2-Horizon-3.7B"
+          "hugging_face_repo": "IFM/K2-Horizon-3.7B",
+          "listed_at": "2026-09-01"
         },
         {
           "id": "IFM/K2-Horizon-MoVA-36B-A4B",
@@ -39200,7 +39659,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "IFM/K2-Horizon-7B"
+          "hugging_face_repo": "IFM/K2-Horizon-7B",
+          "listed_at": "2026-09-01"
         }
       ]
     },
@@ -39245,7 +39705,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Cactus-Compute/needle3"
+          "hugging_face_repo": "Cactus-Compute/needle3",
+          "listed_at": "2026-09-16"
         }
       ]
     },
@@ -39290,7 +39751,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "CrowdGPT/Crowd-v1.6"
+          "hugging_face_repo": "CrowdGPT/Crowd-v1.6",
+          "listed_at": "2026-12-06"
         },
         {
           "id": "CrowdGPT/Crowd-v1.7",
@@ -39329,7 +39791,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "CrowdGPT/Crowd-v1.7"
+          "hugging_face_repo": "CrowdGPT/Crowd-v1.7",
+          "listed_at": "2026-12-16"
         },
         {
           "id": "CrowdGPT/Crowd-v1",
@@ -39413,7 +39876,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "RavichandranJ/Dolphin3-Cyber-8B-GGUF"
+          "hugging_face_repo": "RavichandranJ/Dolphin3-Cyber-8B-GGUF",
+          "listed_at": "2026-02-13"
         }
       ]
     },
@@ -39583,7 +40047,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "EleutherAI/gpt-neox-20b"
+          "hugging_face_repo": "EleutherAI/gpt-neox-20b",
+          "listed_at": "2022-04-07"
         },
         {
           "id": "EleutherAI/pythia-410m",
@@ -39665,7 +40130,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "EleutherAI/pythia-410m"
+          "hugging_face_repo": "EleutherAI/pythia-410m",
+          "listed_at": "2023-02-13"
         },
         {
           "id": "EleutherAI/pythia-160m",
@@ -39747,7 +40213,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "EleutherAI/pythia-160m"
+          "hugging_face_repo": "EleutherAI/pythia-160m",
+          "listed_at": "2023-02-08"
         },
         {
           "id": "EleutherAI/pythia-31m",
@@ -39786,7 +40253,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "EleutherAI/pythia-31m"
+          "hugging_face_repo": "EleutherAI/pythia-31m",
+          "listed_at": "2026-02-24"
         },
         {
           "id": "EleutherAI/gpt-neo-1.3B",
@@ -39995,7 +40463,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "internlm/internlm3-8b-instruct"
+          "hugging_face_repo": "internlm/internlm3-8b-instruct",
+          "listed_at": "2025-01-13"
         }
       ]
     },
@@ -40040,7 +40509,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "llm-jp/llm-jp-4.1-33b-thinking"
+          "hugging_face_repo": "llm-jp/llm-jp-4.1-33b-thinking",
+          "listed_at": "2026-09-16"
         },
         {
           "id": "llm-jp/llm-jp-3-150m",
@@ -40079,7 +40549,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "llm-jp/llm-jp-3-150m"
+          "hugging_face_repo": "llm-jp/llm-jp-3-150m",
+          "listed_at": "2025-01-27"
         }
       ]
     },
@@ -40123,7 +40594,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "RecursiveSI/flint"
+          "hugging_face_repo": "RecursiveSI/flint",
+          "listed_at": "2026-10-21"
         },
         {
           "id": "RecursiveSI/flint-v1.1",
@@ -40161,7 +40633,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "RecursiveSI/flint-v1.1"
+          "hugging_face_repo": "RecursiveSI/flint-v1.1",
+          "listed_at": "2026-12-02"
         }
       ]
     },
@@ -40206,7 +40679,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "uer/gpt2-chinese-cluecorpussmall"
+          "hugging_face_repo": "uer/gpt2-chinese-cluecorpussmall",
+          "listed_at": "2022-03-02"
         }
       ]
     },
@@ -40294,7 +40768,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "JackFram/llama-160m"
+          "hugging_face_repo": "JackFram/llama-160m",
+          "listed_at": "2023-05-26"
         }
       ]
     },
@@ -40427,7 +40902,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "state-spaces/mamba-130m-hf"
+          "hugging_face_repo": "state-spaces/mamba-130m-hf",
+          "listed_at": "2024-03-06"
         }
       ]
     },
@@ -40472,7 +40948,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "jinaai/ReaderLM-v2"
+          "hugging_face_repo": "jinaai/ReaderLM-v2",
+          "listed_at": "2025-01-13"
         }
       ]
     },
@@ -40517,7 +40994,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Salesforce/Llama-xLAM-2-8b-fc-r"
+          "hugging_face_repo": "Salesforce/Llama-xLAM-2-8b-fc-r",
+          "listed_at": "2025-03-27"
         },
         {
           "id": "Salesforce/ctrl",
@@ -40601,7 +41079,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "apple/FastVLM-0.5B"
+          "hugging_face_repo": "apple/FastVLM-0.5B",
+          "listed_at": "2025-08-25"
         }
       ]
     },
@@ -40690,7 +41169,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "DICPlay/RusMind-Sokol-4.7"
+          "hugging_face_repo": "DICPlay/RusMind-Sokol-4.7",
+          "listed_at": "2026-10-23"
         }
       ]
     },
@@ -40735,7 +41215,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "PaddlePaddle/PaddleOCR-VL-1.8"
+          "hugging_face_repo": "PaddlePaddle/PaddleOCR-VL-1.8",
+          "listed_at": "2026-08-31"
         },
         {
           "id": "PaddlePaddle/PaddleOCR-VL-1.5",
@@ -40774,7 +41255,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "PaddlePaddle/PaddleOCR-VL-1.5"
+          "hugging_face_repo": "PaddlePaddle/PaddleOCR-VL-1.5",
+          "listed_at": "2026-01-28"
         },
         {
           "id": "PaddlePaddle/PaddleOCR-VL-1.6",
@@ -40813,7 +41295,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "PaddlePaddle/PaddleOCR-VL-1.6"
+          "hugging_face_repo": "PaddlePaddle/PaddleOCR-VL-1.6",
+          "listed_at": "2026-05-27"
         }
       ]
     },
@@ -40884,7 +41367,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "unsloth/Qwen4-35B-A3B"
+          "hugging_face_repo": "unsloth/Qwen4-35B-A3B",
+          "listed_at": "2026-12-03"
         }
       ]
     },
@@ -40929,7 +41413,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "liuhaotian/llava-v1.5-13b"
+          "hugging_face_repo": "liuhaotian/llava-v1.5-13b",
+          "listed_at": "2023-10-05"
         }
       ]
     },
@@ -40974,7 +41459,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "dots-studio/dots.mocr"
+          "hugging_face_repo": "dots-studio/dots.mocr",
+          "listed_at": "2026-03-19"
         },
         {
           "id": "dots-studio/dots.ocr",
@@ -41013,7 +41499,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "dots-studio/dots.ocr"
+          "hugging_face_repo": "dots-studio/dots.ocr",
+          "listed_at": "2025-07-30"
         }
       ]
     },
@@ -41058,7 +41545,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "opendatalab/MinerU2.5-Pro-2605-1.2B"
+          "hugging_face_repo": "opendatalab/MinerU2.5-Pro-2605-1.2B",
+          "listed_at": "2026-05-20"
         },
         {
           "id": "opendatalab/MinerU2.5-Pro-2604-1.2B",
@@ -41097,7 +41585,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "opendatalab/MinerU2.5-Pro-2604-1.2B"
+          "hugging_face_repo": "opendatalab/MinerU2.5-Pro-2604-1.2B",
+          "listed_at": "2026-04-02"
         }
       ]
     },
@@ -41142,7 +41631,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-23T05:54:08Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "MBZUAI/AIN"
+          "hugging_face_repo": "MBZUAI/AIN",
+          "listed_at": "2025-01-07"
         }
       ]
     },
@@ -41231,7 +41721,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "Xenova/llama2.c-stories15M"
+          "hugging_face_repo": "Xenova/llama2.c-stories15M",
+          "listed_at": "2023-08-03"
         }
       ]
     },
@@ -41275,7 +41766,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "zai-org/GLM-5.3-BF16"
+          "hugging_face_repo": "zai-org/GLM-5.3-BF16",
+          "listed_at": "2026-08-25"
         }
       ]
     },
@@ -41319,7 +41811,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "ai21labs/AI21-Jamba-Reasoning-3B"
+          "hugging_face_repo": "ai21labs/AI21-Jamba-Reasoning-3B",
+          "listed_at": "2025-10-05"
         }
       ]
     },
@@ -41364,7 +41857,8 @@
           "why": "Auto-added by ingestion pipeline from huggingface.",
           "_added_at": "2026-12-28T11:53:13Z",
           "_added_from": "huggingface",
-          "hugging_face_repo": "NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct"
+          "hugging_face_repo": "NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
+          "listed_at": "2025-04-10"
         }
       ]
     },

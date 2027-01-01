@@ -161,6 +161,20 @@ class TestLinkRepos(unittest.TestCase):
         self.assertFalse(registry.link_repos(canonical, models))
 
 
+class TestListedDates(unittest.TestCase):
+    def test_uses_the_earliest_date_of_the_right_repo(self):
+        canonical = {"companies": {"acme": {"models": [
+            {"id": "acme/one", "hugging_face_repo": "Acme-AI/One"}, {"id": "acme/v3"}, {"id": "acme/api"}]}}}
+        models = [
+            {"id": "Acme-AI/One", "page": "acme/one", "sources": ["huggingface"], "created_at": "2026-02-02"},
+            {"id": "acme/one", "page": "acme/one", "sources": ["openrouter"], "created_at": "2026-02-01"},
+            {"id": "Acme-AI/V4", "page": "acme/v3", "sources": ["huggingface"], "created_at": "2026-03-01"},
+        ]
+        self.assertTrue(registry.set_listed_dates(canonical, models))
+        self.assertEqual([m.get("listed_at") for m in canonical["companies"]["acme"]["models"]], ["2026-02-01", None, None])
+        self.assertFalse(registry.set_listed_dates(canonical, models))
+
+
 class TestMain(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

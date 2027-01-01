@@ -309,6 +309,23 @@ def link_repos(canonical: dict, models: list[dict]) -> bool:
     return changed
 
 
+def set_listed_dates(canonical: dict, models: list[dict]) -> bool:
+    """Set listed_at, the earliest day a source listed the model. Returns whether anything changed."""
+    listed: dict[str, list[dict]] = {}
+    for entry in models:
+        if "page" in entry and "created_at" in entry:
+            listed.setdefault(entry["page"], []).append(entry)
+    changed = False
+    for company in canonical["companies"].values():
+        for model in company["models"]:
+            days = [e["created_at"] for e in listed.get(model["id"], [])
+                    if "huggingface" not in e["sources"] or e["id"] == model.get("hugging_face_repo")]
+            if days and model.get("listed_at") != min(days):
+                model["listed_at"] = min(days)
+                changed = True
+    return changed
+
+
 def main(path: Path = REGISTRY_PATH) -> int:
     configure_logging()
     stats = RunStats(source="registry")
@@ -334,7 +351,8 @@ def main(path: Path = REGISTRY_PATH) -> int:
         else:
             write_registry(path, models)
             log.info("registry: wrote %d models to %s", len(models), path)
-        if link_repos(canonical, models):
+        linked = link_repos(canonical, models)
+        if set_listed_dates(canonical, models) or linked:
             write_json(CANONICAL_PATH, canonical)
         known = {m["id"].lower() for m in previous}
         stats.matched_to_existing = sum(m["id"].lower() in known for m in models)

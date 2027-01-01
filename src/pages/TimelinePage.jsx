@@ -1,11 +1,12 @@
 import React, { useContext, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
 import { useRevealLive } from "../hooks/useReveal";
-import { getReleaseDate } from "../data/timelineSeed";
+import { modelDate } from "../data/timelineSeed";
 import {
   fmtParams,
   fmtContext,
+  fmtDate,
   familyLabel,
   pickHeadlineBenchmark,
   fmtScore
@@ -26,11 +27,8 @@ export default function TimelinePage() {
   const points = useMemo(() => {
     const out = [];
     for (const m of allModels) {
-      const d = getReleaseDate(m);
-      if (!d) continue;
-      const ts = Date.parse(d);
-      if (Number.isNaN(ts)) continue;
-      out.push({ model: m, date: d, ts });
+      const dated = modelDate(m);
+      if (dated) out.push({ model: m, ...dated, ts: Date.parse(dated.date) });
     }
     out.sort((a, b) => a.ts - b.ts);
     return out;
@@ -69,7 +67,26 @@ export default function TimelinePage() {
     return map;
   }, [points]);
 
-  const totalCount = points.length;
+  const months = useMemo(() => {
+    const map = new Map();
+    for (const p of [...points].reverse()) {
+      if (hidden.has(p.model.family)) continue;
+      const month = p.date.slice(0, 7);
+      if (!map.has(month)) map.set(month, []);
+      map.get(month).push(p);
+    }
+    return [...map];
+  }, [points, hidden]);
+
+  const showTooltip = (e, point) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const canvas = e.currentTarget.closest(".timeline-canvas").getBoundingClientRect();
+    setHover({
+      point,
+      x: Math.max(120, Math.min(rect.left - canvas.left + rect.width / 2, canvas.width - 120)),
+      y: rect.top - canvas.top - 8
+    });
+  };
 
   const toggle = (fam) => {
     setHidden((prev) => {
@@ -85,8 +102,8 @@ export default function TimelinePage() {
       <header className="fx-rise">
         <h1>Architecture evolution</h1>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
-          Real model releases plotted on a timeline. Each lane is an architecture family;
-          dot size scales with total parameters; hover for headline score and context window.
+          {points.length} of {allModels.length} models have a date we can back up. Solid dots are release dates.
+          Hollow dots show when Hugging Face or OpenRouter first listed the model, which can be later.
         </p>
         <p style={{ color: "var(--clay-ink-soft)", marginTop: 6, maxWidth: 720 }}>
           Dense models came first. MoE went mainstream in late 2023, hybrid attention and long context
@@ -95,9 +112,6 @@ export default function TimelinePage() {
       </header>
 
       <div className="timeline-controls">
-        <span style={{ color: "var(--clay-ink-soft)", fontSize: "0.85rem" }}>
-          {totalCount} plotted · click dot to open · click legend to filter
-        </span>
         <div className="timeline-legend" role="group" aria-label="Family filter">
           {LANE_ORDER.map((fam) => {
             const off = hidden.has(fam);
@@ -151,10 +165,10 @@ export default function TimelinePage() {
                   <div className="timeline-lane__rail" style={{ left: padLeft, right: padRight }} />
                   {lanePoints.map((p) => {
                     const total = p.model.architecture_specs?.params_total;
-                    // Dot radius: 5 → 22 mapped log from 1B → 1T params
+                    // Dot radius: 5 to 14, log scale from 1B to 1T params
                     const r = total
-                      ? Math.max(5, Math.min(22, 5 + Math.log10(total / 1e9) * 4))
-                      : 7;
+                      ? Math.max(5, Math.min(16, 5 + Math.log10(total / 1e9) * 3))
+                      : 5;
                     return (
                       <button
                         key={p.model.id}
@@ -165,28 +179,13 @@ export default function TimelinePage() {
                           zIndex: 1,
                           width: r * 2,
                           height: r * 2,
-                          background: FAMILY_COLORS[fam] || DOT_COLOR_FALLBACK
+                          borderColor: FAMILY_COLORS[fam] || DOT_COLOR_FALLBACK,
+                          background: p.listed ? "var(--clay-surface-raised)" : FAMILY_COLORS[fam] || DOT_COLOR_FALLBACK
                         }}
-                        aria-label={`${p.model.name}, ${p.date}`}
-                        onMouseEnter={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          const canvas = e.currentTarget.closest(".timeline-canvas").getBoundingClientRect();
-                          setHover({
-                            model: p.model,
-                            x: rect.left - canvas.left + rect.width / 2,
-                            y: rect.top - canvas.top - 8
-                          });
-                        }}
+                        aria-label={`${p.model.name}, ${dateLabel(p)}`}
+                        onMouseEnter={(e) => showTooltip(e, p)}
                         onMouseLeave={() => setHover(null)}
-                        onFocus={(e) => {
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          const canvas = e.currentTarget.closest(".timeline-canvas").getBoundingClientRect();
-                          setHover({
-                            model: p.model,
-                            x: rect.left - canvas.left + rect.width / 2,
-                            y: rect.top - canvas.top - 8
-                          });
-                        }}
+                        onFocus={(e) => showTooltip(e, p)}
                         onBlur={() => setHover(null)}
                         onClick={() => navigate(`/model/${encodeURIComponent(p.model.id)}`)}
                       />
@@ -202,24 +201,49 @@ export default function TimelinePage() {
           </div>
         )}
       </div>
+
+      <div className="timeline-months">
+        {months.map(([month, entries], i) => (
+          <details key={month} className="timeline-month clay" open={i < 2}>
+            <summary>
+              {new Date(`${month}-01`).toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" })}
+              <span>{entries.length} {entries.length === 1 ? "model" : "models"}</span>
+            </summary>
+            <ul>
+              {entries.map((p) => (
+                <li key={p.model.id}>
+                  <Link to={`/model/${encodeURIComponent(p.model.id)}`}>
+                    <span className="timeline-legend__dot" style={{ background: FAMILY_COLORS[p.model.family] || DOT_COLOR_FALLBACK }} />
+                    <span>
+                      <strong>{p.model.name}</strong>
+                      <small>{p.model.companyName} · {dateLabel(p)}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
     </div>
   );
 }
 
+const dateLabel = (p) => `${p.listed ? "first listed" : "released"} ${fmtDate(p.date)}`;
+
 function TimelineTooltip({ hover }) {
-  const m = hover.model;
+  const m = hover.point.model;
   const headline = pickHeadlineBenchmark(m.benchmarks || []);
   const headlineName = (m.benchmarks || []).find((b) => b.score === headline)?.benchmark_name || "—";
-  const x = Math.max(120, Math.min(hover.x, 600));
   const y = Math.max(0, hover.y - 90);
   return (
     <div
       className="timeline-tooltip"
-      style={{ left: x, top: y, transform: "translate(-50%, 0)" }}
+      style={{ left: hover.x, top: y, transform: "translate(-50%, 0)" }}
       role="tooltip"
     >
       <div className="timeline-tooltip__name">{m.name}</div>
-      <div className="timeline-tooltip__org">{m.companyName} · {m.architecture_specs?.fetched_at?.slice(0, 10) || "—"}</div>
+      <div className="timeline-tooltip__org">{m.companyName} · {dateLabel(hover.point)}</div>
       <div className="timeline-tooltip__row"><span>Family</span><strong>{familyLabel(m.family)}</strong></div>
       <div className="timeline-tooltip__row"><span>Total</span><strong>{fmtParams(m.architecture_specs?.params_total)}</strong></div>
       <div className="timeline-tooltip__row"><span>Active</span><strong>{fmtParams(m.architecture_specs?.params_active)}</strong></div>

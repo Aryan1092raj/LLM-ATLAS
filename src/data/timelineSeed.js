@@ -56,23 +56,13 @@ export const TIMELINE_SEED = {
   "anthropic/claude-sonnet-5": "2026-06-10"
 };
 
-export function getReleaseDate(model) {
-  if (!model) return null;
-  if (TIMELINE_SEED[model.id]) return TIMELINE_SEED[model.id];
+/** { date, listed } for a model. `listed` means the day a source first listed it, not a confirmed release day. */
+export function modelDate(model) {
+  if (TIMELINE_SEED[model.id]) return { date: TIMELINE_SEED[model.id], listed: false };
 
-  // Try extracting date string from model ID or name (e.g. 2024-11-20, 20260420)
-  const str = (model.id || "") + " " + (model.name || "");
-  const matchIso = str.match(/\b(202[3-6]-\d{2}-\d{2})\b/);
-  if (matchIso) return matchIso[1];
+  // Some ids and names carry their date, e.g. 2024-11-20 or 20260420
+  const match = `${model.id} ${model.name}`.match(/\b(202\d)(-?)(0[1-9]|1[0-2])\2([0-2]\d|3[01])\b/);
+  if (match) return { date: `${match[1]}-${match[3]}-${match[4]}`, listed: false };
 
-  const matchCompact = str.match(/\b(202[3-6])(0[1-9]|1[0-2])([0-2][0-9]|3[01])\b/);
-  if (matchCompact) return `${matchCompact[1]}-${matchCompact[2]}-${matchCompact[3]}`;
-
-  // Fallback to model ingestion timestamp or default catalog date
-  const fallback = model._added_at || model.architecture_specs?.fetched_at || "2026-01-01";
-  return fallback.slice(0, 10);
-}
-
-export function hasReleaseDate(model) {
-  return Boolean(getReleaseDate(model));
+  return model.listed_at ? { date: model.listed_at, listed: true } : null;
 }
