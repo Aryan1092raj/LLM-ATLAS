@@ -4,30 +4,30 @@
 }
 
 .footer-clay {
-  padding: 24px 28px;
+  padding: var(--s-6);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--s-6);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 1fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: var(--s-7);
   align-items: start;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
   }
 }
 
 .footer-about {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--s-4);
 }
 
 .footer-brand__btn {
@@ -48,27 +48,23 @@
 .footer-about__text {
   color: var(--clay-ink-soft);
   font-size: 0.92rem;
-  max-width: 580px;
+  max-width: 44ch;
   line-height: 1.6;
   margin: 0;
 }
 
-.footer-connect {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.footer-nav__title { margin: 0 0 var(--s-2); font-size: 0.95rem; font-weight: 700; color: var(--clay-ink); }
+.footer-nav__list { margin: 0; padding: 0; list-style: none; font-size: 0.92rem; }
+.footer-nav__list a { display: block; padding: 6px 0; line-height: 1.4; color: var(--clay-ink-soft); }
+.footer-nav__list a:hover { color: var(--clay-accent); text-decoration: underline; }
 
-.footer-connect__title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--clay-ink);
+@media (max-width: 640px) {
+  .footer-clay { padding: var(--s-5); }
+  .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-nav__list a { padding: 11px 0; }
+  .footer-social-btn { min-height: 44px; }
 }
-
-.footer-pages { margin: 0; padding: 0; list-style: none; columns: 2; font-size: 0.92rem; }
-.footer-pages a { display: inline-block; padding: 5px 0; color: var(--clay-ink-soft); }
-.footer-pages a:hover { color: var(--clay-accent); text-decoration: underline; }
 
 .footer-social-links {
   display: flex;
@@ -105,8 +101,9 @@
 .footer-bottom {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--s-2) var(--s-4);
   font-size: 0.85rem;
   color: var(--clay-ink-faint);
   padding-top: 16px;

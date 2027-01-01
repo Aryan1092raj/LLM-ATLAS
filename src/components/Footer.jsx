@@ -4,19 +4,27 @@ import ArenaCredit from "./ArenaCredit";
 import Logo from "./Logo";
 import "./Footer.css";
 
-const PAGES = [
-  ["/rankings", "Rankings"],
-  ["/rankings/value", "Best value"],
-  ["/models", "All models"],
-  ["/compare", "Compare"],
-  ["/calculator", "Cost calculator"],
-  ["/cheapest-llm-api", "Cheapest LLM API"],
-  ["/cheapest-llm-for-repeated-context", "Cheapest with caching"],
-  ["/largest-context-window", "Largest context window"],
-  ["/best-open-weight-llm", "Best open-weight LLM"],
-  ["/llm-price-changes", "Price changes"],
-  ["/llm-energy-use", "Energy use"],
-  ["/developers", "Free API"]
+const GROUPS = [
+  ["Compare", [
+    ["/rankings", "Rankings"],
+    ["/rankings/value", "Best value"],
+    ["/models", "All models"],
+    ["/compare", "Compare models"],
+    ["/calculator", "Cost calculator"]
+  ]],
+  ["Quick answers", [
+    ["/cheapest-llm-api", "Cheapest LLM API"],
+    ["/cheapest-llm-for-repeated-context", "Cheapest with caching"],
+    ["/largest-context-window", "Largest context window"],
+    ["/best-open-weight-llm", "Best open-weight LLM"],
+    ["/llm-energy-use", "Energy use"]
+  ]],
+  ["Data", [
+    ["/developers", "Free API"],
+    ["/llm-price-changes", "Price changes"],
+    ["/changelog", "Changelog"],
+    ["/methodology", "Methodology"]
+  ]]
 ];
 
 export default function Footer() {
@@ -37,18 +45,6 @@ export default function Footer() {
                 Prices, benchmarks and architecture notes for large language models. Benchmark scores are
                 shown as published, never blended into one number.
               </p>
-            </div>
-
-            <nav className="footer-connect" aria-label="Footer">
-              <h3 className="footer-connect__title">Pages</h3>
-              <ul className="footer-pages">
-                {PAGES.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
-              </ul>
-            </nav>
-
-            {/* Social / Connect Section */}
-            <div className="footer-connect">
-              <h3 className="footer-connect__title">Code and contact</h3>
               <div className="footer-social-links">
                 {/* UPDATE YOUR GITHUB URL HERE */}
                 <a
@@ -79,6 +75,17 @@ export default function Footer() {
                 </a>
               </div>
             </div>
+
+            <nav className="footer-nav" aria-label="Footer">
+              {GROUPS.map(([title, links]) => (
+                <div key={title}>
+                  <h3 className="footer-nav__title">{title}</h3>
+                  <ul className="footer-nav__list">
+                    {links.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+                  </ul>
+                </div>
+              ))}
+            </nav>
           </div>
 
           <div className="footer-bottom">
