@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2027-01-01T08:54:51Z",
+  "last_updated": "2027-01-01T09:00:48Z",
   "sources": {
     "primary": [
       {
@@ -177,18 +177,71 @@
           },
           "benchmarks": [
             {
-              "benchmark_name": "Arena-ELO",
-              "score": 1302,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
-            },
-            {
               "benchmark_name": "GPQA-Diamond",
               "score": 78,
               "source": "seed/manual",
               "source_url": "https://openai.com/index/learning-to-reason-with-llms/",
               "fetched_at": "2026-07-29"
+            },
+            {
+              "benchmark_name": "Arena-ELO",
+              "score": 1352.8,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1347.76,
+              "score_upper": 1357.83,
+              "sample_count": 31122,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1366.55,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1357.23,
+              "score_upper": 1375.86,
+              "sample_count": 5123,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1317.99,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1308.03,
+              "score_upper": 1327.96,
+              "sample_count": 4508,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1341.41,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1334.54,
+              "score_upper": 1348.29,
+              "sample_count": 12782,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1373.02,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1363.28,
+              "score_upper": 1382.77,
+              "sample_count": 4569,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -231,10 +284,63 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1244,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1317.1,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1313.46,
+              "score_upper": 1320.74,
+              "sample_count": 51981,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1362.22,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1354.86,
+              "score_upper": 1369.59,
+              "sample_count": 8478,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1244.1,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1236.47,
+              "score_upper": 1251.72,
+              "sample_count": 7858,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1303.78,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1298.52,
+              "score_upper": 1309.05,
+              "sample_count": 21478,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1358.21,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1350.3,
+              "score_upper": 1366.12,
+              "sample_count": 7499,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -277,18 +383,71 @@
           },
           "benchmarks": [
             {
-              "benchmark_name": "Arena-ELO",
-              "score": 1315,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
-            },
-            {
               "benchmark_name": "MATH-500",
               "score": 97.9,
               "source": "seed/manual",
               "source_url": "https://openai.com",
               "fetched_at": "2026-07-29"
+            },
+            {
+              "benchmark_name": "Arena-ELO",
+              "score": 1319.7,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1316.13,
+              "score_upper": 1323.26,
+              "sample_count": 56645,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1362.93,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1356.47,
+              "score_upper": 1369.4,
+              "sample_count": 9392,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1273.07,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1266.09,
+              "score_upper": 1280.06,
+              "sample_count": 8145,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1315.23,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1310.07,
+              "score_upper": 1320.4,
+              "sample_count": 16922,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1374.22,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1365.59,
+              "score_upper": 1382.84,
+              "sample_count": 4696,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -310,8 +469,7 @@
           "disclosure": "closed_undisclosed",
           "status": "complete",
           "aliases": [
-            "gpt-5.5-pro",
-            "openai/gpt-5.5"
+            "gpt-5.5-pro"
           ],
           "features": {
             "Developer": "OpenAI",
@@ -434,8 +592,7 @@
           "disclosure": "closed_undisclosed",
           "status": "complete",
           "aliases": [
-            "gpt-5.6-luna-pro",
-            "openai/gpt-5.6-luna"
+            "gpt-5.6-luna-pro"
           ],
           "features": {
             "Developer": "OpenAI",
@@ -8664,7 +8821,6 @@
           "aliases": [
             "gemini-2.0-flash",
             "google/gemini-2.0-flash-exp",
-            "google/gemini-2.5-flash",
             "gemini-2.5-flash"
           ],
           "features": {
@@ -8737,18 +8893,95 @@
           },
           "benchmarks": [
             {
-              "benchmark_name": "Arena-ELO",
-              "score": 1310,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
-            },
-            {
               "benchmark_name": "MMLU-Pro",
               "score": 79.2,
               "source": "seed/manual",
               "source_url": "https://ai.google",
               "fetched_at": "2026-07-29"
+            },
+            {
+              "benchmark_name": "Arena-ELO",
+              "score": 1457.83,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1455.38,
+              "score_upper": 1460.27,
+              "sample_count": 124357,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1451.82,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1447.62,
+              "score_upper": 1456.03,
+              "sample_count": 26702,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1453.96,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1448.88,
+              "score_upper": 1459.05,
+              "sample_count": 17506,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1436.48,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1432.65,
+              "score_upper": 1440.31,
+              "sample_count": 34897,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1450.26,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1443.36,
+              "score_upper": 1457.15,
+              "sample_count": 7743,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Vision",
+              "score": 1262.95,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/vision/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1258.51,
+              "score_upper": 1267.38,
+              "sample_count": 88263,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Webdev",
+              "score": 1227.31,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/webdev/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1211.41,
+              "score_upper": 1243.21,
+              "sample_count": 2700,
+              "published_at": "2026-12-29",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -12124,9 +12357,7 @@
           "status": "complete",
           "aliases": [
             "llama-3.3-70b",
-            "llama 3.3 70b",
-            "meta-llama/llama-4-scout",
-            "meta-llama/llama-4-maverick"
+            "llama 3.3 70b"
           ],
           "features": {
             "Developer": "Meta",
@@ -12147,18 +12378,71 @@
           },
           "benchmarks": [
             {
-              "benchmark_name": "Arena-ELO",
-              "score": 1272,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
-            },
-            {
               "benchmark_name": "MMLU-Pro",
               "score": 72.8,
               "source": "seed/manual",
               "source_url": "https://ai.meta.com",
               "fetched_at": "2026-07-29"
+            },
+            {
+              "benchmark_name": "Arena-ELO",
+              "score": 1274.25,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1270.75,
+              "score_upper": 1277.74,
+              "sample_count": 54450,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1268.04,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1261.48,
+              "score_upper": 1274.6,
+              "sample_count": 8729,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1250.27,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1243.25,
+              "score_upper": 1257.29,
+              "sample_count": 8040,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1241.47,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1236.43,
+              "score_upper": 1246.5,
+              "sample_count": 18771,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1267.13,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1259.35,
+              "score_upper": 1274.92,
+              "sample_count": 5775,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -12258,10 +12542,63 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1220,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1260.93,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1257.21,
+              "score_upper": 1264.65,
+              "sample_count": 55240,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1259.59,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1252.49,
+              "score_upper": 1266.69,
+              "sample_count": 9389,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1231.69,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1223.92,
+              "score_upper": 1239.46,
+              "sample_count": 8250,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1230.97,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1225.68,
+              "score_upper": 1236.27,
+              "sample_count": 21910,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1251.67,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1244.01,
+              "score_upper": 1259.32,
+              "sample_count": 7677,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -12302,10 +12639,63 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1175,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1186.6,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1182.5,
+              "score_upper": 1190.71,
+              "sample_count": 49605,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1194.72,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1187.29,
+              "score_upper": 1202.14,
+              "sample_count": 8582,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1154.13,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1145.82,
+              "score_upper": 1162.44,
+              "sample_count": 7346,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1158.7,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1153.18,
+              "score_upper": 1164.23,
+              "sample_count": 19781,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1179.23,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1171.22,
+              "score_upper": 1187.25,
+              "sample_count": 7135,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -14099,7 +14489,6 @@
           "aliases": [
             "deepseek-v3",
             "deepseek v3",
-            "deepseek/deepseek-chat-v3.1",
             "deepseek-ai/DeepSeek-V4-Pro",
             "deepseek-ai/DeepSeek-V4-Flash"
           ],
@@ -14121,19 +14510,72 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1318,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1332.53,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1327.79,
+              "score_upper": 1337.27,
+              "sample_count": 21770,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1324.9,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1314.81,
+              "score_upper": 1334.99,
+              "sample_count": 3280,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1328.87,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1318.84,
+              "score_upper": 1338.91,
+              "sample_count": 3623,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1314.79,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1307.94,
+              "score_upper": 1321.65,
+              "sample_count": 8606,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1310.68,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1299.89,
+              "score_upper": 1321.46,
+              "sample_count": 2721,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
             {
               "provider": "openrouter",
-              "input_price_per_m": 0.25,
-              "output_price_per_m": 0.95,
+              "input_price_per_m": 1.3,
+              "output_price_per_m": 2.6,
               "fetched_at": "2027-01-01T08:53:04+00:00",
-              "cache_read_price_per_m": 0.13,
+              "cache_read_price_per_m": 0.1,
               "cache_write_price_per_m": null
             }
           ],
@@ -14167,18 +14609,71 @@
           },
           "benchmarks": [
             {
-              "benchmark_name": "Arena-ELO",
-              "score": 1358,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
-            },
-            {
               "benchmark_name": "MATH-500",
               "score": 97.3,
               "source": "seed/manual",
               "source_url": "https://arxiv.org/abs/2501.12948",
               "fetched_at": "2026-07-29"
+            },
+            {
+              "benchmark_name": "Arena-ELO",
+              "score": 1372.71,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1367.86,
+              "score_upper": 1377.56,
+              "sample_count": 18524,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1371.3,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1359.53,
+              "score_upper": 1383.06,
+              "sample_count": 2317,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1354.09,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1343.79,
+              "score_upper": 1364.38,
+              "sample_count": 3289,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1357.17,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1349.69,
+              "score_upper": 1364.64,
+              "sample_count": 6426,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1392.47,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1378.43,
+              "score_upper": 1406.5,
+              "sample_count": 1606,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -17589,8 +18084,7 @@
           "status": "complete",
           "aliases": [
             "qwen-2.5-72b",
-            "qwen2.5-72b",
-            "qwen/qwen3-235b-a22b"
+            "qwen2.5-72b"
           ],
           "features": {
             "Developer": "Alibaba",
@@ -17634,8 +18128,7 @@
           "disclosure": "open_weight",
           "status": "complete",
           "aliases": [
-            "qwen-2.5-coder-32b",
-            "qwen/qwen3-next-80b-a3b-instruct"
+            "qwen-2.5-coder-32b"
           ],
           "features": {
             "Developer": "Alibaba",
@@ -22350,8 +22843,7 @@
           "status": "complete",
           "aliases": [
             "gemma-2-27b",
-            "gemma2-27b",
-            "google/gemma-3-27b-it"
+            "gemma2-27b"
           ],
           "features": {
             "Developer": "Google",
@@ -22371,10 +22863,63 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1218,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1231.41,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1228.03,
+              "score_upper": 1234.78,
+              "sample_count": 75754,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1210.84,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1204.48,
+              "score_upper": 1217.2,
+              "sample_count": 12088,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1240.46,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1233.61,
+              "score_upper": 1247.31,
+              "sample_count": 11429,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1205.75,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1200.99,
+              "score_upper": 1210.51,
+              "sample_count": 29545,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1212.0,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1205.09,
+              "score_upper": 1218.91,
+              "sample_count": 10170,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -22415,10 +22960,63 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1195,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1207.42,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1203.61,
+              "score_upper": 1211.23,
+              "sample_count": 54611,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1173.41,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1166.21,
+              "score_upper": 1180.61,
+              "sample_count": 8921,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1205.41,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1197.94,
+              "score_upper": 1212.89,
+              "sample_count": 8340,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1177.94,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1172.67,
+              "score_upper": 1183.2,
+              "sample_count": 21359,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1183.19,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1175.49,
+              "score_upper": 1190.89,
+              "sample_count": 7110,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -22447,8 +23045,7 @@
           "status": "complete",
           "aliases": [
             "jamba-large-1.7",
-            "jamba-1.5-large",
-            "ai21/jamba-large-1.7"
+            "jamba-1.5-large"
           ],
           "features": {
             "Developer": "AI21 Labs",
@@ -22467,18 +23064,71 @@
           },
           "benchmarks": [
             {
-              "benchmark_name": "Arena-ELO",
-              "score": 1242,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
-            },
-            {
               "benchmark_name": "MMLU-Pro",
               "score": 65.4,
               "source": "AI21 Labs",
               "source_url": "https://ai21.com",
               "fetched_at": "2026-07-29"
+            },
+            {
+              "benchmark_name": "Arena-ELO",
+              "score": 1237.05,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1229.77,
+              "score_upper": 1244.33,
+              "sample_count": 8662,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1227.43,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1213.05,
+              "score_upper": 1241.82,
+              "sample_count": 1440,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1211.55,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1195.68,
+              "score_upper": 1227.43,
+              "sample_count": 1379,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1212.36,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1201.71,
+              "score_upper": 1223.01,
+              "sample_count": 3266,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1221.04,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1205.59,
+              "score_upper": 1236.49,
+              "sample_count": 1147,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -22520,10 +23170,63 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1198,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1186.7,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1179.54,
+              "score_upper": 1193.86,
+              "sample_count": 8858,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1178.2,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1163.05,
+              "score_upper": 1193.35,
+              "sample_count": 1352,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1164.19,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1148.66,
+              "score_upper": 1179.71,
+              "sample_count": 1399,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1147.76,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1137.27,
+              "score_upper": 1158.25,
+              "sample_count": 3254,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1160.24,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1144.25,
+              "score_upper": 1176.24,
+              "sample_count": 1094,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -24118,10 +24821,75 @@
           "benchmarks": [
             {
               "benchmark_name": "Arena-ELO",
-              "score": 1250,
-              "source": "seed/manual",
-              "source_url": "https://lmarena.ai",
-              "fetched_at": "2026-07-29"
+              "score": 1445.78,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1441.56,
+              "score_upper": 1450.01,
+              "sample_count": 28837,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Coding",
+              "score": 1461.41,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1454.21,
+              "score_upper": 1468.62,
+              "sample_count": 7481,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Creative-Writing",
+              "score": 1437.0,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1428.07,
+              "score_upper": 1445.93,
+              "sample_count": 4781,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Instruction-Following",
+              "score": 1427.9,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1421.35,
+              "score_upper": 1434.45,
+              "sample_count": 9428,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Math",
+              "score": 1439.2,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/text/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1425.1,
+              "score_upper": 1453.31,
+              "sample_count": 1673,
+              "published_at": "2026-12-28",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
+            },
+            {
+              "benchmark_name": "Arena-ELO-Webdev",
+              "score": 1435.01,
+              "source": "lmarena-hf",
+              "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8226a72a031d8136aab7123fcb36842d9796a4ca/webdev/latest-00000-of-00001.parquet",
+              "fetched_at": "2027-01-01T08:54:34+00:00",
+              "score_lower": 1426.77,
+              "score_upper": 1443.25,
+              "sample_count": 7400,
+              "published_at": "2026-12-29",
+              "source_revision": "8226a72a031d8136aab7123fcb36842d9796a4ca"
             }
           ],
           "pricing": [
@@ -37980,7 +38748,6 @@
           "architecture_specs": {
             "disclosure": "open_weight",
             "params_total": null,
-            "params_active": null,
             "model_type": "qwen3",
             "attention_type": "GQA",
             "num_attention_heads": 32,
