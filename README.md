@@ -49,6 +49,8 @@ python3 pipeline/run.py
 
 ## API
 
+Free, with no key or account. Examples are on the [API page](https://llm-atlas.pages.dev/developers).
+
 | Endpoint | Returns |
 |---|---|
 | [`/api/v1/models`](https://llm-atlas.pages.dev/api/v1/models) | All models as JSON |

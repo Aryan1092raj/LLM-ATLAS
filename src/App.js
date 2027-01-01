@@ -25,6 +25,7 @@ const CompanyPage = lazyPage("/company/", () => import("./pages/CompanyPage"));
 const ModelDetailPage = lazyPage("/model/", () => import("./pages/ModelDetailPage"));
 const ComparePage = lazyPage("/compare", () => import("./pages/ComparePage"));
 const MethodologyPage = lazyPage("/methodology", () => import("./pages/MethodologyPage"));
+const DevelopersPage = lazyPage("/developers", () => import("./pages/DevelopersPage"));
 const FamiliesPage = lazyPage("/families", () => import("./pages/FamiliesPage"));
 const FamilyExplainerPage = lazyPage("/family/", () => import("./pages/FamilyExplainerPage"));
 const TimelinePage = lazyPage("/timeline", () => import("./pages/TimelinePage"));
@@ -84,7 +85,8 @@ function Shell() {
       { id: "explore", label: "3D Map", to: "/explore" },
       { id: "families", label: "Families", to: "/families" },
       { id: "timeline", label: "Timeline", to: "/timeline" },
-      { id: "methodology", label: "Methodology", to: "/methodology" }
+      { id: "methodology", label: "Methodology", to: "/methodology" },
+      { id: "developers", label: "API", to: "/developers" }
     ] }
   ];
 
@@ -98,6 +100,7 @@ function Shell() {
     if (p.startsWith("/families") || p.startsWith("/family/")) return "families";
     if (p.startsWith("/timeline")) return "timeline";
     if (p.startsWith("/methodology")) return "methodology";
+    if (p.startsWith("/developers")) return "developers";
     if (p.startsWith("/changelog")) return "changelog";
     if (p === "/" || p === "") return "home";
     return "";
@@ -146,6 +149,7 @@ function Shell() {
                 <Route path="/family/:familyId" element={<FamilyExplainerPage />} />
                 <Route path="/timeline" element={<TimelinePage />} />
                 <Route path="/methodology" element={<MethodologyPage />} />
+                <Route path="/developers" element={<DevelopersPage />} />
                 <Route path="/changelog" element={<ChangelogPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>

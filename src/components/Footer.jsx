@@ -15,7 +15,8 @@ const PAGES = [
   ["/largest-context-window", "Largest context window"],
   ["/best-open-weight-llm", "Best open-weight LLM"],
   ["/llm-price-changes", "Price changes"],
-  ["/llm-energy-use", "Energy use"]
+  ["/llm-energy-use", "Energy use"],
+  ["/developers", "Free API"]
 ];
 
 export default function Footer() {

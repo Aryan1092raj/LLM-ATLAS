@@ -1,0 +1,23 @@
+.api-page header { margin-bottom: 32px; }
+.api-page p,
+.api-page dd { color: var(--clay-ink-soft); line-height: 1.65; max-width: 70ch; }
+.api-page header p { margin-top: 8px; }
+.api-page p a { color: var(--clay-accent); text-decoration: underline; }
+.api-card { padding: clamp(18px, 3vw, 28px); margin-bottom: 20px; }
+.api-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.api-card h3 { margin: 20px 0 8px; font-size: 1rem; }
+.api-card pre {
+  margin: 12px 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: var(--r-sm);
+  background: var(--clay-bg);
+  box-shadow: var(--clay-shadow-in-sm);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.api-card dl { margin: 16px 0; }
+.api-card dl > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--clay-line); }
+.api-card dt { overflow-wrap: anywhere; }
+.api-card dd { margin: 0; }

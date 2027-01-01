@@ -3,6 +3,7 @@ import { blendedCost, fmtContext, fmtParams, fmtPrice, pickHeadlineBenchmark } f
 import { hasUsefulData } from "./catalog";
 import { comparePair, findModels, findPair, pairPath, topPairs } from "./compare";
 import { METHODOLOGY_CONTENT } from "../data/methodologyContent";
+import { API_BASE, API_ENDPOINTS, API_NOTES, API_SAMPLES } from "../data/apiContent";
 import { RANKINGS, rankModels, bestValue } from "./rankings";
 import { describeArchitecture } from "./architecture";
 import { huggingFaceFilesUrl } from "./huggingFace";
@@ -53,6 +54,11 @@ export const STATIC_PAGES = {
     title: "Methodology & Scoring — LLM Atlas",
     heading: "Methodology",
     description: "How LLM Atlas collects prices and benchmark scores, reads Arena intervals, computes workload cost and assigns registry tiers."
+  },
+  "/developers": {
+    title: "Free LLM Data API — LLM Atlas",
+    heading: "Free API",
+    description: "Free JSON API for LLM prices, benchmark scores and architectures. No key or account needed."
   },
   "/changelog": {
     title: "Data Changelog — LLM Atlas",
@@ -261,6 +267,7 @@ function staticBody(path, page, catalog) {
   }
   if (catalog && path === "/") html += `<h2>Companies</h2>${list(catalog.companies.map((c) => link(companyPath(c), c.name)))}`;
   if (path === "/methodology") html += methodologyBody();
+  if (path === "/developers") html += developersBody();
   if (path === "/calculator" && catalog) html += calculatorBody(catalog);
   if (path === "/changelog" && catalog) html += changelogBody(catalog);
   if (path === "/explore") html += `<p>The interactive map plots models by price, Arena score and context window. Models without all three values are not shown.</p>`;
@@ -283,6 +290,13 @@ function familyBody(family, catalog) {
     models.length ? `<h2>Models</h2>${modelTable(models.slice(0, 40))}` : "",
     siteLinks()
   ].join("");
+}
+
+function developersBody() {
+  const samples = API_SAMPLES.map(([label, code]) => `<h3>${escapeHtml(label)}</h3><pre><code>${escapeHtml(code)}</code></pre>`).join("");
+  const endpoints = API_ENDPOINTS.map(({ path, title, text, params, example }) =>
+    `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(text)}</p><pre><code>GET ${escapeHtml(API_BASE + path)}</code></pre>${params.length ? table(["Parameter", "Meaning"], params.map((row) => row.map(escapeHtml))) : ""}<p>${link(example, "Open an example")}</p></section>`).join("");
+  return `${API_NOTES.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}<h2>Quick start</h2>${samples}${endpoints}<p>${link("/openapi.json", "OpenAPI file")}</p><p>${link("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena scores: LMArena leaderboard dataset, CC BY 4.0")}</p>`;
 }
 
 function methodologyBody() {
