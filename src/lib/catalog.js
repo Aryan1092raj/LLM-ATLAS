@@ -13,7 +13,7 @@ export function buildCatalog(data) {
   );
   const findModel = (idOrName) => {
     const query = String(idOrName || "").toLowerCase();
-    return allModels.find((m) => [m.id, m.name, ...(m.aliases || [])].some((value) => String(value).toLowerCase() === query));
+    return allModels.find((m) => m.id.toLowerCase() === query) || allModels.find((m) => [m.id, m.name, ...(m.aliases || [])].some((value) => String(value).toLowerCase() === query));
   };
   return { data, companies, allModels, findModel };
 }

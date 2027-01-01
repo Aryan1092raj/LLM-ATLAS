@@ -321,6 +321,15 @@ def merge_duplicate_models(data: dict) -> None:
             del companies[ck]
 
 
+def drop_foreign_aliases(data: dict) -> None:
+    """Remove aliases that are another model's id: they lend it the wrong price and page."""
+    models = [m for c in data["companies"].values() for m in c.get("models") or []]
+    ids = {m["id"].lower() for m in models}
+    for model in models:
+        own = model["id"].lower()
+        model["aliases"] = [a for a in model.get("aliases") or [] if a.lower() == own or a.lower() not in ids]
+
+
 def index_sources() -> dict[str, dict]:
     """Index the latest raw snapshots by the id each source publishes."""
     prices: dict[str, dict] = {}
@@ -498,6 +507,7 @@ def main() -> int:
     }
     before = copy.deepcopy(canonical["companies"])
     merge_duplicate_models(canonical)
+    drop_foreign_aliases(canonical)
     for company in canonical.get("companies", {}).values():
         for model in company.get("models") or []:
             specs = model.setdefault("architecture_specs", {})

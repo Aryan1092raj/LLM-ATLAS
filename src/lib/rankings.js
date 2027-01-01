@@ -10,11 +10,11 @@ export const RANKINGS = {
 
 export const benchmarkRow = (model, name) => (model.benchmarks || []).find((b) => b.benchmark_name === name) || null;
 
-/** Models with a score on one board, best first: [{ model, row }]. */
+/** Models with a published score on one board, best first: [{ model, row }]. Hand-entered scores have no source to check. */
 export function rankModels(models, benchmark) {
   return models
     .map((model) => ({ model, row: benchmarkRow(model, benchmark) }))
-    .filter(({ row }) => row?.score != null)
+    .filter(({ row }) => row?.score != null && row.source !== "seed/manual")
     .sort((a, b) => b.row.score - a.row.score);
 }
 
