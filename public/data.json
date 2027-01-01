@@ -16978,7 +16978,7 @@
           "id": "mistralai/mistral-medium-3.1",
           "name": "Mistral: Mistral Medium 3.1",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -16989,9 +16989,9 @@
             "Developer": "Mistral"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:12Z"
           },
           "benchmarks": [
@@ -17152,7 +17152,7 @@
           "id": "mistralai/mistral-medium-3",
           "name": "Mistral: Mistral Medium 3",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -17163,9 +17163,9 @@
             "Developer": "Mistral"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:17Z"
           },
           "benchmarks": [
@@ -17365,7 +17365,7 @@
           "id": "mistralai/mistral-saba",
           "name": "Mistral: Saba",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -17376,9 +17376,9 @@
             "Developer": "Mistral"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:20Z"
           },
           "benchmarks": [],
@@ -18585,7 +18585,7 @@
           "id": "qwen/qwen3.6-max-preview",
           "name": "Qwen: Qwen3.6 Max Preview",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -18596,9 +18596,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:31:57Z"
           },
           "benchmarks": [
@@ -19406,7 +19406,7 @@
           "id": "qwen/qwen3-max-thinking",
           "name": "Qwen: Qwen3 Max Thinking",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19417,9 +19417,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:03Z"
           },
           "benchmarks": [],
@@ -19866,7 +19866,7 @@
           "id": "qwen/qwen3-max",
           "name": "Qwen: Qwen3 Max",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19877,9 +19877,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:11Z"
           },
           "benchmarks": [
@@ -19961,7 +19961,7 @@
           "id": "qwen/qwen3-coder-plus",
           "name": "Qwen: Qwen3 Coder Plus",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -19972,9 +19972,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:11Z"
           },
           "benchmarks": [],
@@ -20220,7 +20220,7 @@
           "id": "qwen/qwen-plus-2025-07-28",
           "name": "Qwen: Qwen Plus 0728",
           "family": "unknown",
-          "disclosure": "open_weight",
+          "disclosure": "closed_undisclosed",
           "confidence": "undisclosed",
           "status": "auto_added",
           "aliases": [
@@ -20231,9 +20231,9 @@
             "Developer": "Qwen"
           },
           "architecture_specs": {
-            "disclosure": "open_weight",
+            "disclosure": "closed_undisclosed",
             "context_window": null,
-            "license": null,
+            "license": "Proprietary (API)",
             "fetched_at": "2026-07-30T12:32:12Z"
           },
           "benchmarks": [],
