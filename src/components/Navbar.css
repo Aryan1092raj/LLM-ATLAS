@@ -73,6 +73,30 @@
   box-shadow: var(--clay-shadow-in-sm);
 }
 
+.nav__menu { position: relative; }
+.nav__menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  cursor: var(--cursor-pointer);
+}
+.nav__menu-button svg { transition: transform var(--t-fast) var(--ease-clay); }
+.nav__menu-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav__menu-list {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--clay-surface-raised);
+  border-radius: var(--r-md);
+  box-shadow: var(--clay-shadow-out-lg);
+}
+.nav__menu-list .nav__link { display: block; padding: 12px 16px; border-radius: 8px; }
+
 .nav__cta {
   display: flex;
   align-items: center;
@@ -184,13 +208,13 @@
 
 /* --- Breakpoint switch ----------------------------------------------*/
 
-@media (max-width: 1279px) {
+@media (max-width: 959px) {
   .nav__links  { display: none; }
   .nav__cta > .btn:not(.nav__cta-burger) { display: none; }
   .nav__burger { display: inline-flex; }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 960px) {
   .nav__sheet { display: none; }
 }
 

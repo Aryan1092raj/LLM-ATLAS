@@ -75,15 +75,16 @@ function Shell() {
   }, [data]);
 
   const navItems = [
-    { id: "home", label: "Home", to: "/" },
     { id: "rankings", label: "Rankings", to: "/rankings" },
     { id: "models", label: "Models", to: "/models" },
     { id: "compare", label: "Compare", to: "/compare" },
     { id: "calculator", label: "Calculator", to: "/calculator" },
-    { id: "explore", label: "3D Map", to: "/explore" },
-    { id: "families", label: "Families", to: "/families" },
-    { id: "timeline", label: "Timeline", to: "/timeline" },
-    { id: "methodology", label: "Methodology", to: "/methodology" }
+    { id: "more", label: "More", items: [
+      { id: "explore", label: "3D Map", to: "/explore" },
+      { id: "families", label: "Families", to: "/families" },
+      { id: "timeline", label: "Timeline", to: "/timeline" },
+      { id: "methodology", label: "Methodology", to: "/methodology" }
+    ] }
   ];
 
   const activeId = (() => {
