@@ -38,6 +38,17 @@ export function fmtCost(n) {
   return `$${n.toFixed(n > 0 && n < 0.01 ? 4 : 2)}`;
 }
 
+/** Indian digit grouping (₹1,50,000), in whole rupees from ₹1,000 up. */
+export function fmtRupees(n) {
+  if (n == null) return "—";
+  if (n > 0 && n < 0.001) return "<₹0.001";
+  const digits = n >= 1000 ? 0 : n > 0 && n < 1 ? 3 : 2;
+  return `₹${n.toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+}
+
+/** India's goods and services tax on imported software services. */
+export const INDIA_GST = 0.18;
+
 /** "OpenRouter, checked Jan 1, 2027" for a pricing row. */
 export function priceSource(price) {
   if (!price) return "—";

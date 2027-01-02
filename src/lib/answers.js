@@ -1,4 +1,4 @@
-import { fmtContext, fmtDate, fmtPrice, fmtScore } from "./format";
+import { INDIA_GST, fmtContext, fmtDate, fmtPrice, fmtRupees, fmtScore } from "./format";
 import { energyRows, priceEvents } from "./measurements";
 import { compareIntervals, rankModels, workloadCost } from "./rankings";
 
@@ -8,6 +8,11 @@ export const ANSWER_PAGES = {
     title: "Which LLM API Is Cheapest? Monthly Cost Compared — LLM Atlas",
     heading: "Which LLM API is cheapest?",
     description: "The cheapest LLM APIs at each quality level, for 10M input and 2M output tokens a month, with current OpenRouter prices and Arena scores."
+  },
+  "/llm-api-pricing-india": {
+    title: "LLM API Pricing in India: Rupees and GST — LLM Atlas",
+    heading: "What do LLM APIs cost in India?",
+    description: "LLM API prices in Indian rupees per 1M tokens, with the monthly cost before and after 18% GST, and Arena scores."
   },
   "/cheapest-llm-for-repeated-context": {
     title: "Cheapest LLM With Prompt Caching — LLM Atlas",
@@ -67,13 +72,19 @@ export function overlapSentence(ranked) {
   return `The intervals of ${names(shown)}${close.length > shown.length ? ` and ${close.length - shown.length} more` : ""} overlap it, so there is no clear winner.`;
 }
 
-function cheapest(models, workload, text) {
+/** Rated models by monthly cost, and the cheapest one at each score level. */
+function costLevels(models, workload) {
   const costed = models
     .map((model) => ({ model, cost: workloadCost(model, workload), score: score(model) }))
     // Zero means free or billed another way, such as per song.
     .filter((r) => r.cost > 0 && r.score != null)
     .sort((a, b) => a.cost - b.cost);
   const picks = LEVELS.map((level) => [level, costed.find((r) => r.score >= level)]).filter(([, r]) => r);
+  return { costed, picks };
+}
+
+function cheapest(models, workload, text) {
+  const { costed, picks } = costLevels(models, workload);
   if (!picks.length) return null;
   return {
     lead: `For ${text} a month: ${picks.map(([level, r]) => `${r.model.name} is cheapest at an Arena score of ${level} or more (${usd(r.cost)})`).join("; ")}.`,
@@ -86,6 +97,29 @@ function cheapest(models, workload, text) {
 
 const BUILD = {
   "/cheapest-llm-api": (models) => cheapest(models, { input: 10, output: 2 }, "10M input and 2M output tokens"),
+  "/llm-api-pricing-india": (models, measurements) => {
+    const fx = measurements?.fx;
+    const { costed, picks } = costLevels(models, { input: 10, output: 2 });
+    if (!fx || !picks.length) return null;
+    const rupees = (dollars) => fmtRupees(dollars * fx.usd_inr);
+    const withGst = (dollars) => rupees(dollars * (1 + INDIA_GST));
+    return {
+      lead: `For 10M input and 2M output tokens a month, with 18% GST: ${picks.map(([level, r]) => `${r.model.name} is cheapest at an Arena score of ${level} or more (${withGst(r.cost)})`).join("; ")}.`,
+      head: ["Model", "Monthly cost", "With 18% GST", "Input per 1M", "Output per 1M", "Arena score"],
+      rows: costed.slice(0, ROWS).map(({ model, cost }) => ({
+        model,
+        cells: [rupees(cost), withGst(cost), rupees(model.pricing[0].input_price_per_m), rupees(model.pricing[0].output_price_per_m), scoreCell(model)]
+      })),
+      notes: [
+        `Converted from US dollars at ₹${fx.usd_inr} per dollar, the reference rate for ${fmtDate(fx.date)} (frankfurter.dev). Your bank or card rate will differ, and card and platform fees are not included.`,
+        "GST is an estimate at 18%. Who pays it, and whether you can claim it back, depends on your registration and the provider.",
+        "Sarvam AI sells its models directly in rupees. They are not in this table because we have no OpenRouter price for them. See sarvam.ai for its rates.",
+        OPENROUTER_NOTE,
+        SCORE_NOTE
+      ],
+      tool: ["/calculator?currency=inr", "Work out your own monthly cost in rupees"]
+    };
+  },
   "/cheapest-llm-for-repeated-context": (models) => {
     const answer = cheapest(models, { input: 10, cached: 8, output: 2 }, "2M uncached input, 8M cached input and 2M output tokens");
     answer?.notes.push("Assumes every cached token is read from cache. Without a published cache price, the full input price is used. Fees for storing the context are not included.");

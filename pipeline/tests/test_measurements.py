@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from measurements import match_ids, parse_bedrock, parse_energy, update_history
+from measurements import match_ids, parse_bedrock, parse_energy, parse_fx, update_history
 
 
 def model(model_id, name="", day="2027-01-01", price=(1, 2), **row):
@@ -46,6 +46,12 @@ class MeasurementsTest(unittest.TestCase):
                     "num_gpus": 1, "max_num_seqs": 8, "weight_precision": "fp8"}
         found = parse_energy({"configurations": [run(0.5, 10), run(0.3, 40), run(0.1, 90), run(0.2, 20, "H100")]}, [model("qwen/qwen3-14b")])
         self.assertEqual(found["qwen/qwen3-14b"]["joules_per_token"], 0.3)
+
+    def test_fx_rejects_an_implausible_rate(self):
+        reply = {"base": "USD", "date": "2026-12-31", "rates": {"INR": 93.53}}
+        self.assertEqual(parse_fx(reply)["usd_inr"], 93.53)
+        with self.assertRaises(ValueError):
+            parse_fx({**reply, "rates": {"INR": 0.0107}})
 
 
 if __name__ == "__main__":

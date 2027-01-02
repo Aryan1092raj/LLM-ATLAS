@@ -1,9 +1,11 @@
 import React, { useContext, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
-import { fmtCost, fmtPrice, pickHeadlineBenchmark, commonPriceSource, priceSource } from "../lib/format";
+import { INDIA_GST, fmtCost, fmtDate, fmtPrice, fmtRupees, pickHeadlineBenchmark, commonPriceSource, priceSource } from "../lib/format";
 import { workloadCost } from "../lib/rankings";
+import useMeasurements from "../hooks/useMeasurements";
 import NumberField from "../components/NumberField";
+import { useQueryState } from "../components/queryState";
 import WorkloadFields, { describeTokenVolume, toAmount, toWorkload } from "../components/WorkloadFields";
 import "./CalculatorPage.css";
 
@@ -17,9 +19,17 @@ const USAGE_PRESETS = [
   { id: "summaries", label: "Document summaries", detail: "Long reads, brief summaries", value: { input: "20", cached: "0", output: "1" } }
 ];
 const SCORE_FLOORS = [0, 1150, 1250, 1350, 1450];
+const CURRENCIES = [["usd", "US dollars"], ["inr", "Indian rupees"], ["inr-gst", "Indian rupees with 18% GST"]];
+const DEFAULT_CURRENCY = { currency: "usd" };
 
 export default function CalculatorPage() {
   const { allModels } = useContext(DataContext);
+  const fx = useMeasurements()?.fx;
+  const [{ currency }, setCurrency] = useQueryState(DEFAULT_CURRENCY);
+  const rupeeRate = fx && { inr: fx.usd_inr, "inr-gst": fx.usd_inr * (1 + INDIA_GST) }[currency];
+  const unitPrice = (n) => (rupeeRate && n ? fmtRupees(n * rupeeRate) : fmtPrice(n));
+  const bill = (n) => (rupeeRate ? fmtRupees(n * rupeeRate) : fmtCost(n));
+  const perMillion = `${rupeeRate ? "₹" : "$"}/M`;
   const [usage, setUsage] = useState(DEFAULT_USAGE);
   const selectedPreset = USAGE_PRESETS.find(({ value }) => Object.keys(value).every((key) => value[key] === usage[key]))?.id;
   const [requests, setRequests] = useState("");
@@ -107,6 +117,14 @@ export default function CalculatorPage() {
             ))}
           </select>
         </label>
+        {fx && (
+          <label className="calc__field">
+            <span>Currency</span>
+            <select className="select" value={rupeeRate ? currency : "usd"} onChange={(e) => setCurrency({ currency: e.target.value })}>
+              {CURRENCIES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select>
+          </label>
+        )}
 
         <div className="calc__picker">
           <label className="calc__field">
@@ -156,6 +174,7 @@ export default function CalculatorPage() {
         Showing {Math.min(shown, rows.length)} of {rows.length} models, cheapest first. Only models with a per-token price on OpenRouter can be costed.
         {priceNote && ` Prices: ${priceNote}.`}
         {workload.cached > 0 && " Models without a cache price are costed at the full input price."}
+        {rupeeRate && ` Converted at ₹${fx.usd_inr} per dollar, the reference rate for ${fmtDate(fx.date)}. Your bank rate and fees will differ.`}
       </p>
 
       <div className="calc__results clay fx-rise" role="region" aria-label="Monthly cost by model" tabIndex={0}>
@@ -164,9 +183,9 @@ export default function CalculatorPage() {
             <tr>
               <th scope="col">Model</th>
               <th scope="col">Arena ELO</th>
-              <th scope="col">Input $/M</th>
-              <th scope="col">Cached $/M</th>
-              <th scope="col">Output $/M</th>
+              <th scope="col">Input {perMillion}</th>
+              <th scope="col">Cached {perMillion}</th>
+              <th scope="col">Output {perMillion}</th>
               <th scope="col">Monthly cost</th>
             </tr>
           </thead>
@@ -178,12 +197,12 @@ export default function CalculatorPage() {
                   <small>{model.companyName}</small>
                 </td>
                 <td>{score == null ? "—" : Math.round(score)}</td>
-                <td>{fmtPrice(price.input_price_per_m)}</td>
-                <td>{fmtPrice(price.cache_read_price_per_m)}</td>
-                <td>{fmtPrice(price.output_price_per_m)}</td>
+                <td>{unitPrice(price.input_price_per_m)}</td>
+                <td>{unitPrice(price.cache_read_price_per_m)}</td>
+                <td>{unitPrice(price.output_price_per_m)}</td>
                 <td>
-                  <span className="calc__cost">{fmtCost(cost)}</span>
-                  {requestCount > 0 && <small>{fmtCost(cost / requestCount)} per request</small>}
+                  <span className="calc__cost">{bill(cost)}</span>
+                  {requestCount > 0 && <small>{bill(cost / requestCount)} per request</small>}
                   {workload.cached > 0 && price.cache_read_price_per_m == null && (
                     <small>No cache price</small>
                   )}

@@ -285,6 +285,7 @@ The weekly data job on GitHub Actions fetches new models, benchmark scores and m
 - https://llm-atlas.pages.dev/rankings/agents — agent tasks, separate scale
 - https://llm-atlas.pages.dev/rankings/value — cost and score frontier
 - https://llm-atlas.pages.dev/cheapest-llm-api — cheapest API at each Arena score level
+- https://llm-atlas.pages.dev/llm-api-pricing-india — API prices in Indian rupees, before and after 18% GST
 - https://llm-atlas.pages.dev/cheapest-llm-for-repeated-context — cheapest API when most input is cached
 - https://llm-atlas.pages.dev/largest-context-window — models by advertised context window
 - https://llm-atlas.pages.dev/best-open-weight-llm — open-weight models by Arena score

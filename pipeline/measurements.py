@@ -1,6 +1,7 @@
 """
 Writes public/measurements.json: OpenRouter price history, Amazon Bedrock list
-prices, and energy and speed results from the ML.ENERGY benchmark.
+prices, energy and speed results from the ML.ENERGY benchmark, and the USD to
+INR reference rate.
 
 Reads public/data.json and never changes it. A source that fails keeps its last
 good section.
@@ -23,6 +24,8 @@ BEDROCK_SKIP = re.compile(r"batch|flex|priority|global|cache|long|latency|custom
 ENERGY_URL = "https://ml.energy/leaderboard/data/tasks/lm-arena-chat.json"
 ENERGY_GPU = "B200"
 MAX_TOKEN_GAP_MS = 50
+
+FX_URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR"
 
 
 def all_models(data: dict) -> list[dict]:
@@ -106,6 +109,13 @@ def parse_energy(task: dict, models: list[dict]) -> dict:
     return best
 
 
+def parse_fx(reply: dict) -> dict:
+    rate = reply["rates"]["INR"]
+    if reply["base"] != "USD" or not 40 < rate < 250:
+        raise ValueError(f"implausible USD to INR rate: {reply}")
+    return {"usd_inr": rate, "date": reply["date"], "source_url": "https://frankfurter.dev"}
+
+
 def main() -> int:
     configure_logging()
     models = all_models(read_json(CANONICAL_PATH))
@@ -129,6 +139,11 @@ def main() -> int:
         except Exception as e:
             log.error("%s kept its last data: %s", key, e)
             rc = 1
+    try:
+        out["fx"] = parse_fx(fetch_json(FX_URL, use_cache=False, user_agent=CLIENT))
+    except Exception as e:
+        log.error("fx kept its last data: %s", e)
+        rc = 1
     write_json(OUT_PATH, out)
     return rc
 

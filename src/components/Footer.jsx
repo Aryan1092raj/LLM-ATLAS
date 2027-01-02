@@ -14,6 +14,7 @@ const GROUPS = [
   ]],
   ["Quick answers", [
     ["/cheapest-llm-api", "Cheapest LLM API"],
+    ["/llm-api-pricing-india", "API prices in India"],
     ["/cheapest-llm-for-repeated-context", "Cheapest with caching"],
     ["/largest-context-window", "Largest context window"],
     ["/best-open-weight-llm", "Best open-weight LLM"],

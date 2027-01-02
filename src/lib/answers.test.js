@@ -23,6 +23,13 @@ test("names the cheapest rated model at each level and skips free and unrated on
   expect(rows.map((r) => r.model.name)).toEqual(["Small", "Cached", "Big"]);
 });
 
+test("converts to rupees and adds GST, and needs an exchange rate", () => {
+  const { lead, rows } = answerFor("/llm-api-pricing-india", models, { fx: { usd_inr: 90, date: "2026-12-31" } });
+  expect(lead).toContain("Small is cheapest at an Arena score of 1150 or more (₹127.44)");
+  expect(rows.find((r) => r.model.name === "Big").cells).toEqual(["₹6,300", "₹7,434", "₹450.00", "₹900.00", "1510"]);
+  expect(answerFor("/llm-api-pricing-india", models, {})).toBeNull();
+});
+
 test("a cache price can change the cheapest model", () => {
   expect(answerFor("/cheapest-llm-for-repeated-context", models).rows[0].model.name).toBe("Cached");
 });

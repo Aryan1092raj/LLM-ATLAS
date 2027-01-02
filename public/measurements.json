@@ -2533,5 +2533,10 @@
         "precision": "bfloat16"
       }
     }
+  },
+  "fx": {
+    "usd_inr": 93.53,
+    "date": "2026-12-31",
+    "source_url": "https://frankfurter.dev"
   }
 }
