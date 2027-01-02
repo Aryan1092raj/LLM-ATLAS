@@ -149,7 +149,7 @@ def main() -> int:
     except Exception as e:
         stats.add_error(f"{type(e).__name__}: {e}")
         write_run(stats)
-        return 0
+        return 1
     write_run(stats)
     return 0
 

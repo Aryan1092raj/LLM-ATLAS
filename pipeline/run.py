@@ -57,7 +57,8 @@ def main() -> int:
     log.info("normalize")
     log.info("=" * 60)
     try:
-        normalize.main()
+        step_rc = normalize.main()
+        rc = rc or step_rc
     except SystemExit as e:
         rc = rc or int(e.code or 0)
     except Exception:
@@ -68,7 +69,8 @@ def main() -> int:
     log.info("enrich")
     log.info("=" * 60)
     try:
-        enrich_mod.main()
+        step_rc = enrich_mod.main()
+        rc = rc or step_rc
     except SystemExit as e:
         rc = rc or int(e.code or 0)
     except Exception:

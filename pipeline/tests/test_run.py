@@ -67,6 +67,15 @@ class TestPipelineRun(unittest.TestCase):
         self.assertEqual(rc, 1)
         later_fetcher.assert_called_once()
 
+    @patch("pipeline.run.configure_logging")
+    def test_normalize_and_enrich_failures_propagate(self, mock_configure):
+        for normalize_rc, enrich_rc, expected in ((0, 0, 0), (1, 0, 1), (0, 1, 1)):
+            with patch.object(run, "FETCHERS", []), \
+                    patch("pipeline.run.normalize.main", return_value=normalize_rc), \
+                    patch("pipeline.run.enrich_mod.main", return_value=enrich_rc) as enrich:
+                self.assertEqual(run.main(), expected)
+                enrich.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -600,7 +600,7 @@ def main() -> int:
     log.info("enrich: added %d new models to canonical dataset", added)
     stats.new_models_found = added
     write_run(stats)
-    return 0
+    return 1 if stats.errors else 0
 
 
 if __name__ == "__main__":
