@@ -59,8 +59,11 @@ def _dataset_revision() -> str | None:
         return None
 
 
-def fetch() -> list[dict]:
-    """Fetch Arena leaderboard snapshot from lmarena-ai/leaderboard-dataset on HF via Parquet."""
+def fetch(stats: RunStats | None = None) -> list[dict]:
+    """Fetch Arena leaderboard snapshot from lmarena-ai/leaderboard-dataset on HF via Parquet.
+
+    A board that fails is left out whole, so its stored scores stay, and is recorded in stats.
+    """
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     out: list[dict] = []
     seen_models: set[str] = set()
@@ -73,6 +76,7 @@ def fetch() -> list[dict]:
 
     for config_name in CONFIGS:
         parquet_url = f"{DATASET_REPO}/{repo_revision}/{config_name}/latest-00000-of-00001.parquet"
+        start = len(out)
         try:
             df = pd.read_parquet(io.BytesIO(http_get(parquet_url)))
             for _, row in df.iterrows():
@@ -129,6 +133,9 @@ def fetch() -> list[dict]:
                 out.append(record)
         except Exception as e:
             log.warning("failed fetching parquet for config %s (%s)", config_name, e)
+            del out[start:]
+            if stats:
+                stats.add_error(f"{config_name}: {type(e).__name__}: {e}")
             continue
 
     if not out:
@@ -140,7 +147,7 @@ def main() -> int:
     configure_logging()
     stats = RunStats(source="arena")
     try:
-        records = fetch()
+        records = fetch(stats)
         path = raw_snapshot_path("arena")
         write_json(path, records)
         log = __import__("logging").getLogger("pipeline")
@@ -151,7 +158,7 @@ def main() -> int:
         write_run(stats)
         return 1
     write_run(stats)
-    return 0
+    return 1 if stats.errors else 0
 
 
 if __name__ == "__main__":

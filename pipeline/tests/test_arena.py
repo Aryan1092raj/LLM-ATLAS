@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from pipeline.fetchers import arena
+from pipeline.fetchers import leaderboard
 from pipeline.fetchers import openrouter
 
 def test_fetch_preserves_zero_and_fallback_scores():
@@ -105,6 +106,38 @@ class TestArenaContract(unittest.TestCase):
         self.assertEqual(record["sample_count"], 25)
         self.assertEqual(record["score_lower"], 0.1)
         self.assertEqual(record["cost_per_task_p50"], 0.04)
+
+
+class TestArenaBoardFailure(unittest.TestCase):
+    def test_a_board_that_fails_midway_is_left_out_and_fails_the_run(self):
+        def broken():
+            yield 0, {"model_name": "a/x", "rating": 1, "category": "overall"}
+            raise ValueError("bad row")
+
+        good = SimpleNamespace(iterrows=lambda: enumerate([{"model_name": "a/x", "rating": 2, "category": "overall"}]))
+        frames = iter([SimpleNamespace(iterrows=broken), good])
+        written = []
+        with (patch.object(arena, "CONFIGS", ["text", "vision"]),
+              patch.object(arena, "http_get", return_value=b"fixture"),
+              patch.object(arena, "fetch_json", side_effect=RuntimeError("fixture failure")),
+              patch.object(arena, "write_json", side_effect=lambda path, records: written.extend(records)),
+              patch.object(arena, "write_run"),
+              patch.dict(sys.modules, {"pandas": SimpleNamespace(read_parquet=lambda _: next(frames))})):
+            self.assertEqual(arena.main(), 1)
+        self.assertEqual([r["benchmark_name"] for r in written], ["Arena-ELO-Vision"])
+
+
+@patch.object(leaderboard, "PAGE_PAUSE_S", 0)
+class TestLeaderboardFallback(unittest.TestCase):
+    def test_reads_every_page_or_nothing(self):
+        def page(url, total=250):
+            offset = int(url.split("offset=")[1].split("&")[0])
+            return {"num_rows_total": total, "rows": [{"row": {"fullname": str(i)}} for i in range(offset, min(offset + 100, 250))]}
+
+        with patch.object(leaderboard, "fetch_json", side_effect=page):
+            self.assertEqual([r["row"]["fullname"] for r in leaderboard.fetch_via_dataset_api()], [str(i) for i in range(250)])
+        with patch.object(leaderboard, "fetch_json", side_effect=lambda url: page(url, total=300)):
+            self.assertEqual(leaderboard.fetch_via_dataset_api(), [])
 
 
 class TestOpenRouterContract(unittest.TestCase):

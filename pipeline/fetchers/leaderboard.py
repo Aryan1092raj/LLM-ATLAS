@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -53,6 +54,8 @@ BENCHMARK_COLUMNS = [
 ]
 
 PARQUET_FALLBACK_URL = "https://huggingface.co/datasets/open-llm-leaderboard/contents/resolve/main/data/train-00000-of-00001.parquet"
+# Without a pause the rows API answers HTTP 429 after about 30 pages.
+PAGE_PAUSE_S = 3
 
 
 def fetch_parquet_url() -> str | None:
@@ -72,16 +75,22 @@ def fetch_parquet_url() -> str | None:
 
 
 def fetch_via_dataset_api() -> list[dict]:
-    """Fallback: use HF Datasets server rows API endpoint."""
+    """Fallback: every page of the HF Datasets server rows API, or [] when a page is missing."""
     urls = [
-        "https://datasets-server.huggingface.co/rows?dataset=open-llm-leaderboard%2Fcontents&config=default&split=train&offset=0&length=100",
-        "https://datasets-server.huggingface.co/rows?dataset=open-llm-leaderboard%2Fresults&config=default&split=train&offset=0&length=100",
+        "https://datasets-server.huggingface.co/rows?dataset=open-llm-leaderboard%2Fcontents&config=default&split=train",
+        "https://datasets-server.huggingface.co/rows?dataset=open-llm-leaderboard%2Fresults&config=default&split=train",
     ]
     for url in urls:
+        rows: list[dict] = []
         try:
-            payload = fetch_json(url)
-            if payload and "rows" in payload:
-                return payload["rows"]
+            while True:
+                payload = fetch_json(f"{url}&offset={len(rows)}&length=100")
+                rows += payload["rows"]
+                if len(rows) >= payload["num_rows_total"]:
+                    return rows
+                if not payload["rows"]:
+                    break
+                time.sleep(PAGE_PAUSE_S)
         except Exception:
             continue
     return []
