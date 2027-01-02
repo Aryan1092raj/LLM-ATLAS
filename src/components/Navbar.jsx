@@ -18,13 +18,20 @@ export default function Navbar({ items = [], cta, activeId }) {
 
   const close = useCallback(() => setOpen(false), []);
 
-  // ESC closes the sheet
+  // ESC closes the sheet. Tab stays within the sheet and its close button.
   useEffect(() => {
     if (!open) return;
+    const stops = [burgerRef.current, ...sheetRef.current.querySelectorAll("a[href], button")];
+    stops[1]?.focus();
     const onKey = (e) => {
       if (e.key === "Escape") {
         setOpen(false);
         burgerRef.current?.focus();
+      }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const step = e.shiftKey ? -1 : 1;
+        stops[(stops.indexOf(document.activeElement) + step + stops.length) % stops.length].focus();
       }
     };
     document.addEventListener("keydown", onKey);

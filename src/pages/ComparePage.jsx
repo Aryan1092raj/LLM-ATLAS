@@ -84,7 +84,7 @@ export default function ComparePage() {
   };
   // Two points make no chart; the table already holds the numbers.
   const pricedCount = selected.filter((m) => blendedCost(m) != null).length;
-  const valueCount = selected.filter((m) => blendedCost(m) != null && pickHeadlineBenchmark(m.benchmarks || []) != null).length;
+  const valueCount = selected.filter((m) => blendedCost(m) > 0 &&pickHeadlineBenchmark(m.benchmarks || []) != null).length;
 
   return (
     <div className="section fx-fade compare-page">

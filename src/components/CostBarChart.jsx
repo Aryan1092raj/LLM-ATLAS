@@ -9,7 +9,7 @@ import {
   Legend,
   ResponsiveContainer
 } from "recharts";
-import { fmtPrice } from "../lib/format";
+import { blendedCost, fmtPrice } from "../lib/format";
 import { CB_PALETTE } from "../lib/palette";
 import Bars3D, { ViewToggle } from "./Bars3D";
 import "./CostBarChart.css";
@@ -32,18 +32,12 @@ export default function CostBarChart({ models }) {
   const [flat, setFlat] = useState(true);
   const data = useMemo(() => {
     return models.map((m) => {
-      const p = m.pricing?.[0];
-      const input = p?.input_price_per_m ?? null;
-      const output = p?.output_price_per_m ?? null;
-      const blended = p ? (input ?? 0) * 0.25 + (output ?? 0) * 0.75 : null;
+      const p = m.pricing?.[0]?.delisted ? null : m.pricing?.[0];
       return {
         name: shortName(m),
-        input: input ?? 0,
-        output: output ?? 0,
-        blended: blended ?? 0,
-        _hasInput: input != null,
-        _hasOutput: output != null,
-        _hasBlended: blended != null
+        input: p?.input_price_per_m ?? null,
+        output: p?.output_price_per_m ?? null,
+        blended: blendedCost(m)
       };
     });
   }, [models]);
@@ -51,16 +45,16 @@ export default function CostBarChart({ models }) {
   const maxVal = Math.max(...data.flatMap((d) => [d.input, d.output, d.blended]).filter((v) => v > 0), 1);
 
   const series = useMemo(() => {
-    const bar = (has, v) =>
-      has ? { height: Math.log(Math.max(v, FLOOR) / FLOOR) / Math.log(maxVal / FLOOR), text: fmtPrice(v) } : null;
+    const bar = (v) =>
+      v == null ? null : { height: v === 0 ? null : Math.log(Math.max(v, FLOOR) / FLOOR) / Math.log(maxVal / FLOOR), text: fmtPrice(v) };
     return data.map((d, i) => ({
       id: models[i].id,
       name: d.name,
-      bars: [bar(d._hasInput, d.input), bar(d._hasOutput, d.output), bar(d._hasBlended, d.blended)]
+      bars: [bar(d.input), bar(d.output), bar(d.blended)]
     }));
   }, [data, models, maxVal]);
 
-  const anyPricing = data.some((d) => d._hasInput || d._hasOutput);
+  const anyPricing = data.some((d) => d.input != null || d.output != null);
 
   if (!anyPricing) {
     return (
@@ -111,19 +105,22 @@ export default function CostBarChart({ models }) {
             />
             <Tooltip content={<CostTooltip />} cursor={{ fill: "rgba(140, 120, 180, 0.08)" }} />
             <Legend iconType="square" iconSize={10} wrapperStyle={{ fontSize: 12, paddingTop: 6 }} />
-            <Bar dataKey="input" name="Input" fill={COLOR_INPUT} radius={[0, 6, 6, 0]} isAnimationActive={false} />
-            <Bar dataKey="output" name="Output" fill={COLOR_OUTPUT} radius={[0, 6, 6, 0]} isAnimationActive={false} />
-            <Bar dataKey="blended" name="Blended (25% input, 75% output)" fill={COLOR_BLENDED} radius={[0, 6, 6, 0]} isAnimationActive={false} />
+            <Bar dataKey={plotted("input")}name="Input" fill={COLOR_INPUT} radius={[0, 6, 6, 0]} isAnimationActive={false} />
+            <Bar dataKey={plotted("output")}name="Output" fill={COLOR_OUTPUT} radius={[0, 6, 6, 0]} isAnimationActive={false} />
+            <Bar dataKey={plotted("blended")}name="Blended (25% input, 75% output)" fill={COLOR_BLENDED} radius={[0, 6, 6, 0]} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
       </div>}
 
       <p className="costbar__note">
-        Numbers come from OpenRouter's pricing mirror. Free-tier providers show as <code>$0.000</code>.
+        Numbers come from OpenRouter's pricing mirror. Free models and models no longer listed have no bar.
       </p>
     </div>
   );
 }
+
+// A log axis cannot draw zero.
+const plotted = (key) => (row) => (row[key] > 0 ? row[key] : null);
 
 function shortName(m) {
   const name = m.name || m.id;
@@ -139,17 +136,17 @@ function CostTooltip({ active, payload }) {
       <div className="costbar__tooltipRow">
         <span className="costbar__tooltipDot" style={{ background: COLOR_INPUT }} />
         <span>Input</span>
-        <span className="costbar__tooltipVal">{row?._hasInput ? fmtPrice(row.input) : "—"}</span>
+        <span className="costbar__tooltipVal">{fmtPrice(row?.input)}</span>
       </div>
       <div className="costbar__tooltipRow">
         <span className="costbar__tooltipDot" style={{ background: COLOR_OUTPUT }} />
         <span>Output</span>
-        <span className="costbar__tooltipVal">{row?._hasOutput ? fmtPrice(row.output) : "—"}</span>
+        <span className="costbar__tooltipVal">{fmtPrice(row?.output)}</span>
       </div>
       <div className="costbar__tooltipRow">
         <span className="costbar__tooltipDot" style={{ background: COLOR_BLENDED }} />
         <span>Blended (25% input, 75% output)</span>
-        <span className="costbar__tooltipVal">{row?._hasBlended ? `$${row.blended.toFixed(3)}` : "—"}</span>
+        <span className="costbar__tooltipVal">{fmtPrice(row?.blended)}</span>
       </div>
     </div>
   );

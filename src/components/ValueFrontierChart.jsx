@@ -9,7 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer
 } from "recharts";
-import { fmtPrice, pickHeadlineBenchmark } from "../lib/format";
+import { blendedCost, fmtPrice, pickHeadlineBenchmark } from "../lib/format";
 import { CB_PALETTE } from "../lib/palette";
 import "./ValueFrontierChart.css";
 
@@ -28,8 +28,7 @@ const COLOR_FRONTIER_STROKE = "#00724a";
 export default function ValueFrontierChart({ models, frontier }) {
   const data = useMemo(() => {
     return models.map((m) => {
-      const p = m.pricing?.[0];
-      const cost = p ? (p.input_price_per_m ?? 0) * 0.25 + (p.output_price_per_m ?? 0) * 0.75 : null;
+      const cost = blendedCost(m);
       const quality = pickHeadlineBenchmark(m.benchmarks || []);
       const onFrontier = frontier?.has(m.id);
       return {
@@ -43,7 +42,8 @@ export default function ValueFrontierChart({ models, frontier }) {
         onFrontier,
         group: onFrontier ? "frontier" : "interior"
       };
-    }).filter((d) => d.cost != null && d.quality != null);
+    // A log axis has no place for a free model.
+    }).filter((d) => d.cost > 0 && d.quality != null);
   }, [models, frontier]);
 
   if (data.length === 0) {
@@ -66,7 +66,7 @@ export default function ValueFrontierChart({ models, frontier }) {
       <header className="vf__head">
         <h3>Value frontier</h3>
         <p className="vf__sub">
-          Arena ELO against blended price (25% input, 75% output). Circled = no other model is both cheaper and higher rated.
+          Arena ELO against blended price (25% input, 75% output). Circled = no other model is both cheaper and higher rated. Free models are not shown.
         </p>
       </header>
 

@@ -18,7 +18,7 @@ export async function onRequest(context) {
     const asset = await env.ASSETS.fetch(request);
     // Pages answers a missing file with the app shell and status 200.
     const isShell = asset.status === 200 && (asset.headers.get('Content-Type') || '').includes('text/html');
-    if (!isShell || url.pathname.endsWith('.html')) return asset;
+    if (!isShell) return asset;
   }
 
   // No conditional headers here: a 304 for the shell would hide changed data.

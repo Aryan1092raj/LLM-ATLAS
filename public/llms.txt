@@ -24,6 +24,7 @@ A price with `"delisted": true` is the last known price of a model the provider 
 Each page answers one question in its first paragraph, from the current data.
 
 - [Which LLM API is cheapest?](https://llm-atlas.pages.dev/cheapest-llm-api)
+- [What do LLM APIs cost in India, in rupees with GST?](https://llm-atlas.pages.dev/llm-api-pricing-india)
 - [Which LLM is cheapest when you resend the same context?](https://llm-atlas.pages.dev/cheapest-llm-for-repeated-context)
 - [Which LLM has the largest context window?](https://llm-atlas.pages.dev/largest-context-window)
 - [What is the best open-weight LLM?](https://llm-atlas.pages.dev/best-open-weight-llm)

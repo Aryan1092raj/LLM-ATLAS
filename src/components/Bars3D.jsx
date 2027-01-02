@@ -12,7 +12,7 @@ const START = { yaw: -0.3, pitch: 0.3, maxYaw: 0.6, maxPitch: 0.6 };
  *
  * Props:
  *   groups: group names along the floor
- *   series: [{ id, name, bars: [{ height: 0..1, text } | null] }], null means no data
+ *   series: [{ id, name, bars: [{ height: 0..1, text } | null] }], null means no data, a null height shows the text without a bar
  */
 export default function Bars3D({ groups, series, label }) {
   const { boxes, labels } = useMemo(() => {
@@ -26,7 +26,7 @@ export default function Bars3D({ groups, series, label }) {
     series.forEach((s, i) =>
       s.bars.forEach((bar, g) => {
         const x = g * pitch + i;
-        if (!bar) return;
+        if (bar?.height == null) return;
         const top = Math.max(0.03, bar.height * groups.length * pitch * 0.4);
         boxes.push({ lo: [x + 0.1, 0, 0], hi: [x + 0.9, top, 0.8], color: COLORS[i], title: `${s.name}, ${groups[g]}: ${bar.text}` });
       })
