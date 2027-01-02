@@ -2,7 +2,7 @@ import { buildCatalog, hasUsefulData } from '../src/lib/catalog';
 import { pairPath, topPairs } from '../src/lib/compare';
 import { STATIC_PAGES } from '../src/lib/seo';
 import { FAMILY_CONTENT } from '../src/data/familyContent';
-import { RANKINGS, rankModels, bestValue } from '../src/lib/rankings';
+import { RANKINGS, rankModels, nearTop } from '../src/lib/rankings';
 import { measurementsFor, priceEvents } from '../src/lib/measurements';
 
 export async function onRequest({ request, env }) {
@@ -20,7 +20,7 @@ export async function onRequest({ request, env }) {
   const add = (path, lastmod) => rows.push({ path, lastmod: validDate(lastmod) });
   for (const path of Object.keys(STATIC_PAGES)) add(path, newest([data.last_updated, measured[path]]));
   if (rankModels(allModels, RANKINGS.overall.benchmark).length) add('/rankings', data.last_updated);
-  if (bestValue(allModels, 'Arena-ELO', { input: 10, output: 2 }).length) add('/rankings/value', data.last_updated);
+  if (nearTop(allModels, 'Arena-ELO', { input: 10, output: 2 }).length) add('/rankings/value', data.last_updated);
   for (const [slug, entry] of Object.entries(RANKINGS)) if (rankModels(allModels, entry.benchmark).length) add(`/rankings/${slug}`, data.last_updated);
   add('/models', null);
   for (const id of Object.keys(FAMILY_CONTENT)) add(`/family/${id}`, null);

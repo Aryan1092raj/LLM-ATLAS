@@ -2,11 +2,12 @@ import { buildCatalog } from '../../../src/lib/catalog';
 
 const ARENA_CREDIT = { text: 'Arena scores: LMArena leaderboard dataset, CC BY 4.0', url: 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset' };
 
-export async function onRequest({ request }) {
+export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=3600' };
   try {
-    const response = await fetch(new URL('/data.json', request.url));
+    const response = await env.ASSETS.fetch(new URL('/data.json', request.url));
+    if (!response.ok) throw new Error(`data.json returned HTTP ${response.status}`);
     const data = await response.json();
     const catalog = buildCatalog(data);
     const benchmark = url.searchParams.get('benchmark');

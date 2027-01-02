@@ -6,6 +6,7 @@ export async function onRequest({ request, env }) {
 
   try {
     const [dataResp, extraResp] = await Promise.all(['/data.json', '/measurements.json'].map((path) => env.ASSETS.fetch(new URL(path, request.url))));
+    if (!dataResp.ok) throw new Error(`data.json returned HTTP ${dataResp.status}`);
     const catalog = buildCatalog(await dataResp.json());
     const only = new URL(request.url).searchParams.get('company');
     const companies = catalog.companies.filter((c) => !only || c.key === only);
@@ -70,7 +71,7 @@ export async function onRequest({ request, env }) {
       }
     });
   } catch (err) {
-    return new Response(`<error>${err.message}</error>`, { status: 500 });
+    return new Response(`<error>${escapeXml(err.message)}</error>`, { status: 500, headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
   }
 }
 

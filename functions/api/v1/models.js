@@ -16,8 +16,8 @@ export async function onRequest(context) {
   const limit = Math.max(0, parseInt(url.searchParams.get('limit'), 10) || 0);
 
   try {
-    const dataUrl = new URL('/data.json', request.url);
-    const resp = await fetch(dataUrl.toString());
+    const resp = await env.ASSETS.fetch(new URL('/data.json', request.url));
+    if (!resp.ok) throw new Error(`data.json returned HTTP ${resp.status}`);
     const data = await resp.json();
 
     let models = [];

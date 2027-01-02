@@ -66,6 +66,8 @@ test("pair slugs disambiguate clashing model names and accept alias slugs", () =
   expect(pairPath(second, other, models)).toBe("/compare/other-vs-unsloth--qwen4-35b-a3b");
   expect(findPair("unsloth--qwen4-35b-a3b-vs-other", models)).toEqual([other, second]);
   expect(findPair("qwen4-35b-a3b-vs-other", models)).toEqual([other, first]);
+  expect(findPair("unsloth--qwen4-35b-a3b-vs-qwen4-35b-a3b", models)).toEqual([first, second]);
+  expect(findPair("acme--other-vs-other", models)).toBeNull();
 });
 
 test("summarize names the leader of any selection and skips unknown values", () => {

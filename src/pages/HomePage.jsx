@@ -1,11 +1,11 @@
 import React, { useContext, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { DataContext } from "../context/DataContext";
-import { BLEND_LABEL, blendedCost, fmtPrice, pickHeadlineBenchmark } from "../lib/format";
+import { BLEND_LABEL, blendedCost, fmtPrice } from "../lib/format";
 import CountUp from "../components/CountUp";
 import ModelBrowser from "../components/ModelBrowser";
 import ModelCard from "../components/ModelCard";
-import { NEAR_TOP_RANGE } from "../lib/rankings";
+import { NEAR_TOP_RANGE, RANKINGS, rankModels } from "../lib/rankings";
 import Faq from "../components/Faq";
 import ModelIcon from "../components/ModelIcon";
 import "./HomePage.css";
@@ -13,10 +13,8 @@ import "./HomePage.css";
 const LIST_SIZE = 5;
 
 function buildShortlists(models) {
-  const rated = models
-    .map((m) => ({ model: m, score: pickHeadlineBenchmark(m.benchmarks), cost: blendedCost(m) }))
-    .filter((r) => r.score != null)
-    .sort((a, b) => b.score - a.score);
+  const rated = rankModels(models, RANKINGS.overall.benchmark)
+    .map(({ model, row }) => ({ model, score: row.score, cost: blendedCost(model) }));
   if (!rated.length) return [];
 
   const showScore = (r) => Math.round(r.score);
@@ -27,7 +25,8 @@ function buildShortlists(models) {
       title: "Best value",
       hint: `Blended $/M (${BLEND_LABEL}), within ${NEAR_TOP_RANGE} ELO of the top. Prices come from OpenRouter.`,
       rows: rated
-        .filter((r) => r.cost != null && r.score >= rated[0].score - NEAR_TOP_RANGE)
+        // Zero means free or billed another way, such as per song.
+        .filter((r) => r.cost > 0 &&r.score >= rated[0].score - NEAR_TOP_RANGE)
         .sort((a, b) => a.cost - b.cost),
       show: showCost
     },

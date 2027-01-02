@@ -31,7 +31,7 @@ export function findPair(text, models) {
       comparable.find((m) => baseSlug(m.id) === s) ||
       comparable.find((m) => slugs(m).includes(s))
   );
-  return pair.every(Boolean) ? pair : null;
+  return pair.every(Boolean) && pair[0] !== pair[1] ? pair : null;
 }
 
 /** Pairs between the highest scoring models, at most two models per company. */

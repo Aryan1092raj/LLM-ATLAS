@@ -251,11 +251,8 @@ function staticBody(path, page, catalog) {
   let html = `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>`;
   if (path === "/families") html += list(Object.values(FAMILY_CONTENT).map((f) => `${link(`/family/${f.id}`, f.title)}: ${escapeHtml(f.subtitle)}`));
   if (catalog && ["/", "/compare"].includes(path)) {
-    const ranked = catalog.allModels
-      .map((m) => ({ m, score: pickHeadlineBenchmark(m.benchmarks) }))
-      .filter((r) => r.score != null && blendedCost(r.m) != null)
-      .sort((a, b) => b.score - a.score);
-    html += `<h2>Top models by Arena score</h2>${modelTable(ranked.slice(0, 30).map((r) => r.m))}`;
+    const ranked = rankModels(catalog.allModels, RANKINGS.overall.benchmark).map((r) => r.model).filter((m) => blendedCost(m) != null);
+    html += `<h2>Top models by Arena score</h2>${modelTable(ranked.slice(0, 30))}`;
   }
   if (catalog && path === "/finder") {
     for (const budget of [10, 50, 200]) {
